@@ -115,6 +115,7 @@
     <h2 style="text-align:center">Recent Sales</h2>
 
     <form method="get" style="text-align:center; margin-bottom:1rem;">
+        <label for="date">Sales since date:</label>
         <input type="date" name="date" value="<?php echo htmlspecialchars($date); ?>">
         <input type="number" step="0.01" name="total_value" placeholder="Min total value"
                value="<?php echo htmlspecialchars($total_val); ?>">
