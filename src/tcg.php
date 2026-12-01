@@ -476,6 +476,7 @@ if (!is_file($setsFile) || !is_readable($setsFile)) {
     <script>
         const apiUrl = "api/just_tcg/index.php";
         const cardsAddUrl = "api/cards/add";
+        const transactionsAddURL = "api/transactions/add";
         const MAX_CARDS = 20;
 
         const cardForm = document.getElementById("card-form");
@@ -1420,6 +1421,33 @@ if (!is_file($setsFile) || !is_readable($setsFile)) {
                     message.className = "help-text success";
                     message.textContent =
                         "Database card ID: " + result.card.card_id;
+
+                    const transactionsPayload = {
+                        date: new Date().toISOString().slice(0, 10),
+                        soldFor: 0 ?? null,
+                        cards: [{ card_id: result.card.card_id,
+                            recieved: true
+                         }]
+                    }
+
+                    const transactionsResult = await requestJson(
+                        transactionsAddURL,
+                        {
+                            method: "POST",
+                            credentials: "same-origin",
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+                            body: JSON.stringify(transactionsPayload)
+                        }
+                    );
+                    if (transactionsResult.success !== true) {
+                        throw new Error(
+                            transactionsResult.message ||
+                            transactionsResult.error || "The transaction could not be saved."
+                        );
+                    }
+
                 } catch (error) {
                     console.error(error);
 
