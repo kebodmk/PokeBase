@@ -1,0 +1,579 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap");
+
+/* ---------- Design tokens ---------- */
+:root {
+    --ink: #1c2340;          /* text, strong borders */
+    --ink-soft: #5b6488;     /* secondary text */
+    --paper: #eef1f9;        /* page background */
+    --surface: #ffffff;      /* cards, tables, header */
+    --line: #d9deee;         /* hairlines */
+    --red: #e8453c;          /* primary action */
+    --red-dark: #b8302a;
+    --volt: #ffcb05;         /* highlight / add actions */
+    --volt-dark: #d9aa00;
+    --volt-tint: #fff2b8;
+    --blue: #3b6fd4;         /* focus, links, hover */
+    --blue-tint: #e3ebfc;
+    --error: #b00020;
+    --radius: 14px;
+    --shadow: 0 1px 2px rgba(28, 35, 64, 0.06), 0 8px 24px rgba(28, 35, 64, 0.08);
+
+    --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font-body);
+    line-height: 1.55;
+    color: var(--ink);
+    background:
+        radial-gradient(900px 400px at 100% -10%, rgba(255, 203, 5, 0.22), transparent 60%),
+        radial-gradient(800px 400px at -10% 0%, rgba(59, 111, 212, 0.14), transparent 60%),
+        var(--paper);
+    background-attachment: fixed;
+}
+
+#main, #intro, #trades {
+    padding-inline: clamp(0.75rem, 4vw, 2rem);
+}
+
+h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--ink);
+}
+h1 {
+    font-size: clamp(1.5rem, 6vw, 2.5rem);
+    font-weight: 800;
+}
+h2 {
+    font-size: clamp(1.2rem, 4.5vw, 1.75rem);
+    font-weight: 700;
+}
+
+a {
+    color: var(--blue);
+    text-underline-offset: 3px;
+}
+a:hover {
+    color: var(--red);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+/* Heading look for non-heading elements (keeps original sizes) */
+.heading-h1, .heading-h2, .heading-h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--ink);
+}
+.heading-h1 { font-size: 2em; font-weight: 800; }
+.heading-h2 { font-size: 1.5em; }
+.heading-h3 { font-size: 1.17em; }
+
+/* ---------- Form controls ---------- */
+input, select, textarea, button {
+    font-family: inherit;
+    font-size: 1rem;        /* 16px+ keeps mobile browsers from zooming into inputs */
+    max-width: 100%;
+}
+
+input, select, textarea {
+    color: var(--ink);
+    background: var(--surface);
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    padding: 0.55em 0.75em;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+input:hover, select:hover, textarea:hover {
+    border-color: #b9c2e0;
+}
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 4px var(--blue-tint);
+}
+
+button {
+    cursor: pointer;
+    font-weight: 700;
+    color: #fff;
+    background: var(--red);
+    border: 0;
+    border-radius: 10px;
+    padding: 0.6em 1.1em;
+    box-shadow: 0 3px 0 var(--red-dark);
+    transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+}
+button:hover {
+    filter: brightness(1.06);
+}
+button:active {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 var(--red-dark);
+}
+button:disabled {
+    cursor: not-allowed;
+    filter: grayscale(0.6) opacity(0.6);
+    box-shadow: none;
+}
+
+/* ---------- Header ---------- */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem clamp(0.75rem, 4vw, 2rem);
+    background: var(--surface);
+    border-top: 6px solid var(--red);          /* the top half of a Poké Ball */
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 6px 20px rgba(28, 35, 64, 0.07);
+}
+header img {
+    height: clamp(32px, 8vw, 56px);
+    width: auto;
+    display: block;
+}
+
+#headerLeft {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+#profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    cursor: default;
+    color: var(--ink-soft);
+}
+#profile svg {
+    width: clamp(24px, 6vw, 36px);
+    height: auto;
+    display: block;
+}
+#profileName {
+    font-size: clamp(0.75rem, 2.5vw, 0.9rem);
+    font-weight: 700;
+    line-height: 1.1;
+    text-align: center;
+    max-width: 10em;
+    overflow-wrap: anywhere;
+    color: var(--ink);
+}
+
+#enableNav {
+    font-size: clamp(1.2rem, 4vw, 1.6rem);
+    width: 1.8em;           /* em follows the font-size, so it stays square at every size */
+    min-width: 44px;        /* comfortable tap target */
+    min-height: 44px;
+    aspect-ratio: 1 / 1;
+    line-height: 1;
+    padding: 0;
+    color: var(--ink);
+    background: var(--volt);
+    box-shadow: 0 3px 0 var(--volt-dark);
+}
+#enableNav:active {
+    box-shadow: 0 0 0 var(--volt-dark);
+}
+
+/* ---------- Navigation ---------- */
+#navButtons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin: 1rem auto;
+    padding: 1.25rem;
+    max-width: 420px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+#logoutForm {
+    display: contents;
+}
+
+#navButtons > button,
+#logoutForm > button {
+    font-size: clamp(1rem, 3vw, 1.2rem);
+    width: min(90%, 300px);
+    padding: 0.65em 1em;
+}
+
+/* Logout is the one quieter, outlined action in the stack */
+#logoutForm > button {
+    color: var(--ink);
+    background: var(--surface);
+    border: 2px solid var(--ink);
+    box-shadow: 0 3px 0 var(--ink);
+}
+#logoutForm > button:active {
+    box-shadow: 0 0 0 var(--ink);
+}
+
+#managerButtons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: 1rem 0;
+    text-align: center;
+}
+
+#intro > h1, #intro > h2 {
+    text-align: center;
+}
+#intro > h1 {
+    margin-top: 1.5rem;
+}
+#intro > h2 {
+    color: var(--ink-soft);
+    font-weight: 500;
+}
+
+#navButtons.invisible,
+#main.invisible,
+.invisible {
+    display: none;
+}
+
+/* ---------- Trades ---------- */
+#trades {
+    text-align: center;
+}
+#trades-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+#trade-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 1rem;
+    margin: 1rem 0;
+}
+#trade-divider {
+    width: 4px;
+    border-radius: 4px;
+    background: linear-gradient(to bottom, var(--red) 0 50%, var(--ink) 50% 100%);
+    justify-self: center;
+}
+.card-list {
+    text-align: left;
+}
+
+.column-total {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0 0 0.75rem;
+}
+.offer-values {
+    margin: -0.5rem 0 0.75rem;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+}
+.offer-values p {
+    margin: 0;
+}
+
+.add-card {
+    font-size: 1.5rem;
+    width: 2em;
+    min-width: 44px;
+    aspect-ratio: 1 / 1;
+    padding: 0;
+    line-height: 1;
+    color: var(--ink);
+    background: var(--volt);
+    box-shadow: 0 3px 0 var(--volt-dark);
+}
+.add-card:active {
+    box-shadow: 0 0 0 var(--volt-dark);
+}
+
+.trade-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 6px solid var(--blue);
+    border-radius: var(--radius);
+    padding: 0.85rem 1rem;
+    margin-bottom: 0.75rem;
+    box-shadow: 0 1px 2px rgba(28, 35, 64, 0.05);
+}
+.trade-card.editing {
+    border: 2px solid var(--ink);
+    border-left: 6px solid var(--volt);
+    box-shadow: 0 10px 28px rgba(28, 35, 64, 0.22);
+}
+.trade-card label {
+    display: block;
+    margin-bottom: 0.6rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+}
+.trade-card label select,
+.trade-card label input {
+    display: block;
+    width: 100%;
+    margin-top: 0.25rem;
+    font-weight: 400;
+    color: var(--ink);
+}
+.trade-card p {
+    white-space: pre-line;
+    margin: 0 0 0.5rem;
+}
+.trade-card [hidden] {
+    display: none;
+}
+
+/* Search results / card picker inside a trade card */
+.card-choices {
+    margin-bottom: 0.5rem;
+}
+.card-choices p {
+    font-weight: 700;
+}
+.card-choices button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin-bottom: 0.35rem;
+    color: var(--ink);
+    background: var(--surface);
+    border: 2px solid var(--line);
+    box-shadow: none;
+    font-weight: 500;
+}
+.card-choices button:hover {
+    background: var(--blue-tint);
+    border-color: var(--blue);
+    filter: none;
+}
+.card-choices button:active {
+    transform: none;
+    background: var(--volt-tint);
+}
+
+/* Price row + errors */
+.card-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+.trade-card label.price-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin: 0;
+}
+.trade-card label.price-label input {
+    display: inline-block;
+    width: 6em;
+    margin-top: 0;
+}
+.trade-card .card-error,
+.price-override {
+    color: var(--error);
+    font-weight: 700;
+}
+
+.money input {
+    display: block;
+    width: min(100%, 12em);
+    margin: 0.25rem auto 0;
+    text-align: center;
+    font-weight: 700;
+}
+#cards-only {
+    align-self: end;
+    white-space: nowrap;
+}
+#trade-status {
+    white-space: pre-line;
+    padding: 0.5rem 0;
+    font-weight: 500;
+}
+
+/* ---------- Card form (locked / editable) ---------- */
+.field-row {
+    margin-bottom: 0.6em;
+}
+
+/* Locked state: looks like plain text, untouchable */
+#cardForm input[readonly] {
+    border: 1px solid transparent;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    padding: 2px 4px;
+    box-shadow: none;
+    pointer-events: none;   /* Prevents clicking or focusing while locked */
+}
+
+/* Editable state: looks like a standard input box */
+#cardForm input:not([readonly]) {
+    border: 2px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    padding: 3px 8px;
+    border-radius: 6px;
+}
+#cardForm input:not([readonly]):focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px var(--blue-tint);
+}
+
+.inline-input {
+    width: 110px;
+}
+
+/* ---------- Tables (users, transactions) ---------- */
+#users-form {
+    text-align: center;
+    overflow-x: auto;       /* table scrolls on its own instead of widening the page on phones */
+}
+#users-table {
+    margin: 0 auto 1rem;
+    border-collapse: collapse;
+    text-align: left;
+    background: var(--surface);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+#users-table th,
+#users-table td {
+    padding: 0.6em 1em;
+    text-align: left;
+}
+
+th,
+td {
+    border-bottom: 1px solid var(--line);
+    padding: 10px 8px;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+th {
+    background: var(--ink);
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+tbody tr:nth-child(odd) {
+    background-color: var(--surface);
+}
+tbody tr:nth-child(even) {
+    background-color: #f5f7fd;
+}
+tbody tr:hover {
+    background-color: var(--volt-tint);     /* soft volt highlight, dark text stays readable */
+}
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* ---------- Charts & transactions ---------- */
+.chart-container {
+    width: 80%;
+    max-width: 700px;
+    margin: 50px auto;
+    padding: 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+    margin-bottom: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+#transactionTable {
+    width: 100%;
+    min-width: 560px;       /* scrolls inside its container instead of crushing columns */
+    border-collapse: collapse;
+}
+#transactionTable th {
+    position: sticky;
+    top: 0;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 700px) {
+    #trade-grid {
+        grid-template-columns: 1fr;
+    }
+    #trade-divider {
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(to right, var(--red) 0 50%, var(--ink) 50% 100%);
+    }
+    #trades-top {
+        flex-wrap: wrap;
+    }
+    .chart-container {
+        width: 100%;
+        margin: 24px auto;
+        padding: 0.75rem;
+    }
+    th,
+    td {
+        padding: 6px 4px;
+        font-size: 0.75rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
