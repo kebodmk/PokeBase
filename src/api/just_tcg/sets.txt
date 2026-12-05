@@ -1,153 +1,18 @@
 [
     {
-        "id": "ex-trainer-kit-2-plusle-minun-pokemon",
-        "name": "EX Trainer Kit 2: Plusle & Minun",
+        "id": "nintendo-promos-pokemon",
+        "name": "Nintendo Promos",
         "game_id": "pokemon",
         "game": "Pokemon",
-        "count": 24,
-        "cards_count": 24,
-        "variants_count": 120,
-        "sealed_count": 1,
-        "release_date": null,
-        "set_value_usd": 68.48,
-        "set_value_change_7d_pct": 0.701636,
-        "set_value_change_30d_pct": 3.038359,
-        "set_value_change_90d_pct": 7.983077
-    },
-    {
-        "id": "pop-series-4-pokemon",
-        "name": "POP Series 4",
-        "game_id": "pokemon",
-        "game": "Pokemon",
-        "count": 17,
-        "cards_count": 17,
-        "variants_count": 135,
-        "sealed_count": 1,
-        "release_date": null,
-        "set_value_usd": 2943.38,
-        "set_value_change_7d_pct": 0.160949,
-        "set_value_change_30d_pct": 1.785159,
-        "set_value_change_90d_pct": 83.970717
-    },
-    {
-        "id": "pop-series-6-pokemon",
-        "name": "POP Series 6",
-        "game_id": "pokemon",
-        "game": "Pokemon",
-        "count": 18,
-        "cards_count": 18,
-        "variants_count": 125,
-        "sealed_count": 1,
-        "release_date": null,
-        "set_value_usd": 851.54,
-        "set_value_change_7d_pct": 0.991814,
-        "set_value_change_30d_pct": 2.490706,
-        "set_value_change_90d_pct": 79.574469
-    },
-    {
-        "id": "pop-series-5-pokemon",
-        "name": "POP Series 5",
-        "game_id": "pokemon",
-        "game": "Pokemon",
-        "count": 17,
-        "cards_count": 17,
-        "variants_count": 125,
-        "sealed_count": 1,
-        "release_date": null,
-        "set_value_usd": 1950.36,
-        "set_value_change_7d_pct": -1.104889,
-        "set_value_change_30d_pct": 3.347525,
-        "set_value_change_90d_pct": 85.018659
-    },
-    {
-        "id": "pop-series-7-pokemon",
-        "name": "POP Series 7",
-        "game_id": "pokemon",
-        "game": "Pokemon",
-        "count": 17,
-        "cards_count": 17,
-        "variants_count": 115,
-        "sealed_count": 1,
-        "release_date": null,
-        "set_value_usd": 321.43,
-        "set_value_change_7d_pct": -0.577366,
-        "set_value_change_30d_pct": 1.342204,
-        "set_value_change_90d_pct": 26.476603
-    },
-    {
-        "id": "pop-series-8-pokemon",
-        "name": "POP Series 8",
-        "game_id": "pokemon",
-        "game": "Pokemon",
-        "count": 18,
-        "cards_count": 18,
-        "variants_count": 150,
-        "sealed_count": 1,
-        "release_date": null,
-        "set_value_usd": 369.47,
-        "set_value_change_7d_pct": -0.102363,
-        "set_value_change_30d_pct": 8.72613,
-        "set_value_change_90d_pct": 18.292657
-    },
-    {
-        "id": "pop-series-9-pokemon",
-        "name": "POP Series 9",
-        "game_id": "pokemon",
-        "game": "Pokemon",
-        "count": 18,
-        "cards_count": 18,
-        "variants_count": 115,
-        "sealed_count": 1,
-        "release_date": null,
-        "set_value_usd": 417.09,
-        "set_value_change_7d_pct": 2.250701,
-        "set_value_change_30d_pct": 2.034412,
-        "set_value_change_90d_pct": 12.177289
-    },
-    {
-        "id": "burger-king-promos-pokemon",
-        "name": "Burger King Promos",
-        "game_id": "pokemon",
-        "game": "Pokemon",
-        "count": 24,
-        "cards_count": 24,
-        "variants_count": 120,
+        "count": 95,
+        "cards_count": 95,
+        "variants_count": 495,
         "sealed_count": 0,
         "release_date": null,
-        "set_value_usd": 964.67,
-        "set_value_change_7d_pct": 0.511275,
-        "set_value_change_30d_pct": 10.648965,
-        "set_value_change_90d_pct": 28.387099
-    },
-    {
-        "id": "blister-exclusives-pokemon",
-        "name": "Blister Exclusives",
-        "game_id": "pokemon",
-        "game": "Pokemon",
-        "count": 148,
-        "cards_count": 148,
-        "variants_count": 740,
-        "sealed_count": 0,
-        "release_date": null,
-        "set_value_usd": 2577.72,
-        "set_value_change_7d_pct": 2.139183,
-        "set_value_change_30d_pct": 7.48774,
-        "set_value_change_90d_pct": 41.30376
-    },
-    {
-        "id": "professor-program-promos-pokemon",
-        "name": "Professor Program Promos",
-        "game_id": "pokemon",
-        "game": "Pokemon",
-        "count": 70,
-        "cards_count": 70,
-        "variants_count": 350,
-        "sealed_count": 0,
-        "release_date": null,
-        "set_value_usd": 2236.34,
-        "set_value_change_7d_pct": 128.464691,
-        "set_value_change_30d_pct": 648.291549,
-        "set_value_change_90d_pct": 675.192439
+        "set_value_usd": 13628.74,
+        "set_value_change_7d_pct": 2.490842,
+        "set_value_change_30d_pct": 11.472728,
+        "set_value_change_90d_pct": 65.710658
     },
     {
         "id": "alternate-art-promos-pokemon",
@@ -159,85 +24,10 @@
         "variants_count": 290,
         "sealed_count": 1,
         "release_date": null,
-        "set_value_usd": 2494.03,
-        "set_value_change_7d_pct": 0.081508,
-        "set_value_change_30d_pct": 1.889405,
-        "set_value_change_90d_pct": 6.516553
-    },
-    {
-        "id": "first-partner-pack-pokemon",
-        "name": "First Partner Pack",
-        "game_id": "pokemon",
-        "game": "Pokemon",
-        "count": 24,
-        "cards_count": 24,
-        "variants_count": 120,
-        "sealed_count": 9,
-        "release_date": null,
-        "set_value_usd": 65.25,
-        "set_value_change_7d_pct": 0.557724,
-        "set_value_change_30d_pct": 1.233364,
-        "set_value_change_90d_pct": 6.799813
-    },
-    {
-        "id": "ex-trainer-kit-1-latias-latios-pokemon",
-        "name": "EX Trainer Kit 1: Latias & Latios",
-        "game_id": "pokemon",
-        "game": "Pokemon",
-        "count": 20,
-        "cards_count": 20,
-        "variants_count": 100,
-        "sealed_count": 1,
-        "release_date": null,
-        "set_value_usd": 89.88,
-        "set_value_change_7d_pct": 4.33758,
-        "set_value_change_30d_pct": 8.083775,
-        "set_value_change_90d_pct": 35.960881
-    },
-    {
-        "id": "miscellaneous-cards-products-pokemon",
-        "name": "Miscellaneous Cards & Products",
-        "game_id": "pokemon",
-        "game": "Pokemon",
-        "count": 890,
-        "cards_count": 890,
-        "variants_count": 4465,
-        "sealed_count": 648,
-        "release_date": null,
-        "set_value_usd": 18440.3,
-        "set_value_change_7d_pct": 0.534036,
-        "set_value_change_30d_pct": 4.648696,
-        "set_value_change_90d_pct": 707.721347
-    },
-    {
-        "id": "nintendo-promos-pokemon",
-        "name": "Nintendo Promos",
-        "game_id": "pokemon",
-        "game": "Pokemon",
-        "count": 95,
-        "cards_count": 95,
-        "variants_count": 495,
-        "sealed_count": 0,
-        "release_date": null,
-        "set_value_usd": 14778.18,
-        "set_value_change_7d_pct": 1.118553,
-        "set_value_change_30d_pct": 12.231503,
-        "set_value_change_90d_pct": 59.325495
-    },
-    {
-        "id": "pikachu-world-collection-promos-pokemon",
-        "name": "Pikachu World Collection Promos",
-        "game_id": "pokemon",
-        "game": "Pokemon",
-        "count": 19,
-        "cards_count": 19,
-        "variants_count": 95,
-        "sealed_count": 3,
-        "release_date": null,
-        "set_value_usd": 2050.32,
-        "set_value_change_7d_pct": -0.080302,
-        "set_value_change_30d_pct": 2.530055,
-        "set_value_change_90d_pct": 28.417159
+        "set_value_usd": 2496.77,
+        "set_value_change_7d_pct": 0.388667,
+        "set_value_change_30d_pct": 1.349917,
+        "set_value_change_90d_pct": 5.614264
     },
     {
         "id": "pop-series-1-pokemon",
@@ -249,10 +39,70 @@
         "variants_count": 120,
         "sealed_count": 1,
         "release_date": null,
-        "set_value_usd": 1179.26,
-        "set_value_change_7d_pct": 0.143547,
-        "set_value_change_30d_pct": 7.448963,
-        "set_value_change_90d_pct": 137.075274
+        "set_value_usd": 1187.67,
+        "set_value_change_7d_pct": 1.851886,
+        "set_value_change_30d_pct": 3.240716,
+        "set_value_change_90d_pct": 135.649059
+    },
+    {
+        "id": "pikachu-world-collection-promos-pokemon",
+        "name": "Pikachu World Collection Promos",
+        "game_id": "pokemon",
+        "game": "Pokemon",
+        "count": 19,
+        "cards_count": 19,
+        "variants_count": 95,
+        "sealed_count": 3,
+        "release_date": null,
+        "set_value_usd": 2217.09,
+        "set_value_change_7d_pct": 10.538542,
+        "set_value_change_30d_pct": 12.652688,
+        "set_value_change_90d_pct": 47.650741
+    },
+    {
+        "id": "first-partner-pack-pokemon",
+        "name": "First Partner Pack",
+        "game_id": "pokemon",
+        "game": "Pokemon",
+        "count": 24,
+        "cards_count": 24,
+        "variants_count": 120,
+        "sealed_count": 9,
+        "release_date": null,
+        "set_value_usd": 65.14,
+        "set_value_change_7d_pct": 0.204231,
+        "set_value_change_30d_pct": 1.800488,
+        "set_value_change_90d_pct": 9.273967
+    },
+    {
+        "id": "ex-trainer-kit-2-plusle-minun-pokemon",
+        "name": "EX Trainer Kit 2: Plusle & Minun",
+        "game_id": "pokemon",
+        "game": "Pokemon",
+        "count": 24,
+        "cards_count": 24,
+        "variants_count": 120,
+        "sealed_count": 1,
+        "release_date": null,
+        "set_value_usd": 68.66,
+        "set_value_change_7d_pct": 0.486446,
+        "set_value_change_30d_pct": 1.569426,
+        "set_value_change_90d_pct": 7.319107
+    },
+    {
+        "id": "ex-trainer-kit-1-latias-latios-pokemon",
+        "name": "EX Trainer Kit 1: Latias & Latios",
+        "game_id": "pokemon",
+        "game": "Pokemon",
+        "count": 20,
+        "cards_count": 20,
+        "variants_count": 100,
+        "sealed_count": 1,
+        "release_date": null,
+        "set_value_usd": 89.44,
+        "set_value_change_7d_pct": -0.352916,
+        "set_value_change_30d_pct": 2.24626,
+        "set_value_change_90d_pct": 35.528999
     },
     {
         "id": "pop-series-2-pokemon",
@@ -264,10 +114,10 @@
         "variants_count": 120,
         "sealed_count": 1,
         "release_date": null,
-        "set_value_usd": 741.74,
-        "set_value_change_7d_pct": 0.461791,
-        "set_value_change_30d_pct": -0.449642,
-        "set_value_change_90d_pct": 8.373207
+        "set_value_usd": 806.35,
+        "set_value_change_7d_pct": 0.309813,
+        "set_value_change_30d_pct": -0.172296,
+        "set_value_change_90d_pct": 5.061672
     },
     {
         "id": "pop-series-3-pokemon",
@@ -279,10 +129,160 @@
         "variants_count": 120,
         "sealed_count": 1,
         "release_date": null,
-        "set_value_usd": 1307.87,
-        "set_value_change_7d_pct": -0.412048,
-        "set_value_change_30d_pct": 3.135415,
-        "set_value_change_90d_pct": 21.139615
+        "set_value_usd": 1317.04,
+        "set_value_change_7d_pct": 1.49168,
+        "set_value_change_30d_pct": 0.99589,
+        "set_value_change_90d_pct": 20.503681
+    },
+    {
+        "id": "blister-exclusives-pokemon",
+        "name": "Blister Exclusives",
+        "game_id": "pokemon",
+        "game": "Pokemon",
+        "count": 148,
+        "cards_count": 148,
+        "variants_count": 740,
+        "sealed_count": 0,
+        "release_date": null,
+        "set_value_usd": 2779.31,
+        "set_value_change_7d_pct": 3.650555,
+        "set_value_change_30d_pct": 9.139674,
+        "set_value_change_90d_pct": 186.926773
+    },
+    {
+        "id": "pop-series-4-pokemon",
+        "name": "POP Series 4",
+        "game_id": "pokemon",
+        "game": "Pokemon",
+        "count": 17,
+        "cards_count": 17,
+        "variants_count": 135,
+        "sealed_count": 1,
+        "release_date": null,
+        "set_value_usd": 2772.52,
+        "set_value_change_7d_pct": 0.231575,
+        "set_value_change_30d_pct": 1.996564,
+        "set_value_change_90d_pct": 38.878341
+    },
+    {
+        "id": "pop-series-5-pokemon",
+        "name": "POP Series 5",
+        "game_id": "pokemon",
+        "game": "Pokemon",
+        "count": 17,
+        "cards_count": 17,
+        "variants_count": 125,
+        "sealed_count": 1,
+        "release_date": null,
+        "set_value_usd": 1913.54,
+        "set_value_change_7d_pct": -1.584798,
+        "set_value_change_30d_pct": 0.458299,
+        "set_value_change_90d_pct": 67.189343
+    },
+    {
+        "id": "burger-king-promos-pokemon",
+        "name": "Burger King Promos",
+        "game_id": "pokemon",
+        "game": "Pokemon",
+        "count": 24,
+        "cards_count": 24,
+        "variants_count": 120,
+        "sealed_count": 0,
+        "release_date": null,
+        "set_value_usd": 979.39,
+        "set_value_change_7d_pct": 0.79627,
+        "set_value_change_30d_pct": 5.751121,
+        "set_value_change_90d_pct": 28.07419
+    },
+    {
+        "id": "pop-series-6-pokemon",
+        "name": "POP Series 6",
+        "game_id": "pokemon",
+        "game": "Pokemon",
+        "count": 18,
+        "cards_count": 18,
+        "variants_count": 125,
+        "sealed_count": 1,
+        "release_date": null,
+        "set_value_usd": 878.98,
+        "set_value_change_7d_pct": 2.458357,
+        "set_value_change_30d_pct": 5.44861,
+        "set_value_change_90d_pct": 65.760234
+    },
+    {
+        "id": "pop-series-7-pokemon",
+        "name": "POP Series 7",
+        "game_id": "pokemon",
+        "game": "Pokemon",
+        "count": 17,
+        "cards_count": 17,
+        "variants_count": 115,
+        "sealed_count": 1,
+        "release_date": null,
+        "set_value_usd": 322.19,
+        "set_value_change_7d_pct": 0.343945,
+        "set_value_change_30d_pct": 0.600614,
+        "set_value_change_90d_pct": 23.477407
+    },
+    {
+        "id": "pop-series-8-pokemon",
+        "name": "POP Series 8",
+        "game_id": "pokemon",
+        "game": "Pokemon",
+        "count": 18,
+        "cards_count": 18,
+        "variants_count": 150,
+        "sealed_count": 1,
+        "release_date": null,
+        "set_value_usd": 373.34,
+        "set_value_change_7d_pct": 1.620891,
+        "set_value_change_30d_pct": 2.346775,
+        "set_value_change_90d_pct": 20.088482
+    },
+    {
+        "id": "miscellaneous-cards-products-pokemon",
+        "name": "Miscellaneous Cards & Products",
+        "game_id": "pokemon",
+        "game": "Pokemon",
+        "count": 890,
+        "cards_count": 890,
+        "variants_count": 4465,
+        "sealed_count": 648,
+        "release_date": null,
+        "set_value_usd": 18537.67,
+        "set_value_change_7d_pct": 1.121114,
+        "set_value_change_30d_pct": 3.913847,
+        "set_value_change_90d_pct": 649.685451
+    },
+    {
+        "id": "pop-series-9-pokemon",
+        "name": "POP Series 9",
+        "game_id": "pokemon",
+        "game": "Pokemon",
+        "count": 18,
+        "cards_count": 18,
+        "variants_count": 115,
+        "sealed_count": 1,
+        "release_date": null,
+        "set_value_usd": 419.54,
+        "set_value_change_7d_pct": 1.255281,
+        "set_value_change_30d_pct": 2.609968,
+        "set_value_change_90d_pct": 13.411784
+    },
+    {
+        "id": "professor-program-promos-pokemon",
+        "name": "Professor Program Promos",
+        "game_id": "pokemon",
+        "game": "Pokemon",
+        "count": 70,
+        "cards_count": 70,
+        "variants_count": 350,
+        "sealed_count": 0,
+        "release_date": null,
+        "set_value_usd": 2190.17,
+        "set_value_change_7d_pct": 3.721497,
+        "set_value_change_30d_pct": 1054.996721,
+        "set_value_change_90d_pct": 1015.683738
     },
     {
         "id": "me07-flowing-fists-pokemon",
@@ -292,7 +292,7 @@
         "count": 0,
         "cards_count": 0,
         "variants_count": 0,
-        "sealed_count": 6,
+        "sealed_count": 9,
         "release_date": "2027-02-06T00:00:00.000Z",
         "set_value_usd": 0,
         "set_value_change_7d_pct": 0,
@@ -309,10 +309,10 @@
         "variants_count": 75,
         "sealed_count": 0,
         "release_date": "2026-11-06T00:00:00.000Z",
-        "set_value_usd": 26.51,
-        "set_value_change_7d_pct": -13.614523,
-        "set_value_change_30d_pct": -26.773218,
-        "set_value_change_90d_pct": -26.773218
+        "set_value_usd": 21.59,
+        "set_value_change_7d_pct": 4.830519,
+        "set_value_change_30d_pct": -56.92861,
+        "set_value_change_90d_pct": -56.92861
     },
     {
         "id": "me06-delta-reign-pokemon",
@@ -324,25 +324,10 @@
         "variants_count": 1165,
         "sealed_count": 21,
         "release_date": "2026-11-06T00:00:00.000Z",
-        "set_value_usd": 924.41,
-        "set_value_change_7d_pct": -5.117815,
-        "set_value_change_30d_pct": -4.452812,
-        "set_value_change_90d_pct": -4.452812
-    },
-    {
-        "id": "me-30th-celebration-classic-collection-pokemon",
-        "name": "ME: 30th Celebration Classic Collection",
-        "game_id": "pokemon",
-        "game": "Pokemon",
-        "count": 30,
-        "cards_count": 30,
-        "variants_count": 150,
-        "sealed_count": 0,
-        "release_date": "2026-09-16T00:00:00.000Z",
-        "set_value_usd": 702.86,
-        "set_value_change_7d_pct": -1.83591,
-        "set_value_change_30d_pct": -5.156433,
-        "set_value_change_90d_pct": -5.01726
+        "set_value_usd": 952.24,
+        "set_value_change_7d_pct": 7.825778,
+        "set_value_change_30d_pct": -7.358767,
+        "set_value_change_90d_pct": -5.730326
     },
     {
         "id": "me-30th-celebration-pokemon",
@@ -354,10 +339,25 @@
         "variants_count": 850,
         "sealed_count": 54,
         "release_date": "2026-09-16T00:00:00.000Z",
-        "set_value_usd": 12570.93,
-        "set_value_change_7d_pct": 0.543845,
-        "set_value_change_30d_pct": -3.094396,
-        "set_value_change_90d_pct": 30539.90791
+        "set_value_usd": 10721.22,
+        "set_value_change_7d_pct": -12.775569,
+        "set_value_change_30d_pct": -15.843826,
+        "set_value_change_90d_pct": 21325.400953
+    },
+    {
+        "id": "me-30th-celebration-classic-collection-pokemon",
+        "name": "ME: 30th Celebration Classic Collection",
+        "game_id": "pokemon",
+        "game": "Pokemon",
+        "count": 30,
+        "cards_count": 30,
+        "variants_count": 150,
+        "sealed_count": 0,
+        "release_date": "2026-09-16T00:00:00.000Z",
+        "set_value_usd": 679.71,
+        "set_value_change_7d_pct": 0.190796,
+        "set_value_change_30d_pct": -6.95878,
+        "set_value_change_90d_pct": -12.643854
     },
     {
         "id": "me05-pitch-black-pokemon",
@@ -369,10 +369,10 @@
         "variants_count": 995,
         "sealed_count": 23,
         "release_date": "2026-07-17T00:00:00.000Z",
-        "set_value_usd": 685.04,
-        "set_value_change_7d_pct": -1.301762,
-        "set_value_change_30d_pct": -4.977903,
-        "set_value_change_90d_pct": -13.528968
+        "set_value_usd": 675.03,
+        "set_value_change_7d_pct": -0.530268,
+        "set_value_change_30d_pct": -7.667746,
+        "set_value_change_90d_pct": -13.793396
     },
     {
         "id": "me04-chaos-rising-pokemon",
@@ -384,10 +384,10 @@
         "variants_count": 1015,
         "sealed_count": 23,
         "release_date": "2026-05-22T00:00:00.000Z",
-        "set_value_usd": 712.53,
-        "set_value_change_7d_pct": -0.546037,
-        "set_value_change_30d_pct": -1.91421,
-        "set_value_change_90d_pct": -4.975081
+        "set_value_usd": 661.75,
+        "set_value_change_7d_pct": -1.09502,
+        "set_value_change_30d_pct": -4.333653,
+        "set_value_change_90d_pct": -10.836509
     },
     {
         "id": "first-partner-collection-2026-pokemon",
@@ -400,9 +400,9 @@
         "sealed_count": 9,
         "release_date": "2026-03-30T00:00:00.000Z",
         "set_value_usd": 0.25,
-        "set_value_change_7d_pct": -3.6652,
-        "set_value_change_30d_pct": -3.6652,
-        "set_value_change_90d_pct": -19.0828
+        "set_value_change_7d_pct": 4.8,
+        "set_value_change_30d_pct": 0,
+        "set_value_change_90d_pct": -17.3052
     },
     {
         "id": "me03-perfect-order-pokemon",
@@ -414,10 +414,10 @@
         "variants_count": 1055,
         "sealed_count": 24,
         "release_date": "2026-03-27T00:00:00.000Z",
-        "set_value_usd": 658,
-        "set_value_change_7d_pct": -3.007051,
-        "set_value_change_30d_pct": -3.668145,
-        "set_value_change_90d_pct": -7.073917
+        "set_value_usd": 623.61,
+        "set_value_change_7d_pct": 0.53645,
+        "set_value_change_30d_pct": -4.339021,
+        "set_value_change_90d_pct": -8.582567
     },
     {
         "id": "me-ascended-heroes-pokemon",
@@ -426,13 +426,13 @@
         "game": "Pokemon",
         "count": 580,
         "cards_count": 580,
-        "variants_count": 3172,
+        "variants_count": 3175,
         "sealed_count": 40,
         "release_date": "2026-01-30T00:00:00.000Z",
-        "set_value_usd": 5054.76,
-        "set_value_change_7d_pct": -1.190092,
-        "set_value_change_30d_pct": -6.617358,
-        "set_value_change_90d_pct": -9.909971
+        "set_value_usd": 4722.55,
+        "set_value_change_7d_pct": -2.920872,
+        "set_value_change_30d_pct": -8.380444,
+        "set_value_change_90d_pct": -14.475335
     },
     {
         "id": "player-placement-trainer-promos-pokemon",
@@ -444,10 +444,10 @@
         "variants_count": 20,
         "sealed_count": 0,
         "release_date": "2026-01-02T00:00:00.000Z",
-        "set_value_usd": 0.37,
+        "set_value_usd": 0.62,
         "set_value_change_7d_pct": 0,
         "set_value_change_30d_pct": 0,
-        "set_value_change_90d_pct": 270
+        "set_value_change_90d_pct": 161.129032
     },
     {
         "id": "me02-phantasmal-flames-pokemon",
@@ -459,10 +459,10 @@
         "variants_count": 1095,
         "sealed_count": 25,
         "release_date": "2025-11-14T00:00:00.000Z",
-        "set_value_usd": 1130.85,
-        "set_value_change_7d_pct": 2.855178,
-        "set_value_change_30d_pct": 1.284945,
-        "set_value_change_90d_pct": -2.185511
+        "set_value_usd": 1123.77,
+        "set_value_change_7d_pct": 0.060794,
+        "set_value_change_30d_pct": 3.390868,
+        "set_value_change_90d_pct": -0.635143
     },
     {
         "id": "me-mega-evolution-promo-pokemon",
@@ -471,28 +471,13 @@
         "game": "Pokemon",
         "count": 153,
         "cards_count": 153,
-        "variants_count": 792,
+        "variants_count": 795,
         "sealed_count": 0,
         "release_date": "2025-09-26T00:00:00.000Z",
-        "set_value_usd": 4759.65,
-        "set_value_change_7d_pct": -0.37354,
-        "set_value_change_30d_pct": 6.169635,
-        "set_value_change_90d_pct": 7.263828
-    },
-    {
-        "id": "mee-mega-evolution-energies-pokemon",
-        "name": "MEE: Mega Evolution Energies",
-        "game_id": "pokemon",
-        "game": "Pokemon",
-        "count": 20,
-        "cards_count": 20,
-        "variants_count": 141,
-        "sealed_count": 0,
-        "release_date": "2025-09-26T00:00:00.000Z",
-        "set_value_usd": 4.55,
-        "set_value_change_7d_pct": -1.594769,
-        "set_value_change_30d_pct": 0.528044,
-        "set_value_change_90d_pct": -1.629275
+        "set_value_usd": 4789.74,
+        "set_value_change_7d_pct": 1.456606,
+        "set_value_change_30d_pct": 7.514429,
+        "set_value_change_90d_pct": 7.949204
     },
     {
         "id": "me01-mega-evolution-pokemon",
@@ -504,25 +489,25 @@
         "variants_count": 1580,
         "sealed_count": 34,
         "release_date": "2025-09-26T00:00:00.000Z",
-        "set_value_usd": 1530.03,
-        "set_value_change_7d_pct": -0.654922,
-        "set_value_change_30d_pct": -0.882554,
-        "set_value_change_90d_pct": -0.384814
+        "set_value_usd": 1469.61,
+        "set_value_change_7d_pct": -2.901011,
+        "set_value_change_30d_pct": -3.975301,
+        "set_value_change_90d_pct": -3.373246
     },
     {
-        "id": "sv-black-bolt-pokemon",
-        "name": "SV: Black Bolt",
+        "id": "mee-mega-evolution-energies-pokemon",
+        "name": "MEE: Mega Evolution Energies",
         "game_id": "pokemon",
         "game": "Pokemon",
-        "count": 333,
-        "cards_count": 333,
-        "variants_count": 2074,
-        "sealed_count": 27,
-        "release_date": "2025-07-18T00:00:00.000Z",
-        "set_value_usd": 4034.16,
-        "set_value_change_7d_pct": -0.453083,
-        "set_value_change_30d_pct": -0.841193,
-        "set_value_change_90d_pct": 4.702663
+        "count": 20,
+        "cards_count": 20,
+        "variants_count": 141,
+        "sealed_count": 0,
+        "release_date": "2025-09-26T00:00:00.000Z",
+        "set_value_usd": 4.58,
+        "set_value_change_7d_pct": -2.501288,
+        "set_value_change_30d_pct": 0.396114,
+        "set_value_change_90d_pct": 1.28738
     },
     {
         "id": "sv-white-flare-pokemon",
@@ -534,10 +519,25 @@
         "variants_count": 2060,
         "sealed_count": 12,
         "release_date": "2025-07-18T00:00:00.000Z",
-        "set_value_usd": 3565.1,
-        "set_value_change_7d_pct": -0.486534,
-        "set_value_change_30d_pct": -2.552448,
-        "set_value_change_90d_pct": -0.418497
+        "set_value_usd": 3481.56,
+        "set_value_change_7d_pct": -1.590676,
+        "set_value_change_30d_pct": -3.868852,
+        "set_value_change_90d_pct": 1.21979
+    },
+    {
+        "id": "sv-black-bolt-pokemon",
+        "name": "SV: Black Bolt",
+        "game_id": "pokemon",
+        "game": "Pokemon",
+        "count": 333,
+        "cards_count": 333,
+        "variants_count": 2074,
+        "sealed_count": 27,
+        "release_date": "2025-07-18T00:00:00.000Z",
+        "set_value_usd": 3919.68,
+        "set_value_change_7d_pct": -2.025107,
+        "set_value_change_30d_pct": -2.798982,
+        "set_value_change_90d_pct": 2.119862
     },
     {
         "id": "sv10-destined-rivals-pokemon",
@@ -549,10 +549,10 @@
         "variants_count": 2106,
         "sealed_count": 25,
         "release_date": "2025-05-30T00:00:00.000Z",
-        "set_value_usd": 1638.99,
-        "set_value_change_7d_pct": 0.043294,
-        "set_value_change_30d_pct": -0.762749,
-        "set_value_change_90d_pct": 15.729387
+        "set_value_usd": 1589.08,
+        "set_value_change_7d_pct": -0.987092,
+        "set_value_change_30d_pct": -1.237712,
+        "set_value_change_90d_pct": -1.263993
     },
     {
         "id": "sv09-journey-together-pokemon",
@@ -564,10 +564,10 @@
         "variants_count": 1720,
         "sealed_count": 27,
         "release_date": "2025-03-28T00:00:00.000Z",
-        "set_value_usd": 476.29,
-        "set_value_change_7d_pct": -0.604102,
-        "set_value_change_30d_pct": -3.901312,
-        "set_value_change_90d_pct": -5.817086
+        "set_value_usd": 462.77,
+        "set_value_change_7d_pct": -0.652697,
+        "set_value_change_30d_pct": -4.730321,
+        "set_value_change_90d_pct": -6.529648
     },
     {
         "id": "mcdonald-s-promos-2024-pokemon",
@@ -579,10 +579,10 @@
         "variants_count": 75,
         "sealed_count": 1,
         "release_date": "2025-01-21T00:00:00.000Z",
-        "set_value_usd": 19.49,
-        "set_value_change_7d_pct": -1.585264,
-        "set_value_change_30d_pct": -1.936557,
-        "set_value_change_90d_pct": 0.2
+        "set_value_usd": 20,
+        "set_value_change_7d_pct": 4.095055,
+        "set_value_change_30d_pct": 2.75054,
+        "set_value_change_90d_pct": -5.59619
     },
     {
         "id": "sv-prismatic-evolutions-pokemon",
@@ -594,10 +594,10 @@
         "variants_count": 2275,
         "sealed_count": 43,
         "release_date": "2025-01-17T00:00:00.000Z",
-        "set_value_usd": 4890.9,
-        "set_value_change_7d_pct": 2.503173,
-        "set_value_change_30d_pct": 0.617806,
-        "set_value_change_90d_pct": 7.121971
+        "set_value_usd": 4701.34,
+        "set_value_change_7d_pct": -0.866007,
+        "set_value_change_30d_pct": 0.642148,
+        "set_value_change_90d_pct": 5.640641
     },
     {
         "id": "sv08-surging-sparks-pokemon",
@@ -609,10 +609,10 @@
         "variants_count": 2136,
         "sealed_count": 27,
         "release_date": "2024-11-08T00:00:00.000Z",
-        "set_value_usd": 1154.42,
-        "set_value_change_7d_pct": -0.194597,
-        "set_value_change_30d_pct": -0.212116,
-        "set_value_change_90d_pct": 39.710589
+        "set_value_usd": 1108.15,
+        "set_value_change_7d_pct": 0.126588,
+        "set_value_change_30d_pct": 0.334566,
+        "set_value_change_90d_pct": 44.069574
     },
     {
         "id": "sv07-stellar-crown-pokemon",
@@ -624,10 +624,10 @@
         "variants_count": 1560,
         "sealed_count": 24,
         "release_date": "2024-09-13T00:00:00.000Z",
-        "set_value_usd": 627.48,
-        "set_value_change_7d_pct": 1.97933,
-        "set_value_change_30d_pct": 3.114778,
-        "set_value_change_90d_pct": 11.77835
+        "set_value_usd": 585.28,
+        "set_value_change_7d_pct": -3.325572,
+        "set_value_change_30d_pct": -3.110908,
+        "set_value_change_90d_pct": 4.283967
     },
     {
         "id": "trick-or-trade-booster-bundle-2024-pokemon",
@@ -639,10 +639,10 @@
         "variants_count": 150,
         "sealed_count": 5,
         "release_date": "2024-08-30T00:00:00.000Z",
-        "set_value_usd": 16.48,
-        "set_value_change_7d_pct": 2.526135,
-        "set_value_change_30d_pct": -2.095752,
-        "set_value_change_90d_pct": 11.83588
+        "set_value_usd": 15.36,
+        "set_value_change_7d_pct": 0.90752,
+        "set_value_change_30d_pct": 1.451927,
+        "set_value_change_90d_pct": 6.611094
     },
     {
         "id": "sv-shrouded-fable-pokemon",
@@ -654,10 +654,10 @@
         "variants_count": 845,
         "sealed_count": 23,
         "release_date": "2024-08-02T00:00:00.000Z",
-        "set_value_usd": 816.25,
-        "set_value_change_7d_pct": -0.582874,
-        "set_value_change_30d_pct": -1.612797,
-        "set_value_change_90d_pct": -2.831117
+        "set_value_usd": 812.48,
+        "set_value_change_7d_pct": -0.129873,
+        "set_value_change_30d_pct": 0.040264,
+        "set_value_change_90d_pct": -0.252396
     },
     {
         "id": "battle-academy-2024-pokemon",
@@ -669,10 +669,10 @@
         "variants_count": 695,
         "sealed_count": 1,
         "release_date": "2024-06-21T00:00:00.000Z",
-        "set_value_usd": 72.52,
-        "set_value_change_7d_pct": 1.153964,
-        "set_value_change_30d_pct": 1.246921,
-        "set_value_change_90d_pct": 8.884927
+        "set_value_usd": 73.81,
+        "set_value_change_7d_pct": 1.648713,
+        "set_value_change_30d_pct": 2.350745,
+        "set_value_change_90d_pct": 9.821072
     },
     {
         "id": "sv06-twilight-masquerade-pokemon",
@@ -684,10 +684,10 @@
         "variants_count": 1925,
         "sealed_count": 24,
         "release_date": "2024-05-24T00:00:00.000Z",
-        "set_value_usd": 1190.68,
-        "set_value_change_7d_pct": -0.961169,
-        "set_value_change_30d_pct": -0.878044,
-        "set_value_change_90d_pct": -1.228959
+        "set_value_usd": 1145.38,
+        "set_value_change_7d_pct": -1.517368,
+        "set_value_change_30d_pct": -2.889235,
+        "set_value_change_90d_pct": -5.2934
     },
     {
         "id": "sv05-temporal-forces-pokemon",
@@ -699,10 +699,10 @@
         "variants_count": 1855,
         "sealed_count": 31,
         "release_date": "2024-03-22T00:00:00.000Z",
-        "set_value_usd": 1162.62,
-        "set_value_change_7d_pct": 0.173888,
-        "set_value_change_30d_pct": -0.41233,
-        "set_value_change_90d_pct": 1.207717
+        "set_value_usd": 1151.93,
+        "set_value_change_7d_pct": -0.439918,
+        "set_value_change_30d_pct": -1.307055,
+        "set_value_change_90d_pct": -0.861804
     },
     {
         "id": "sv-paldean-fates-pokemon",
@@ -714,10 +714,10 @@
         "variants_count": 1695,
         "sealed_count": 37,
         "release_date": "2024-01-26T00:00:00.000Z",
-        "set_value_usd": 2513.94,
-        "set_value_change_7d_pct": -0.160376,
-        "set_value_change_30d_pct": 0.18621,
-        "set_value_change_90d_pct": 7.887814
+        "set_value_usd": 2413.61,
+        "set_value_change_7d_pct": -1.066514,
+        "set_value_change_30d_pct": -2.676505,
+        "set_value_change_90d_pct": 1.134523
     },
     {
         "id": "trading-card-game-classic-pokemon",
@@ -729,10 +729,10 @@
         "variants_count": 510,
         "sealed_count": 1,
         "release_date": "2023-11-17T00:00:00.000Z",
-        "set_value_usd": 686.79,
-        "set_value_change_7d_pct": 1.185315,
-        "set_value_change_30d_pct": 2.779371,
-        "set_value_change_90d_pct": 3.981134
+        "set_value_usd": 687.88,
+        "set_value_change_7d_pct": 0.720362,
+        "set_value_change_30d_pct": 5.216607,
+        "set_value_change_90d_pct": 7.207727
     },
     {
         "id": "sv04-paradox-rift-pokemon",
@@ -744,10 +744,10 @@
         "variants_count": 2200,
         "sealed_count": 31,
         "release_date": "2023-11-03T00:00:00.000Z",
-        "set_value_usd": 1147.84,
-        "set_value_change_7d_pct": 0.223812,
-        "set_value_change_30d_pct": -0.616153,
-        "set_value_change_90d_pct": -2.450197
+        "set_value_usd": 1119.9,
+        "set_value_change_7d_pct": 0.097316,
+        "set_value_change_30d_pct": -2.165512,
+        "set_value_change_90d_pct": -4.4103
     },
     {
         "id": "my-first-battle-pokemon",
@@ -759,10 +759,10 @@
         "variants_count": 240,
         "sealed_count": 2,
         "release_date": "2023-09-29T00:00:00.000Z",
-        "set_value_usd": 255.54,
-        "set_value_change_7d_pct": 1.760486,
-        "set_value_change_30d_pct": 18.513443,
-        "set_value_change_90d_pct": 29.222169
+        "set_value_usd": 260.18,
+        "set_value_change_7d_pct": 1.387224,
+        "set_value_change_30d_pct": 11.13561,
+        "set_value_change_90d_pct": 29.969598
     },
     {
         "id": "sv-scarlet-violet-151-pokemon",
@@ -774,10 +774,10 @@
         "variants_count": 1840,
         "sealed_count": 34,
         "release_date": "2023-09-22T00:00:00.000Z",
-        "set_value_usd": 1702.18,
-        "set_value_change_7d_pct": -1.166532,
-        "set_value_change_30d_pct": -3.406899,
-        "set_value_change_90d_pct": -2.197958
+        "set_value_usd": 1686.22,
+        "set_value_change_7d_pct": 0.819873,
+        "set_value_change_30d_pct": -2.121819,
+        "set_value_change_90d_pct": -5.773347
     },
     {
         "id": "mcdonald-s-promos-2023-pokemon",
@@ -789,10 +789,10 @@
         "variants_count": 75,
         "sealed_count": 1,
         "release_date": "2023-09-12T00:00:00.000Z",
-        "set_value_usd": 19.04,
-        "set_value_change_7d_pct": -0.972211,
-        "set_value_change_30d_pct": 1.118787,
-        "set_value_change_90d_pct": 12.271056
+        "set_value_usd": 18.94,
+        "set_value_change_7d_pct": 2.478131,
+        "set_value_change_30d_pct": 8.385892,
+        "set_value_change_90d_pct": 25.494525
     },
     {
         "id": "trick-or-trade-booster-bundle-2023-pokemon",
@@ -804,10 +804,10 @@
         "variants_count": 155,
         "sealed_count": 4,
         "release_date": "2023-09-01T00:00:00.000Z",
-        "set_value_usd": 9.4,
-        "set_value_change_7d_pct": 2.368213,
-        "set_value_change_30d_pct": 4.556585,
-        "set_value_change_90d_pct": 26.199691
+        "set_value_usd": 9.35,
+        "set_value_change_7d_pct": 1.468043,
+        "set_value_change_30d_pct": 7.058834,
+        "set_value_change_90d_pct": 26.593989
     },
     {
         "id": "sv03-obsidian-flames-pokemon",
@@ -819,25 +819,25 @@
         "variants_count": 2070,
         "sealed_count": 24,
         "release_date": "2023-08-11T00:00:00.000Z",
-        "set_value_usd": 423.15,
-        "set_value_change_7d_pct": 1.450518,
-        "set_value_change_30d_pct": -2.838522,
-        "set_value_change_90d_pct": -9.770692
+        "set_value_usd": 430.95,
+        "set_value_change_7d_pct": 3.788184,
+        "set_value_change_30d_pct": -1.832215,
+        "set_value_change_90d_pct": -8.714188
     },
     {
         "id": "southeast-asia-exclusives-pokemon",
         "name": "Southeast Asia Exclusives",
         "game_id": "pokemon",
         "game": "Pokemon",
-        "count": 35,
-        "cards_count": 35,
-        "variants_count": 175,
+        "count": 37,
+        "cards_count": 37,
+        "variants_count": 181,
         "sealed_count": 0,
         "release_date": "2023-08-05T00:00:00.000Z",
-        "set_value_usd": 569.96,
-        "set_value_change_7d_pct": -0.034777,
-        "set_value_change_30d_pct": 0.198355,
-        "set_value_change_90d_pct": -1.757009
+        "set_value_usd": 662.29,
+        "set_value_change_7d_pct": 307.289269,
+        "set_value_change_30d_pct": 563.637905,
+        "set_value_change_90d_pct": 73.853201
     },
     {
         "id": "sv02-paldea-evolved-pokemon",
@@ -849,10 +849,10 @@
         "variants_count": 2320,
         "sealed_count": 27,
         "release_date": "2023-06-09T00:00:00.000Z",
-        "set_value_usd": 1717.41,
-        "set_value_change_7d_pct": -0.777568,
-        "set_value_change_30d_pct": -2.176977,
-        "set_value_change_90d_pct": -8.731385
+        "set_value_usd": 1707.77,
+        "set_value_change_7d_pct": 0.940497,
+        "set_value_change_30d_pct": -0.625952,
+        "set_value_change_90d_pct": -7.749255
     },
     {
         "id": "sve-scarlet-violet-energies-pokemon",
@@ -864,10 +864,10 @@
         "variants_count": 285,
         "sealed_count": 0,
         "release_date": "2023-03-31T00:00:00.000Z",
-        "set_value_usd": 37.89,
-        "set_value_change_7d_pct": 1.127509,
-        "set_value_change_30d_pct": 4.731438,
-        "set_value_change_90d_pct": 16.592367
+        "set_value_usd": 38.47,
+        "set_value_change_7d_pct": 2.179493,
+        "set_value_change_30d_pct": 6.614255,
+        "set_value_change_90d_pct": 18.684032
     },
     {
         "id": "sv-scarlet-violet-promo-cards-pokemon",
@@ -879,10 +879,10 @@
         "variants_count": 1418,
         "sealed_count": 0,
         "release_date": "2023-03-31T00:00:00.000Z",
-        "set_value_usd": 8857.31,
-        "set_value_change_7d_pct": 0.654935,
-        "set_value_change_30d_pct": 0.877475,
-        "set_value_change_90d_pct": 9.002577
+        "set_value_usd": 8738.45,
+        "set_value_change_7d_pct": -0.707771,
+        "set_value_change_30d_pct": 0.56113,
+        "set_value_change_90d_pct": 6.994084
     },
     {
         "id": "sv01-scarlet-violet-base-set-pokemon",
@@ -894,25 +894,10 @@
         "variants_count": 2296,
         "sealed_count": 31,
         "release_date": "2023-03-31T00:00:00.000Z",
-        "set_value_usd": 708.21,
-        "set_value_change_7d_pct": 0.14205,
-        "set_value_change_30d_pct": -2.388299,
-        "set_value_change_90d_pct": 8.710523
-    },
-    {
-        "id": "swsh-crown-zenith-pokemon",
-        "name": "SWSH: Crown Zenith",
-        "game_id": "pokemon",
-        "game": "Pokemon",
-        "count": 181,
-        "cards_count": 181,
-        "variants_count": 1465,
-        "sealed_count": 45,
-        "release_date": "2023-01-20T00:00:00.000Z",
-        "set_value_usd": 284.52,
-        "set_value_change_7d_pct": 1.768697,
-        "set_value_change_30d_pct": 0.898283,
-        "set_value_change_90d_pct": 3.972724
+        "set_value_usd": 709.31,
+        "set_value_change_7d_pct": 1.014901,
+        "set_value_change_30d_pct": -1.72006,
+        "set_value_change_90d_pct": 6.371831
     },
     {
         "id": "swsh-crown-zenith-galarian-gallery-pokemon",
@@ -924,10 +909,25 @@
         "variants_count": 350,
         "sealed_count": 0,
         "release_date": "2023-01-20T00:00:00.000Z",
-        "set_value_usd": 2084.49,
-        "set_value_change_7d_pct": -1.323721,
-        "set_value_change_30d_pct": -4.636721,
-        "set_value_change_90d_pct": -5.10789
+        "set_value_usd": 1995.72,
+        "set_value_change_7d_pct": -2.031919,
+        "set_value_change_30d_pct": -7.385399,
+        "set_value_change_90d_pct": -9.862854
+    },
+    {
+        "id": "swsh-crown-zenith-pokemon",
+        "name": "SWSH: Crown Zenith",
+        "game_id": "pokemon",
+        "game": "Pokemon",
+        "count": 181,
+        "cards_count": 181,
+        "variants_count": 1465,
+        "sealed_count": 45,
+        "release_date": "2023-01-20T00:00:00.000Z",
+        "set_value_usd": 282.91,
+        "set_value_change_7d_pct": 2.63401,
+        "set_value_change_30d_pct": 3.265607,
+        "set_value_change_90d_pct": -2.500874
     },
     {
         "id": "prize-pack-series-cards-pokemon",
@@ -939,25 +939,10 @@
         "variants_count": 5377,
         "sealed_count": 9,
         "release_date": "2022-11-30T00:00:00.000Z",
-        "set_value_usd": 17197.59,
-        "set_value_change_7d_pct": 0.652247,
-        "set_value_change_30d_pct": 9.788607,
-        "set_value_change_90d_pct": 30.67876
-    },
-    {
-        "id": "swsh12-silver-tempest-trainer-gallery-pokemon",
-        "name": "SWSH12: Silver Tempest Trainer Gallery",
-        "game_id": "pokemon",
-        "game": "Pokemon",
-        "count": 30,
-        "cards_count": 30,
-        "variants_count": 150,
-        "sealed_count": 0,
-        "release_date": "2022-11-11T00:00:00.000Z",
-        "set_value_usd": 427.91,
-        "set_value_change_7d_pct": 0.083796,
-        "set_value_change_30d_pct": -4.396342,
-        "set_value_change_90d_pct": -4.952052
+        "set_value_usd": 17509.21,
+        "set_value_change_7d_pct": 0.931587,
+        "set_value_change_30d_pct": 8.642257,
+        "set_value_change_90d_pct": 27.032536
     },
     {
         "id": "swsh12-silver-tempest-pokemon",
@@ -969,25 +954,25 @@
         "variants_count": 1845,
         "sealed_count": 28,
         "release_date": "2022-11-11T00:00:00.000Z",
-        "set_value_usd": 943.66,
-        "set_value_change_7d_pct": 0.196971,
-        "set_value_change_30d_pct": 0.176184,
-        "set_value_change_90d_pct": 5.751988
+        "set_value_usd": 922.73,
+        "set_value_change_7d_pct": -1.683964,
+        "set_value_change_30d_pct": -2.760167,
+        "set_value_change_90d_pct": 0.847023
     },
     {
-        "id": "swsh11-lost-origin-pokemon",
-        "name": "SWSH11: Lost Origin",
+        "id": "swsh12-silver-tempest-trainer-gallery-pokemon",
+        "name": "SWSH12: Silver Tempest Trainer Gallery",
         "game_id": "pokemon",
         "game": "Pokemon",
-        "count": 233,
-        "cards_count": 233,
-        "variants_count": 1910,
-        "sealed_count": 43,
-        "release_date": "2022-09-09T00:00:00.000Z",
-        "set_value_usd": 1387.91,
-        "set_value_change_7d_pct": 0.00119,
-        "set_value_change_30d_pct": -1.885146,
-        "set_value_change_90d_pct": 0.481314
+        "count": 30,
+        "cards_count": 30,
+        "variants_count": 150,
+        "sealed_count": 0,
+        "release_date": "2022-11-11T00:00:00.000Z",
+        "set_value_usd": 419.7,
+        "set_value_change_7d_pct": -0.574643,
+        "set_value_change_30d_pct": -2.544815,
+        "set_value_change_90d_pct": -11.288149
     },
     {
         "id": "swsh11-lost-origin-trainer-gallery-pokemon",
@@ -999,10 +984,25 @@
         "variants_count": 150,
         "sealed_count": 0,
         "release_date": "2022-09-09T00:00:00.000Z",
-        "set_value_usd": 525.86,
-        "set_value_change_7d_pct": -1.117631,
-        "set_value_change_30d_pct": -1.21598,
-        "set_value_change_90d_pct": -6.419243
+        "set_value_usd": 517.55,
+        "set_value_change_7d_pct": -0.492339,
+        "set_value_change_30d_pct": -3.676102,
+        "set_value_change_90d_pct": -7.925531
+    },
+    {
+        "id": "swsh11-lost-origin-pokemon",
+        "name": "SWSH11: Lost Origin",
+        "game_id": "pokemon",
+        "game": "Pokemon",
+        "count": 233,
+        "cards_count": 233,
+        "variants_count": 1910,
+        "sealed_count": 43,
+        "release_date": "2022-09-09T00:00:00.000Z",
+        "set_value_usd": 1324.42,
+        "set_value_change_7d_pct": -0.154086,
+        "set_value_change_30d_pct": -5.130095,
+        "set_value_change_90d_pct": -5.379201
     },
     {
         "id": "trick-or-trade-booster-bundle-pokemon",
@@ -1014,10 +1014,10 @@
         "variants_count": 150,
         "sealed_count": 3,
         "release_date": "2022-09-01T00:00:00.000Z",
-        "set_value_usd": 12.62,
-        "set_value_change_7d_pct": 1.690578,
-        "set_value_change_30d_pct": 1.695769,
-        "set_value_change_90d_pct": 53.601173
+        "set_value_usd": 13.01,
+        "set_value_change_7d_pct": 5.948301,
+        "set_value_change_30d_pct": 56.323559,
+        "set_value_change_90d_pct": 64.178447
     },
     {
         "id": "mcdonald-s-promos-2022-pokemon",
@@ -1029,10 +1029,10 @@
         "variants_count": 75,
         "sealed_count": 1,
         "release_date": "2022-08-03T00:00:00.000Z",
-        "set_value_usd": 14.73,
-        "set_value_change_7d_pct": 3.857413,
-        "set_value_change_30d_pct": 4.96184,
-        "set_value_change_90d_pct": 19.130815
+        "set_value_usd": 14.35,
+        "set_value_change_7d_pct": -0.981296,
+        "set_value_change_30d_pct": -2.181066,
+        "set_value_change_90d_pct": -4.27777
     },
     {
         "id": "pokemon-go-pokemon",
@@ -1044,10 +1044,10 @@
         "variants_count": 826,
         "sealed_count": 38,
         "release_date": "2022-07-01T00:00:00.000Z",
-        "set_value_usd": 432.85,
-        "set_value_change_7d_pct": 0.43077,
-        "set_value_change_30d_pct": 1.462193,
-        "set_value_change_90d_pct": -0.147701
+        "set_value_usd": 423.68,
+        "set_value_change_7d_pct": 0.227409,
+        "set_value_change_30d_pct": -1.31518,
+        "set_value_change_90d_pct": -2.070763
     },
     {
         "id": "swsh10-astral-radiance-pokemon",
@@ -1059,10 +1059,10 @@
         "variants_count": 1765,
         "sealed_count": 31,
         "release_date": "2022-05-27T00:00:00.000Z",
-        "set_value_usd": 901.34,
-        "set_value_change_7d_pct": -0.220451,
-        "set_value_change_30d_pct": 1.908166,
-        "set_value_change_90d_pct": 1.347974
+        "set_value_usd": 893.49,
+        "set_value_change_7d_pct": 0.286255,
+        "set_value_change_30d_pct": 1.621239,
+        "set_value_change_90d_pct": 0.843416
     },
     {
         "id": "swsh10-astral-radiance-trainer-gallery-pokemon",
@@ -1074,10 +1074,10 @@
         "variants_count": 150,
         "sealed_count": 0,
         "release_date": "2022-05-27T00:00:00.000Z",
-        "set_value_usd": 368.86,
-        "set_value_change_7d_pct": -1.736694,
-        "set_value_change_30d_pct": -3.362603,
-        "set_value_change_90d_pct": -10.786238
+        "set_value_usd": 356.47,
+        "set_value_change_7d_pct": -0.533381,
+        "set_value_change_30d_pct": -5.470386,
+        "set_value_change_90d_pct": -12.363855
     },
     {
         "id": "battle-academy-2022-pokemon",
@@ -1089,10 +1089,10 @@
         "variants_count": 695,
         "sealed_count": 2,
         "release_date": "2022-04-01T00:00:00.000Z",
-        "set_value_usd": 46.25,
-        "set_value_change_7d_pct": 1.507271,
-        "set_value_change_30d_pct": 20.271639,
-        "set_value_change_90d_pct": 32.220296
+        "set_value_usd": 46.07,
+        "set_value_change_7d_pct": 2.805168,
+        "set_value_change_30d_pct": 6.467117,
+        "set_value_change_90d_pct": 33.255832
     },
     {
         "id": "swsh09-brilliant-stars-pokemon",
@@ -1104,10 +1104,10 @@
         "variants_count": 1690,
         "sealed_count": 29,
         "release_date": "2022-02-25T00:00:00.000Z",
-        "set_value_usd": 740.55,
-        "set_value_change_7d_pct": -1.433404,
-        "set_value_change_30d_pct": 8.232166,
-        "set_value_change_90d_pct": 5.602458
+        "set_value_usd": 741.52,
+        "set_value_change_7d_pct": 1.101191,
+        "set_value_change_30d_pct": 8.425212,
+        "set_value_change_90d_pct": 3.806617
     },
     {
         "id": "swsh09-brilliant-stars-trainer-gallery-pokemon",
@@ -1119,10 +1119,10 @@
         "variants_count": 150,
         "sealed_count": 0,
         "release_date": "2022-02-25T00:00:00.000Z",
-        "set_value_usd": 634.45,
-        "set_value_change_7d_pct": -0.433684,
-        "set_value_change_30d_pct": -0.05019,
-        "set_value_change_90d_pct": -3.909132
+        "set_value_usd": 616.12,
+        "set_value_change_7d_pct": -1.752429,
+        "set_value_change_30d_pct": -2.884368,
+        "set_value_change_90d_pct": -4.180604
     },
     {
         "id": "swsh08-fusion-strike-pokemon",
@@ -1134,25 +1134,10 @@
         "variants_count": 2566,
         "sealed_count": 33,
         "release_date": "2021-11-12T00:00:00.000Z",
-        "set_value_usd": 2220.85,
-        "set_value_change_7d_pct": -0.457629,
-        "set_value_change_30d_pct": -2.58167,
-        "set_value_change_90d_pct": -4.936809
-    },
-    {
-        "id": "celebrations-classic-collection-pokemon",
-        "name": "Celebrations: Classic Collection",
-        "game_id": "pokemon",
-        "game": "Pokemon",
-        "count": 25,
-        "cards_count": 25,
-        "variants_count": 125,
-        "sealed_count": 0,
-        "release_date": "2021-10-08T00:00:00.000Z",
-        "set_value_usd": 412.51,
-        "set_value_change_7d_pct": -0.44228,
-        "set_value_change_30d_pct": 1.178073,
-        "set_value_change_90d_pct": 1.342821
+        "set_value_usd": 2177.93,
+        "set_value_change_7d_pct": -1.71037,
+        "set_value_change_30d_pct": -2.930458,
+        "set_value_change_90d_pct": -5.544071
     },
     {
         "id": "celebrations-pokemon",
@@ -1164,10 +1149,25 @@
         "variants_count": 195,
         "sealed_count": 36,
         "release_date": "2021-10-08T00:00:00.000Z",
-        "set_value_usd": 92.85,
-        "set_value_change_7d_pct": -0.237556,
-        "set_value_change_30d_pct": 0.157676,
-        "set_value_change_90d_pct": 2.927568
+        "set_value_usd": 90.8,
+        "set_value_change_7d_pct": 1.221184,
+        "set_value_change_30d_pct": -1.276089,
+        "set_value_change_90d_pct": -1.145584
+    },
+    {
+        "id": "celebrations-classic-collection-pokemon",
+        "name": "Celebrations: Classic Collection",
+        "game_id": "pokemon",
+        "game": "Pokemon",
+        "count": 25,
+        "cards_count": 25,
+        "variants_count": 125,
+        "sealed_count": 0,
+        "release_date": "2021-10-08T00:00:00.000Z",
+        "set_value_usd": 396.59,
+        "set_value_change_7d_pct": -2.272608,
+        "set_value_change_30d_pct": -4.152607,
+        "set_value_change_90d_pct": -5.482568
     },
     {
         "id": "swsh07-evolving-skies-pokemon",
@@ -1179,10 +1179,10 @@
         "variants_count": 1935,
         "sealed_count": 33,
         "release_date": "2021-08-27T00:00:00.000Z",
-        "set_value_usd": 7556.59,
-        "set_value_change_7d_pct": -2.738849,
-        "set_value_change_30d_pct": -3.353815,
-        "set_value_change_90d_pct": -9.637773
+        "set_value_usd": 7393.09,
+        "set_value_change_7d_pct": 0.011635,
+        "set_value_change_30d_pct": -1.326577,
+        "set_value_change_90d_pct": -2.343759
     },
     {
         "id": "swsh06-chilling-reign-pokemon",
@@ -1194,10 +1194,10 @@
         "variants_count": 1920,
         "sealed_count": 28,
         "release_date": "2021-06-18T00:00:00.000Z",
-        "set_value_usd": 2010.18,
-        "set_value_change_7d_pct": 0.29053,
-        "set_value_change_30d_pct": 0.510147,
-        "set_value_change_90d_pct": 1.884054
+        "set_value_usd": 1960.08,
+        "set_value_change_7d_pct": -1.692799,
+        "set_value_change_30d_pct": -1.780219,
+        "set_value_change_90d_pct": -0.565186
     },
     {
         "id": "swsh05-battle-styles-pokemon",
@@ -1209,10 +1209,10 @@
         "variants_count": 1625,
         "sealed_count": 30,
         "release_date": "2021-03-19T00:00:00.000Z",
-        "set_value_usd": 805.27,
-        "set_value_change_7d_pct": -0.212448,
-        "set_value_change_30d_pct": 0.91895,
-        "set_value_change_90d_pct": 1.221179
+        "set_value_usd": 806.66,
+        "set_value_change_7d_pct": 0.663166,
+        "set_value_change_30d_pct": 1.303902,
+        "set_value_change_90d_pct": 3.442653
     },
     {
         "id": "shining-fates-shiny-vault-pokemon",
@@ -1224,10 +1224,10 @@
         "variants_count": 610,
         "sealed_count": 0,
         "release_date": "2021-02-19T00:00:00.000Z",
-        "set_value_usd": 652.8,
-        "set_value_change_7d_pct": 2.240843,
-        "set_value_change_30d_pct": 2.831952,
-        "set_value_change_90d_pct": 7.496049
+        "set_value_usd": 634.96,
+        "set_value_change_7d_pct": -1.744752,
+        "set_value_change_30d_pct": -0.702566,
+        "set_value_change_90d_pct": 4.873121
     },
     {
         "id": "shining-fates-pokemon",
@@ -1239,10 +1239,10 @@
         "variants_count": 670,
         "sealed_count": 28,
         "release_date": "2021-02-19T00:00:00.000Z",
-        "set_value_usd": 90.22,
-        "set_value_change_7d_pct": -1.75875,
-        "set_value_change_30d_pct": 2.342688,
-        "set_value_change_90d_pct": 2.21575
+        "set_value_usd": 88.75,
+        "set_value_change_7d_pct": 1.697537,
+        "set_value_change_30d_pct": 1.226842,
+        "set_value_change_90d_pct": 3.097234
     },
     {
         "id": "mcdonald-s-25th-anniversary-promos-pokemon",
@@ -1254,10 +1254,10 @@
         "variants_count": 250,
         "sealed_count": 1,
         "release_date": "2021-02-09T00:00:00.000Z",
-        "set_value_usd": 99.41,
-        "set_value_change_7d_pct": -0.465822,
-        "set_value_change_30d_pct": 3.148365,
-        "set_value_change_90d_pct": 12.708161
+        "set_value_usd": 97.35,
+        "set_value_change_7d_pct": -1.818197,
+        "set_value_change_30d_pct": -0.41429,
+        "set_value_change_90d_pct": 6.063352
     },
     {
         "id": "swsh04-vivid-voltage-pokemon",
@@ -1269,10 +1269,10 @@
         "variants_count": 1810,
         "sealed_count": 27,
         "release_date": "2020-11-13T00:00:00.000Z",
-        "set_value_usd": 558.99,
-        "set_value_change_7d_pct": 0.588998,
-        "set_value_change_30d_pct": 1.815571,
-        "set_value_change_90d_pct": -2.149768
+        "set_value_usd": 549.19,
+        "set_value_change_7d_pct": -0.280754,
+        "set_value_change_30d_pct": -1.971127,
+        "set_value_change_90d_pct": -1.11406
     },
     {
         "id": "champion-s-path-pokemon",
@@ -1284,10 +1284,10 @@
         "variants_count": 735,
         "sealed_count": 17,
         "release_date": "2020-09-25T00:00:00.000Z",
-        "set_value_usd": 490.05,
-        "set_value_change_7d_pct": -2.086601,
-        "set_value_change_30d_pct": -5.088602,
-        "set_value_change_90d_pct": -10.084338
+        "set_value_usd": 483.91,
+        "set_value_change_7d_pct": -0.983379,
+        "set_value_change_30d_pct": -5.638092,
+        "set_value_change_90d_pct": -10.588864
     },
     {
         "id": "swsh03-darkness-ablaze-pokemon",
@@ -1299,10 +1299,10 @@
         "variants_count": 1855,
         "sealed_count": 28,
         "release_date": "2020-08-14T00:00:00.000Z",
-        "set_value_usd": 295.51,
-        "set_value_change_7d_pct": -0.161192,
-        "set_value_change_30d_pct": 12.760969,
-        "set_value_change_90d_pct": 12.99192
+        "set_value_usd": 292.63,
+        "set_value_change_7d_pct": -0.07962,
+        "set_value_change_30d_pct": 5.024446,
+        "set_value_change_90d_pct": 13.680124
     },
     {
         "id": "battle-academy-pokemon",
@@ -1314,10 +1314,10 @@
         "variants_count": 695,
         "sealed_count": 1,
         "release_date": "2020-07-31T00:00:00.000Z",
-        "set_value_usd": 100.85,
-        "set_value_change_7d_pct": 1.214624,
-        "set_value_change_30d_pct": 4.542659,
-        "set_value_change_90d_pct": 8.472223
+        "set_value_usd": 99.28,
+        "set_value_change_7d_pct": -0.780831,
+        "set_value_change_30d_pct": 1.106152,
+        "set_value_change_90d_pct": 3.242683
     },
     {
         "id": "swsh02-rebel-clash-pokemon",
@@ -1329,10 +1329,10 @@
         "variants_count": 1880,
         "sealed_count": 30,
         "release_date": "2020-05-01T00:00:00.000Z",
-        "set_value_usd": 627.61,
-        "set_value_change_7d_pct": 0.428457,
-        "set_value_change_30d_pct": 5.757906,
-        "set_value_change_90d_pct": 18.175346
+        "set_value_usd": 623.99,
+        "set_value_change_7d_pct": 0.441619,
+        "set_value_change_30d_pct": 3.781553,
+        "set_value_change_90d_pct": 16.712812
     },
     {
         "id": "swsh01-sword-shield-base-set-pokemon",
@@ -1344,10 +1344,10 @@
         "variants_count": 2100,
         "sealed_count": 43,
         "release_date": "2020-02-07T00:00:00.000Z",
-        "set_value_usd": 618.83,
-        "set_value_change_7d_pct": 0.631572,
-        "set_value_change_30d_pct": 2.908393,
-        "set_value_change_90d_pct": 2.931308
+        "set_value_usd": 621.6,
+        "set_value_change_7d_pct": 2.140015,
+        "set_value_change_30d_pct": 4.073104,
+        "set_value_change_90d_pct": 5.474356
     },
     {
         "id": "swsh-sword-shield-promo-cards-pokemon",
@@ -1359,10 +1359,10 @@
         "variants_count": 1715,
         "sealed_count": 0,
         "release_date": "2019-11-15T00:00:00.000Z",
-        "set_value_usd": 9966.87,
-        "set_value_change_7d_pct": 0.061862,
-        "set_value_change_30d_pct": 0.871537,
-        "set_value_change_90d_pct": 5.284387
+        "set_value_usd": 9896.86,
+        "set_value_change_7d_pct": -0.258038,
+        "set_value_change_30d_pct": 0.159234,
+        "set_value_change_90d_pct": 4.036976
     },
     {
         "id": "sm-cosmic-eclipse-pokemon",
@@ -1374,10 +1374,10 @@
         "variants_count": 2370,
         "sealed_count": 20,
         "release_date": "2019-11-01T00:00:00.000Z",
-        "set_value_usd": 6815.37,
-        "set_value_change_7d_pct": -0.530436,
-        "set_value_change_30d_pct": 0.436189,
-        "set_value_change_90d_pct": 3.881444
+        "set_value_usd": 6755.52,
+        "set_value_change_7d_pct": -0.654611,
+        "set_value_change_30d_pct": -1.486837,
+        "set_value_change_90d_pct": 2.110844
     },
     {
         "id": "mcdonald-s-promos-2019-pokemon",
@@ -1389,25 +1389,10 @@
         "variants_count": 60,
         "sealed_count": 0,
         "release_date": "2019-10-01T00:00:00.000Z",
-        "set_value_usd": 197.08,
-        "set_value_change_7d_pct": 0.851606,
-        "set_value_change_30d_pct": 4.279348,
-        "set_value_change_90d_pct": 12.345369
-    },
-    {
-        "id": "hidden-fates-shiny-vault-pokemon",
-        "name": "Hidden Fates: Shiny Vault",
-        "game_id": "pokemon",
-        "game": "Pokemon",
-        "count": 94,
-        "cards_count": 94,
-        "variants_count": 470,
-        "sealed_count": 0,
-        "release_date": "2019-08-23T00:00:00.000Z",
-        "set_value_usd": 3505.3,
-        "set_value_change_7d_pct": 0.713239,
-        "set_value_change_30d_pct": 3.533429,
-        "set_value_change_90d_pct": 5.372633
+        "set_value_usd": 198.05,
+        "set_value_change_7d_pct": 0.362358,
+        "set_value_change_30d_pct": 4.977786,
+        "set_value_change_90d_pct": 11.648886
     },
     {
         "id": "hidden-fates-pokemon",
@@ -1419,10 +1404,25 @@
         "variants_count": 670,
         "sealed_count": 18,
         "release_date": "2019-08-23T00:00:00.000Z",
-        "set_value_usd": 330.13,
-        "set_value_change_7d_pct": -0.982073,
-        "set_value_change_30d_pct": 0.428016,
-        "set_value_change_90d_pct": -2.896781
+        "set_value_usd": 320.25,
+        "set_value_change_7d_pct": -0.506077,
+        "set_value_change_30d_pct": -2.345303,
+        "set_value_change_90d_pct": -1.371679
+    },
+    {
+        "id": "hidden-fates-shiny-vault-pokemon",
+        "name": "Hidden Fates: Shiny Vault",
+        "game_id": "pokemon",
+        "game": "Pokemon",
+        "count": 94,
+        "cards_count": 94,
+        "variants_count": 470,
+        "sealed_count": 0,
+        "release_date": "2019-08-23T00:00:00.000Z",
+        "set_value_usd": 3484.12,
+        "set_value_change_7d_pct": -0.214446,
+        "set_value_change_30d_pct": 0.645117,
+        "set_value_change_90d_pct": 4.445369
     },
     {
         "id": "sm-unified-minds-pokemon",
@@ -1434,10 +1434,10 @@
         "variants_count": 2350,
         "sealed_count": 24,
         "release_date": "2019-08-02T00:00:00.000Z",
-        "set_value_usd": 5305.9,
-        "set_value_change_7d_pct": 0.771274,
-        "set_value_change_30d_pct": 3.435898,
-        "set_value_change_90d_pct": 12.906918
+        "set_value_usd": 5368.08,
+        "set_value_change_7d_pct": 1.148343,
+        "set_value_change_30d_pct": 3.994078,
+        "set_value_change_90d_pct": 12.110888
     },
     {
         "id": "sm-unbroken-bonds-pokemon",
@@ -1449,10 +1449,10 @@
         "variants_count": 2130,
         "sealed_count": 21,
         "release_date": "2019-05-03T00:00:00.000Z",
-        "set_value_usd": 4468.35,
-        "set_value_change_7d_pct": 0.160872,
-        "set_value_change_30d_pct": 2.487647,
-        "set_value_change_90d_pct": 13.252999
+        "set_value_usd": 4484.32,
+        "set_value_change_7d_pct": 1.083228,
+        "set_value_change_30d_pct": 1.13709,
+        "set_value_change_90d_pct": 13.033722
     },
     {
         "id": "detective-pikachu-pokemon",
@@ -1464,10 +1464,10 @@
         "variants_count": 130,
         "sealed_count": 14,
         "release_date": "2019-04-05T00:00:00.000Z",
-        "set_value_usd": 80.37,
-        "set_value_change_7d_pct": 0.659374,
-        "set_value_change_30d_pct": 0.621731,
-        "set_value_change_90d_pct": 0.642781
+        "set_value_usd": 76.62,
+        "set_value_change_7d_pct": -0.550371,
+        "set_value_change_30d_pct": -3.459676,
+        "set_value_change_90d_pct": -4.756963
     },
     {
         "id": "sm-team-up-pokemon",
@@ -1479,25 +1479,10 @@
         "variants_count": 1870,
         "sealed_count": 24,
         "release_date": "2019-02-01T00:00:00.000Z",
-        "set_value_usd": 12479.47,
-        "set_value_change_7d_pct": -4.813228,
-        "set_value_change_30d_pct": 2.305195,
-        "set_value_change_90d_pct": 14.448002
-    },
-    {
-        "id": "sm-lost-thunder-pokemon",
-        "name": "SM - Lost Thunder",
-        "game_id": "pokemon",
-        "game": "Pokemon",
-        "count": 251,
-        "cards_count": 251,
-        "variants_count": 2125,
-        "sealed_count": 20,
-        "release_date": "2018-11-02T00:00:00.000Z",
-        "set_value_usd": 3390.54,
-        "set_value_change_7d_pct": 0.288376,
-        "set_value_change_30d_pct": 2.700797,
-        "set_value_change_90d_pct": 21.997299
+        "set_value_usd": 13744.56,
+        "set_value_change_7d_pct": 17.245393,
+        "set_value_change_30d_pct": 6.978608,
+        "set_value_change_90d_pct": 21.413464
     },
     {
         "id": "mcdonald-s-promos-2018-pokemon",
@@ -1509,10 +1494,25 @@
         "variants_count": 60,
         "sealed_count": 0,
         "release_date": "2018-11-02T00:00:00.000Z",
-        "set_value_usd": 350.31,
-        "set_value_change_7d_pct": -0.145926,
-        "set_value_change_30d_pct": 3.272239,
-        "set_value_change_90d_pct": 13.104803
+        "set_value_usd": 353.46,
+        "set_value_change_7d_pct": 3.038269,
+        "set_value_change_30d_pct": 2.122959,
+        "set_value_change_90d_pct": 15.045563
+    },
+    {
+        "id": "sm-lost-thunder-pokemon",
+        "name": "SM - Lost Thunder",
+        "game_id": "pokemon",
+        "game": "Pokemon",
+        "count": 251,
+        "cards_count": 251,
+        "variants_count": 2125,
+        "sealed_count": 20,
+        "release_date": "2018-11-02T00:00:00.000Z",
+        "set_value_usd": 3429.72,
+        "set_value_change_7d_pct": 1.782059,
+        "set_value_change_30d_pct": 3.995535,
+        "set_value_change_90d_pct": 23.01183
     },
     {
         "id": "dragon-majesty-pokemon",
@@ -1524,10 +1524,10 @@
         "variants_count": 690,
         "sealed_count": 9,
         "release_date": "2018-09-07T00:00:00.000Z",
-        "set_value_usd": 976.58,
-        "set_value_change_7d_pct": -0.089029,
-        "set_value_change_30d_pct": 1.202694,
-        "set_value_change_90d_pct": 20.563177
+        "set_value_usd": 974.49,
+        "set_value_change_7d_pct": 0.069256,
+        "set_value_change_30d_pct": 1.060175,
+        "set_value_change_90d_pct": 16.96837
     },
     {
         "id": "sm-celestial-storm-pokemon",
@@ -1539,10 +1539,10 @@
         "variants_count": 1680,
         "sealed_count": 23,
         "release_date": "2018-08-03T00:00:00.000Z",
-        "set_value_usd": 2293.31,
-        "set_value_change_7d_pct": -0.011158,
-        "set_value_change_30d_pct": -0.258596,
-        "set_value_change_90d_pct": 28.8169
+        "set_value_usd": 2355.63,
+        "set_value_change_7d_pct": 2.803927,
+        "set_value_change_30d_pct": 3.464944,
+        "set_value_change_90d_pct": 28.779756
     },
     {
         "id": "world-championship-decks-pokemon",
@@ -1554,10 +1554,10 @@
         "variants_count": 10134,
         "sealed_count": 37,
         "release_date": "2018-07-01T00:00:00.000Z",
-        "set_value_usd": 10054.74,
-        "set_value_change_7d_pct": 1.704048,
-        "set_value_change_30d_pct": 59.418509,
-        "set_value_change_90d_pct": 95.972646
+        "set_value_usd": 10245.54,
+        "set_value_change_7d_pct": 2.646364,
+        "set_value_change_30d_pct": 15.081707,
+        "set_value_change_90d_pct": 103.281364
     },
     {
         "id": "sm-forbidden-light-pokemon",
@@ -1569,10 +1569,10 @@
         "variants_count": 1315,
         "sealed_count": 20,
         "release_date": "2018-05-04T00:00:00.000Z",
-        "set_value_usd": 1565.75,
-        "set_value_change_7d_pct": 0.780873,
-        "set_value_change_30d_pct": 2.034134,
-        "set_value_change_90d_pct": 18.340191
+        "set_value_usd": 1576.68,
+        "set_value_change_7d_pct": 1.019004,
+        "set_value_change_30d_pct": 2.517005,
+        "set_value_change_90d_pct": 16.497834
     },
     {
         "id": "sm-trainer-kit-alolan-sandslash-alolan-ninetales-pokemon",
@@ -1584,10 +1584,10 @@
         "variants_count": 300,
         "sealed_count": 2,
         "release_date": "2018-04-06T00:00:00.000Z",
-        "set_value_usd": 72.34,
-        "set_value_change_7d_pct": 1.520865,
-        "set_value_change_30d_pct": 9.421718,
-        "set_value_change_90d_pct": 24.634968
+        "set_value_usd": 70.97,
+        "set_value_change_7d_pct": -0.76916,
+        "set_value_change_30d_pct": 9.388923,
+        "set_value_change_90d_pct": 26.640893
     },
     {
         "id": "sm-ultra-prism-pokemon",
@@ -1599,10 +1599,10 @@
         "variants_count": 1570,
         "sealed_count": 22,
         "release_date": "2018-02-02T00:00:00.000Z",
-        "set_value_usd": 2496.38,
-        "set_value_change_7d_pct": -1.029373,
-        "set_value_change_30d_pct": -1.141676,
-        "set_value_change_90d_pct": 19.270512
+        "set_value_usd": 2469.15,
+        "set_value_change_7d_pct": -0.669866,
+        "set_value_change_30d_pct": -2.387989,
+        "set_value_change_90d_pct": 15.146165
     },
     {
         "id": "mcdonald-s-promos-2017-pokemon",
@@ -1614,10 +1614,10 @@
         "variants_count": 60,
         "sealed_count": 0,
         "release_date": "2017-11-07T00:00:00.000Z",
-        "set_value_usd": 102.98,
-        "set_value_change_7d_pct": 0.811557,
-        "set_value_change_30d_pct": -1.108479,
-        "set_value_change_90d_pct": 6.705576
+        "set_value_usd": 105.2,
+        "set_value_change_7d_pct": 2.387348,
+        "set_value_change_30d_pct": 0.514039,
+        "set_value_change_90d_pct": 9.426826
     },
     {
         "id": "sm-crimson-invasion-pokemon",
@@ -1629,10 +1629,10 @@
         "variants_count": 1160,
         "sealed_count": 21,
         "release_date": "2017-11-03T00:00:00.000Z",
-        "set_value_usd": 586.77,
-        "set_value_change_7d_pct": 0.775756,
-        "set_value_change_30d_pct": 16.917956,
-        "set_value_change_90d_pct": 27.06591
+        "set_value_usd": 582.82,
+        "set_value_change_7d_pct": 0.118638,
+        "set_value_change_30d_pct": 15.62028,
+        "set_value_change_90d_pct": 24.858969
     },
     {
         "id": "shining-legends-pokemon",
@@ -1644,10 +1644,10 @@
         "variants_count": 735,
         "sealed_count": 14,
         "release_date": "2017-10-06T00:00:00.000Z",
-        "set_value_usd": 1624,
-        "set_value_change_7d_pct": -1.350924,
-        "set_value_change_30d_pct": 0.139899,
-        "set_value_change_90d_pct": 3.339442
+        "set_value_usd": 1612.88,
+        "set_value_change_7d_pct": 0.886668,
+        "set_value_change_30d_pct": -0.802469,
+        "set_value_change_90d_pct": 2.117189
     },
     {
         "id": "sm-burning-shadows-pokemon",
@@ -1659,10 +1659,10 @@
         "variants_count": 1520,
         "sealed_count": 26,
         "release_date": "2017-08-04T00:00:00.000Z",
-        "set_value_usd": 1940.89,
-        "set_value_change_7d_pct": 2.115023,
-        "set_value_change_30d_pct": 2.962108,
-        "set_value_change_90d_pct": 18.928671
+        "set_value_usd": 1927.79,
+        "set_value_change_7d_pct": 0.275539,
+        "set_value_change_30d_pct": 1.904708,
+        "set_value_change_90d_pct": 14.548483
     },
     {
         "id": "sm-guardians-rising-pokemon",
@@ -1674,10 +1674,10 @@
         "variants_count": 1600,
         "sealed_count": 40,
         "release_date": "2017-05-05T00:00:00.000Z",
-        "set_value_usd": 1202.36,
-        "set_value_change_7d_pct": 0.338959,
-        "set_value_change_30d_pct": 3.355131,
-        "set_value_change_90d_pct": 9.313021
+        "set_value_usd": 1202.12,
+        "set_value_change_7d_pct": -0.003142,
+        "set_value_change_30d_pct": 1.329253,
+        "set_value_change_90d_pct": 7.781387
     },
     {
         "id": "sm-trainer-kit-lycanroc-alolan-raichu-pokemon",
@@ -1689,10 +1689,10 @@
         "variants_count": 305,
         "sealed_count": 1,
         "release_date": "2017-04-21T00:00:00.000Z",
-        "set_value_usd": 16.93,
-        "set_value_change_7d_pct": 2.278872,
-        "set_value_change_30d_pct": 150.37101,
-        "set_value_change_90d_pct": 154.232735
+        "set_value_usd": 17.25,
+        "set_value_change_7d_pct": 1.325832,
+        "set_value_change_30d_pct": 157.651896,
+        "set_value_change_90d_pct": 155.958017
     },
     {
         "id": "sm-base-set-pokemon",
@@ -1704,10 +1704,10 @@
         "variants_count": 1595,
         "sealed_count": 32,
         "release_date": "2017-02-03T00:00:00.000Z",
-        "set_value_usd": 699.36,
-        "set_value_change_7d_pct": 0.246353,
-        "set_value_change_30d_pct": -1.648253,
-        "set_value_change_90d_pct": -0.002082
+        "set_value_usd": 688.36,
+        "set_value_change_7d_pct": -0.844533,
+        "set_value_change_30d_pct": -2.488198,
+        "set_value_change_90d_pct": -1.428306
     },
     {
         "id": "sm-promos-pokemon",
@@ -1719,10 +1719,10 @@
         "variants_count": 1685,
         "sealed_count": 0,
         "release_date": "2016-12-14T00:00:00.000Z",
-        "set_value_usd": 13693.08,
-        "set_value_change_7d_pct": 0.996591,
-        "set_value_change_30d_pct": 3.74692,
-        "set_value_change_90d_pct": 11.810722
+        "set_value_usd": 13785.57,
+        "set_value_change_7d_pct": 1.711982,
+        "set_value_change_30d_pct": 3.938664,
+        "set_value_change_90d_pct": 13.248878
     },
     {
         "id": "xy-evolutions-pokemon",
@@ -1734,10 +1734,10 @@
         "variants_count": 1115,
         "sealed_count": 36,
         "release_date": "2016-11-02T00:00:00.000Z",
-        "set_value_usd": 952.82,
-        "set_value_change_7d_pct": 0.559773,
-        "set_value_change_30d_pct": 19.356009,
-        "set_value_change_90d_pct": 20.840975
+        "set_value_usd": 939.39,
+        "set_value_change_7d_pct": -0.777604,
+        "set_value_change_30d_pct": 0.108785,
+        "set_value_change_90d_pct": 18.605479
     },
     {
         "id": "deck-exclusives-pokemon",
@@ -1749,10 +1749,10 @@
         "variants_count": 2781,
         "sealed_count": 0,
         "release_date": "2016-09-01T00:00:00.000Z",
-        "set_value_usd": 4814.91,
-        "set_value_change_7d_pct": 1.850614,
-        "set_value_change_30d_pct": 510.318826,
-        "set_value_change_90d_pct": 415.173639
+        "set_value_usd": 5009.39,
+        "set_value_change_7d_pct": 3.34669,
+        "set_value_change_30d_pct": 160.134711,
+        "set_value_change_90d_pct": 502.170608
     },
     {
         "id": "mcdonald-s-promos-2016-pokemon",
@@ -1764,10 +1764,10 @@
         "variants_count": 60,
         "sealed_count": 0,
         "release_date": "2016-08-05T00:00:00.000Z",
-        "set_value_usd": 1304.24,
-        "set_value_change_7d_pct": -0.6661,
-        "set_value_change_30d_pct": 0.172489,
-        "set_value_change_90d_pct": 4.382808
+        "set_value_usd": 1308.68,
+        "set_value_change_7d_pct": 0.831851,
+        "set_value_change_30d_pct": 0.808068,
+        "set_value_change_90d_pct": 10.115295
     },
     {
         "id": "xy-steam-siege-pokemon",
@@ -1779,25 +1779,25 @@
         "variants_count": 1135,
         "sealed_count": 26,
         "release_date": "2016-08-03T00:00:00.000Z",
-        "set_value_usd": 488.14,
-        "set_value_change_7d_pct": 0.067628,
-        "set_value_change_30d_pct": 1.800346,
-        "set_value_change_90d_pct": 3.418693
+        "set_value_usd": 492.37,
+        "set_value_change_7d_pct": 1.25474,
+        "set_value_change_30d_pct": 1.900951,
+        "set_value_change_90d_pct": 4.552102
     },
     {
         "id": "league-championship-cards-pokemon",
         "name": "League & Championship Cards",
         "game_id": "pokemon",
         "game": "Pokemon",
-        "count": 623,
-        "cards_count": 623,
-        "variants_count": 3160,
+        "count": 624,
+        "cards_count": 624,
+        "variants_count": 3157,
         "sealed_count": 0,
         "release_date": "2016-06-01T00:00:00.000Z",
-        "set_value_usd": 32661.64,
-        "set_value_change_7d_pct": 0.333614,
-        "set_value_change_30d_pct": 3.265464,
-        "set_value_change_90d_pct": 25.989512
+        "set_value_usd": 32832.09,
+        "set_value_change_7d_pct": 0.857524,
+        "set_value_change_30d_pct": 2.850651,
+        "set_value_change_90d_pct": 24.571365
     },
     {
         "id": "xy-fates-collide-pokemon",
@@ -1809,10 +1809,10 @@
         "variants_count": 1195,
         "sealed_count": 25,
         "release_date": "2016-05-02T00:00:00.000Z",
-        "set_value_usd": 978.28,
-        "set_value_change_7d_pct": 0.68295,
-        "set_value_change_30d_pct": 6.809691,
-        "set_value_change_90d_pct": 10.595898
+        "set_value_usd": 999.6,
+        "set_value_change_7d_pct": 2.269584,
+        "set_value_change_30d_pct": 8.33253,
+        "set_value_change_90d_pct": 13.827004
     },
     {
         "id": "xy-trainer-kit-pikachu-libre-suicune-pokemon",
@@ -1824,25 +1824,10 @@
         "variants_count": 305,
         "sealed_count": 1,
         "release_date": "2016-04-27T00:00:00.000Z",
-        "set_value_usd": 123.8,
-        "set_value_change_7d_pct": -0.298914,
-        "set_value_change_30d_pct": 0.604156,
-        "set_value_change_90d_pct": 42.978982
-    },
-    {
-        "id": "generations-pokemon",
-        "name": "Generations",
-        "game_id": "pokemon",
-        "game": "Pokemon",
-        "count": 101,
-        "cards_count": 101,
-        "variants_count": 850,
-        "sealed_count": 18,
-        "release_date": "2016-02-22T00:00:00.000Z",
-        "set_value_usd": 893.33,
-        "set_value_change_7d_pct": 1.071099,
-        "set_value_change_30d_pct": 5.809369,
-        "set_value_change_90d_pct": 10.62212
+        "set_value_usd": 125.61,
+        "set_value_change_7d_pct": 1.512247,
+        "set_value_change_30d_pct": 3.578663,
+        "set_value_change_90d_pct": 31.14814
     },
     {
         "id": "generations-radiant-collection-pokemon",
@@ -1854,10 +1839,25 @@
         "variants_count": 160,
         "sealed_count": 0,
         "release_date": "2016-02-22T00:00:00.000Z",
-        "set_value_usd": 1230.45,
-        "set_value_change_7d_pct": 0.084673,
-        "set_value_change_30d_pct": 0.054881,
-        "set_value_change_90d_pct": -5.444721
+        "set_value_usd": 1204.1,
+        "set_value_change_7d_pct": -1.586449,
+        "set_value_change_30d_pct": -2.451282,
+        "set_value_change_90d_pct": -6.117819
+    },
+    {
+        "id": "generations-pokemon",
+        "name": "Generations",
+        "game_id": "pokemon",
+        "game": "Pokemon",
+        "count": 101,
+        "cards_count": 101,
+        "variants_count": 850,
+        "sealed_count": 18,
+        "release_date": "2016-02-22T00:00:00.000Z",
+        "set_value_usd": 892.76,
+        "set_value_change_7d_pct": 0.464944,
+        "set_value_change_30d_pct": 4.074694,
+        "set_value_change_90d_pct": 12.244075
     },
     {
         "id": "xy-breakpoint-pokemon",
@@ -1869,10 +1869,10 @@
         "variants_count": 1170,
         "sealed_count": 18,
         "release_date": "2016-02-03T00:00:00.000Z",
-        "set_value_usd": 1293.39,
-        "set_value_change_7d_pct": 0.039099,
-        "set_value_change_30d_pct": 3.242041,
-        "set_value_change_90d_pct": 15.652652
+        "set_value_usd": 1299.44,
+        "set_value_change_7d_pct": 1.089147,
+        "set_value_change_30d_pct": 2.332136,
+        "set_value_change_90d_pct": 32.007729
     },
     {
         "id": "mcdonald-s-promos-2015-pokemon",
@@ -1884,10 +1884,10 @@
         "variants_count": 60,
         "sealed_count": 0,
         "release_date": "2015-11-23T00:00:00.000Z",
-        "set_value_usd": 291.95,
-        "set_value_change_7d_pct": 3.672108,
-        "set_value_change_30d_pct": 26.746383,
-        "set_value_change_90d_pct": 75.651432
+        "set_value_usd": 312.17,
+        "set_value_change_7d_pct": 8.01828,
+        "set_value_change_30d_pct": 22.347283,
+        "set_value_change_90d_pct": 90.018773
     },
     {
         "id": "xy-breakthrough-pokemon",
@@ -1899,10 +1899,10 @@
         "variants_count": 1650,
         "sealed_count": 35,
         "release_date": "2015-11-04T00:00:00.000Z",
-        "set_value_usd": 1714.67,
-        "set_value_change_7d_pct": 0.273936,
-        "set_value_change_30d_pct": 5.988266,
-        "set_value_change_90d_pct": 17.505939
+        "set_value_usd": 1702.68,
+        "set_value_change_7d_pct": -0.1284,
+        "set_value_change_30d_pct": 1.91531,
+        "set_value_change_90d_pct": 14.691781
     },
     {
         "id": "xy-ancient-origins-pokemon",
@@ -1914,10 +1914,10 @@
         "variants_count": 940,
         "sealed_count": 18,
         "release_date": "2015-08-12T00:00:00.000Z",
-        "set_value_usd": 3537.24,
-        "set_value_change_7d_pct": 0.237048,
-        "set_value_change_30d_pct": 2.136337,
-        "set_value_change_90d_pct": 10.329257
+        "set_value_usd": 3525.65,
+        "set_value_change_7d_pct": -0.284577,
+        "set_value_change_30d_pct": -0.533236,
+        "set_value_change_90d_pct": 9.882802
     },
     {
         "id": "xy-roaring-skies-pokemon",
@@ -1929,10 +1929,10 @@
         "variants_count": 1060,
         "sealed_count": 19,
         "release_date": "2015-05-06T00:00:00.000Z",
-        "set_value_usd": 2082.58,
-        "set_value_change_7d_pct": 1.206857,
-        "set_value_change_30d_pct": 13.407643,
-        "set_value_change_90d_pct": 35.888668
+        "set_value_usd": 2035.19,
+        "set_value_change_7d_pct": -2.084768,
+        "set_value_change_30d_pct": 9.458732,
+        "set_value_change_90d_pct": 20.389263
     },
     {
         "id": "xy-trainer-kit-latias-latios-pokemon",
@@ -1944,10 +1944,10 @@
         "variants_count": 305,
         "sealed_count": 1,
         "release_date": "2015-04-29T00:00:00.000Z",
-        "set_value_usd": 47.76,
-        "set_value_change_7d_pct": 0.646041,
-        "set_value_change_30d_pct": 10.598283,
-        "set_value_change_90d_pct": 52.861233
+        "set_value_usd": 47.89,
+        "set_value_change_7d_pct": -0.19852,
+        "set_value_change_30d_pct": 4.458724,
+        "set_value_change_90d_pct": 56.022911
     },
     {
         "id": "jumbo-cards-pokemon",
@@ -1959,10 +1959,10 @@
         "variants_count": 1727,
         "sealed_count": 0,
         "release_date": "2015-04-01T00:00:00.000Z",
-        "set_value_usd": 9301.62,
-        "set_value_change_7d_pct": 0.22684,
-        "set_value_change_30d_pct": 0.86723,
-        "set_value_change_90d_pct": 7.110591
+        "set_value_usd": 9005.04,
+        "set_value_change_7d_pct": 0.596799,
+        "set_value_change_30d_pct": 1.308421,
+        "set_value_change_90d_pct": 8.105901
     },
     {
         "id": "double-crisis-pokemon",
@@ -1974,10 +1974,10 @@
         "variants_count": 330,
         "sealed_count": 3,
         "release_date": "2015-03-25T00:00:00.000Z",
-        "set_value_usd": 1399.4,
-        "set_value_change_7d_pct": -3.411807,
-        "set_value_change_30d_pct": -1.421549,
-        "set_value_change_90d_pct": 12.689766
+        "set_value_usd": 1462.38,
+        "set_value_change_7d_pct": 6.281769,
+        "set_value_change_30d_pct": 3.654485,
+        "set_value_change_90d_pct": 16.593121
     },
     {
         "id": "xy-primal-clash-pokemon",
@@ -1989,10 +1989,10 @@
         "variants_count": 1550,
         "sealed_count": 18,
         "release_date": "2015-02-04T00:00:00.000Z",
-        "set_value_usd": 2256.79,
-        "set_value_change_7d_pct": 0.794893,
-        "set_value_change_30d_pct": 3.095485,
-        "set_value_change_90d_pct": 12.611499
+        "set_value_usd": 2254.84,
+        "set_value_change_7d_pct": -0.04149,
+        "set_value_change_30d_pct": 1.870015,
+        "set_value_change_90d_pct": 11.285371
     },
     {
         "id": "xy-trainer-kit-bisharp-wigglytuff-pokemon",
@@ -2004,10 +2004,10 @@
         "variants_count": 305,
         "sealed_count": 1,
         "release_date": "2014-11-14T00:00:00.000Z",
-        "set_value_usd": 248.5,
-        "set_value_change_7d_pct": 18.086614,
-        "set_value_change_30d_pct": 46.064287,
-        "set_value_change_90d_pct": 146.804191
+        "set_value_usd": 272.96,
+        "set_value_change_7d_pct": 1.22751,
+        "set_value_change_30d_pct": 112.91123,
+        "set_value_change_90d_pct": 230.939483
     },
     {
         "id": "xy-phantom-forces-pokemon",
@@ -2019,10 +2019,10 @@
         "variants_count": 1195,
         "sealed_count": 19,
         "release_date": "2014-11-05T00:00:00.000Z",
-        "set_value_usd": 3045.84,
-        "set_value_change_7d_pct": 0.137236,
-        "set_value_change_30d_pct": 3.743467,
-        "set_value_change_90d_pct": 6.135206
+        "set_value_usd": 3077.88,
+        "set_value_change_7d_pct": 0.567938,
+        "set_value_change_30d_pct": 2.256475,
+        "set_value_change_90d_pct": 4.495826
     },
     {
         "id": "xy-furious-fists-pokemon",
@@ -2034,10 +2034,10 @@
         "variants_count": 1150,
         "sealed_count": 25,
         "release_date": "2014-08-13T00:00:00.000Z",
-        "set_value_usd": 1081.9,
-        "set_value_change_7d_pct": 1.060221,
-        "set_value_change_30d_pct": 1.726323,
-        "set_value_change_90d_pct": 6.553419
+        "set_value_usd": 1083.37,
+        "set_value_change_7d_pct": -0.369238,
+        "set_value_change_30d_pct": 2.566397,
+        "set_value_change_90d_pct": 5.467775
     },
     {
         "id": "mcdonald-s-promos-2014-pokemon",
@@ -2049,10 +2049,10 @@
         "variants_count": 60,
         "sealed_count": 0,
         "release_date": "2014-05-23T00:00:00.000Z",
-        "set_value_usd": 238.13,
-        "set_value_change_7d_pct": 17.34956,
-        "set_value_change_30d_pct": 21.129673,
-        "set_value_change_90d_pct": 51.781027
+        "set_value_usd": 225.55,
+        "set_value_change_7d_pct": -2.469769,
+        "set_value_change_30d_pct": 9.721005,
+        "set_value_change_90d_pct": 26.215218
     },
     {
         "id": "xy-flashfire-pokemon",
@@ -2064,10 +2064,10 @@
         "variants_count": 1085,
         "sealed_count": 21,
         "release_date": "2014-05-07T00:00:00.000Z",
-        "set_value_usd": 1925.25,
-        "set_value_change_7d_pct": -1.101059,
-        "set_value_change_30d_pct": -1.213488,
-        "set_value_change_90d_pct": 2.072153
+        "set_value_usd": 1929.29,
+        "set_value_change_7d_pct": 0.485049,
+        "set_value_change_30d_pct": -0.815057,
+        "set_value_change_90d_pct": 1.435045
     },
     {
         "id": "xy-trainer-kit-sylveon-noivern-pokemon",
@@ -2079,10 +2079,10 @@
         "variants_count": 305,
         "sealed_count": 1,
         "release_date": "2014-03-12T00:00:00.000Z",
-        "set_value_usd": 146.78,
-        "set_value_change_7d_pct": 6.599747,
-        "set_value_change_30d_pct": 249.27865,
-        "set_value_change_90d_pct": 269.485808
+        "set_value_usd": 148.26,
+        "set_value_change_7d_pct": 0.988702,
+        "set_value_change_30d_pct": 264.402569,
+        "set_value_change_90d_pct": 264.34267
     },
     {
         "id": "xy-base-set-pokemon",
@@ -2094,10 +2094,10 @@
         "variants_count": 1465,
         "sealed_count": 28,
         "release_date": "2014-02-05T00:00:00.000Z",
-        "set_value_usd": 1021.13,
-        "set_value_change_7d_pct": 0.108218,
-        "set_value_change_30d_pct": 1.802089,
-        "set_value_change_90d_pct": 15.862982
+        "set_value_usd": 1031.45,
+        "set_value_change_7d_pct": 1.059228,
+        "set_value_change_30d_pct": 1.235359,
+        "set_value_change_90d_pct": 17.334172
     },
     {
         "id": "xy-promos-pokemon",
@@ -2109,10 +2109,10 @@
         "variants_count": 1345,
         "sealed_count": 0,
         "release_date": "2013-12-16T00:00:00.000Z",
-        "set_value_usd": 19368.55,
-        "set_value_change_7d_pct": 0.934867,
-        "set_value_change_30d_pct": 4.214019,
-        "set_value_change_90d_pct": 17.49741
+        "set_value_usd": 19644.18,
+        "set_value_change_7d_pct": 0.948652,
+        "set_value_change_30d_pct": 4.435301,
+        "set_value_change_90d_pct": 17.154912
     },
     {
         "id": "kalos-starter-set-pokemon",
@@ -2124,10 +2124,10 @@
         "variants_count": 269,
         "sealed_count": 6,
         "release_date": "2013-11-08T00:00:00.000Z",
-        "set_value_usd": 182.51,
-        "set_value_change_7d_pct": 2.401553,
-        "set_value_change_30d_pct": 4.87567,
-        "set_value_change_90d_pct": 31.859039
+        "set_value_usd": 184.41,
+        "set_value_change_7d_pct": 1.855977,
+        "set_value_change_30d_pct": 7.624278,
+        "set_value_change_90d_pct": 32.28949
     },
     {
         "id": "legendary-treasures-pokemon",
@@ -2139,10 +2139,10 @@
         "variants_count": 1085,
         "sealed_count": 3,
         "release_date": "2013-11-06T00:00:00.000Z",
-        "set_value_usd": 2433.06,
-        "set_value_change_7d_pct": 1.814703,
-        "set_value_change_30d_pct": 1.804703,
-        "set_value_change_90d_pct": 38.239728
+        "set_value_usd": 2469.69,
+        "set_value_change_7d_pct": 1.760247,
+        "set_value_change_30d_pct": 3.107676,
+        "set_value_change_90d_pct": 38.176682
     },
     {
         "id": "legendary-treasures-radiant-collection-pokemon",
@@ -2154,10 +2154,10 @@
         "variants_count": 125,
         "sealed_count": 0,
         "release_date": "2013-11-06T00:00:00.000Z",
-        "set_value_usd": 1024.72,
-        "set_value_change_7d_pct": 1.568073,
-        "set_value_change_30d_pct": 5.358501,
-        "set_value_change_90d_pct": 19.579818
+        "set_value_usd": 1037.56,
+        "set_value_change_7d_pct": 1.278998,
+        "set_value_change_30d_pct": 3.498486,
+        "set_value_change_90d_pct": 18.615458
     },
     {
         "id": "plasma-blast-pokemon",
@@ -2169,10 +2169,10 @@
         "variants_count": 970,
         "sealed_count": 7,
         "release_date": "2013-08-14T00:00:00.000Z",
-        "set_value_usd": 2760.6,
-        "set_value_change_7d_pct": 0.261282,
-        "set_value_change_30d_pct": 1.68532,
-        "set_value_change_90d_pct": 19.49275
+        "set_value_usd": 2788.87,
+        "set_value_change_7d_pct": 1.26692,
+        "set_value_change_30d_pct": 2.686615,
+        "set_value_change_90d_pct": 21.123019
     },
     {
         "id": "plasma-freeze-pokemon",
@@ -2184,10 +2184,10 @@
         "variants_count": 1115,
         "sealed_count": 5,
         "release_date": "2013-05-08T00:00:00.000Z",
-        "set_value_usd": 6584.58,
-        "set_value_change_7d_pct": 1.640714,
-        "set_value_change_30d_pct": 6.696809,
-        "set_value_change_90d_pct": 31.954668
+        "set_value_usd": 6616.3,
+        "set_value_change_7d_pct": 0.437676,
+        "set_value_change_30d_pct": 3.07412,
+        "set_value_change_90d_pct": 30.035497
     },
     {
         "id": "plasma-storm-pokemon",
@@ -2199,10 +2199,10 @@
         "variants_count": 1300,
         "sealed_count": 5,
         "release_date": "2013-02-06T00:00:00.000Z",
-        "set_value_usd": 6572.09,
-        "set_value_change_7d_pct": 0.481381,
-        "set_value_change_30d_pct": 5.698401,
-        "set_value_change_90d_pct": 155.208924
+        "set_value_usd": 7020.59,
+        "set_value_change_7d_pct": 8.126712,
+        "set_value_change_30d_pct": 11.400485,
+        "set_value_change_90d_pct": 181.594663
     },
     {
         "id": "boundaries-crossed-pokemon",
@@ -2214,10 +2214,10 @@
         "variants_count": 1435,
         "sealed_count": 4,
         "release_date": "2012-11-07T00:00:00.000Z",
-        "set_value_usd": 4535.89,
-        "set_value_change_7d_pct": 0.917648,
-        "set_value_change_30d_pct": 12.943996,
-        "set_value_change_90d_pct": 19.142478
+        "set_value_usd": 4546.93,
+        "set_value_change_7d_pct": 0.173003,
+        "set_value_change_30d_pct": 3.314796,
+        "set_value_change_90d_pct": 18.659917
     },
     {
         "id": "dragon-vault-pokemon",
@@ -2229,10 +2229,10 @@
         "variants_count": 110,
         "sealed_count": 2,
         "release_date": "2012-10-05T00:00:00.000Z",
-        "set_value_usd": 358.73,
-        "set_value_change_7d_pct": -0.751852,
-        "set_value_change_30d_pct": 7.001476,
-        "set_value_change_90d_pct": 37.263468
+        "set_value_usd": 357.22,
+        "set_value_change_7d_pct": 0.687007,
+        "set_value_change_30d_pct": 3.57811,
+        "set_value_change_90d_pct": 33.575239
     },
     {
         "id": "dragons-exalted-pokemon",
@@ -2244,10 +2244,10 @@
         "variants_count": 1205,
         "sealed_count": 2,
         "release_date": "2012-08-15T00:00:00.000Z",
-        "set_value_usd": 4400.14,
-        "set_value_change_7d_pct": 0.395429,
-        "set_value_change_30d_pct": 8.143251,
-        "set_value_change_90d_pct": 24.116769
+        "set_value_usd": 4421.17,
+        "set_value_change_7d_pct": 1.484995,
+        "set_value_change_30d_pct": 8.057199,
+        "set_value_change_90d_pct": 25.828553
     },
     {
         "id": "mcdonald-s-promos-2012-pokemon",
@@ -2259,10 +2259,10 @@
         "variants_count": 60,
         "sealed_count": 0,
         "release_date": "2012-06-15T00:00:00.000Z",
-        "set_value_usd": 135.23,
-        "set_value_change_7d_pct": 0.698276,
-        "set_value_change_30d_pct": 0.916133,
-        "set_value_change_90d_pct": 9.394826
+        "set_value_usd": 135.84,
+        "set_value_change_7d_pct": 0.489981,
+        "set_value_change_30d_pct": 2.027649,
+        "set_value_change_90d_pct": 7.763405
     },
     {
         "id": "dark-explorers-pokemon",
@@ -2274,10 +2274,10 @@
         "variants_count": 1040,
         "sealed_count": 5,
         "release_date": "2012-05-09T00:00:00.000Z",
-        "set_value_usd": 5363.1,
-        "set_value_change_7d_pct": 0.745244,
-        "set_value_change_30d_pct": 6.755862,
-        "set_value_change_90d_pct": 19.912527
+        "set_value_usd": 5445.25,
+        "set_value_change_7d_pct": 5.562742,
+        "set_value_change_30d_pct": 7.316268,
+        "set_value_change_90d_pct": 27.895284
     },
     {
         "id": "next-destinies-pokemon",
@@ -2289,10 +2289,10 @@
         "variants_count": 990,
         "sealed_count": 9,
         "release_date": "2012-02-08T00:00:00.000Z",
-        "set_value_usd": 3106.31,
-        "set_value_change_7d_pct": 0.320969,
-        "set_value_change_30d_pct": 8.504482,
-        "set_value_change_90d_pct": 33.967022
+        "set_value_usd": 3126.33,
+        "set_value_change_7d_pct": 0.939322,
+        "set_value_change_30d_pct": 8.302072,
+        "set_value_change_90d_pct": 34.708747
     },
     {
         "id": "noble-victories-pokemon",
@@ -2304,10 +2304,10 @@
         "variants_count": 1030,
         "sealed_count": 9,
         "release_date": "2011-11-16T00:00:00.000Z",
-        "set_value_usd": 1189.68,
-        "set_value_change_7d_pct": 0.289822,
-        "set_value_change_30d_pct": 3.465752,
-        "set_value_change_90d_pct": 28.545449
+        "set_value_usd": 1207.86,
+        "set_value_change_7d_pct": 2.962908,
+        "set_value_change_30d_pct": 5.430709,
+        "set_value_change_90d_pct": 35.277028
     },
     {
         "id": "bw-trainer-kit-excadrill-zoroark-pokemon",
@@ -2319,10 +2319,10 @@
         "variants_count": 300,
         "sealed_count": 1,
         "release_date": "2011-09-05T00:00:00.000Z",
-        "set_value_usd": 43.43,
-        "set_value_change_7d_pct": -0.872908,
-        "set_value_change_30d_pct": 6.946848,
-        "set_value_change_90d_pct": 33.650124
+        "set_value_usd": 45.42,
+        "set_value_change_7d_pct": 7.741852,
+        "set_value_change_30d_pct": 15.109337,
+        "set_value_change_90d_pct": 45.398602
     },
     {
         "id": "emerging-powers-pokemon",
@@ -2334,10 +2334,10 @@
         "variants_count": 1015,
         "sealed_count": 14,
         "release_date": "2011-08-31T00:00:00.000Z",
-        "set_value_usd": 305.56,
-        "set_value_change_7d_pct": 2.625486,
-        "set_value_change_30d_pct": 9.933666,
-        "set_value_change_90d_pct": 31.702081
+        "set_value_usd": 314.62,
+        "set_value_change_7d_pct": 3.994452,
+        "set_value_change_30d_pct": 9.535448,
+        "set_value_change_90d_pct": 33.79093
     },
     {
         "id": "mcdonald-s-promos-2011-pokemon",
@@ -2349,10 +2349,10 @@
         "variants_count": 60,
         "sealed_count": 0,
         "release_date": "2011-06-17T00:00:00.000Z",
-        "set_value_usd": 102.91,
-        "set_value_change_7d_pct": -1.27839,
-        "set_value_change_30d_pct": 1.685656,
-        "set_value_change_90d_pct": 13.855175
+        "set_value_usd": 103.55,
+        "set_value_change_7d_pct": -0.119082,
+        "set_value_change_30d_pct": 0.550445,
+        "set_value_change_90d_pct": 12.857655
     },
     {
         "id": "black-and-white-pokemon",
@@ -2364,10 +2364,10 @@
         "variants_count": 1160,
         "sealed_count": 11,
         "release_date": "2011-04-25T00:00:00.000Z",
-        "set_value_usd": 763.79,
-        "set_value_change_7d_pct": -0.230575,
-        "set_value_change_30d_pct": 5.502708,
-        "set_value_change_90d_pct": 22.031463
+        "set_value_usd": 788.92,
+        "set_value_change_7d_pct": 4.088182,
+        "set_value_change_30d_pct": 12.885867,
+        "set_value_change_90d_pct": 28.632739
     },
     {
         "id": "black-and-white-promos-pokemon",
@@ -2379,10 +2379,10 @@
         "variants_count": 740,
         "sealed_count": 0,
         "release_date": "2011-04-25T00:00:00.000Z",
-        "set_value_usd": 11825.45,
-        "set_value_change_7d_pct": 0.591183,
-        "set_value_change_30d_pct": 2.390754,
-        "set_value_change_90d_pct": 22.877242
+        "set_value_usd": 12112.87,
+        "set_value_change_7d_pct": 0.447905,
+        "set_value_change_30d_pct": 3.009625,
+        "set_value_change_90d_pct": 22.65307
     },
     {
         "id": "call-of-legends-pokemon",
@@ -2394,10 +2394,10 @@
         "variants_count": 1005,
         "sealed_count": 3,
         "release_date": "2011-02-09T00:00:00.000Z",
-        "set_value_usd": 10417.12,
-        "set_value_change_7d_pct": 4.421232,
-        "set_value_change_30d_pct": 13.246914,
-        "set_value_change_90d_pct": 41.342607
+        "set_value_usd": 10873.12,
+        "set_value_change_7d_pct": 3.556207,
+        "set_value_change_30d_pct": 12.269062,
+        "set_value_change_90d_pct": 34.797618
     },
     {
         "id": "triumphant-pokemon",
@@ -2409,10 +2409,10 @@
         "variants_count": 970,
         "sealed_count": 2,
         "release_date": "2010-11-03T00:00:00.000Z",
-        "set_value_usd": 4686.8,
-        "set_value_change_7d_pct": 4.095869,
-        "set_value_change_30d_pct": 18.548752,
-        "set_value_change_90d_pct": 67.21134
+        "set_value_usd": 4721.56,
+        "set_value_change_7d_pct": 0.976246,
+        "set_value_change_30d_pct": 16.282265,
+        "set_value_change_90d_pct": 50.767679
     },
     {
         "id": "undaunted-pokemon",
@@ -2424,10 +2424,10 @@
         "variants_count": 855,
         "sealed_count": 2,
         "release_date": "2010-08-18T00:00:00.000Z",
-        "set_value_usd": 6215.65,
-        "set_value_change_7d_pct": 3.348122,
-        "set_value_change_30d_pct": 14.591602,
-        "set_value_change_90d_pct": 50.815609
+        "set_value_usd": 6385.36,
+        "set_value_change_7d_pct": 2.555919,
+        "set_value_change_30d_pct": 10.26085,
+        "set_value_change_90d_pct": 48.951871
     },
     {
         "id": "hgss-trainer-kit-gyarados-raichu-pokemon",
@@ -2439,10 +2439,10 @@
         "variants_count": 300,
         "sealed_count": 1,
         "release_date": "2010-05-12T00:00:00.000Z",
-        "set_value_usd": 226.62,
-        "set_value_change_7d_pct": 3.056902,
-        "set_value_change_30d_pct": 7.386618,
-        "set_value_change_90d_pct": 19.703445
+        "set_value_usd": 228.6,
+        "set_value_change_7d_pct": 1.162613,
+        "set_value_change_30d_pct": 7.005203,
+        "set_value_change_90d_pct": 19.687437
     },
     {
         "id": "unleashed-pokemon",
@@ -2454,10 +2454,10 @@
         "variants_count": 895,
         "sealed_count": 2,
         "release_date": "2010-05-12T00:00:00.000Z",
-        "set_value_usd": 3730.43,
-        "set_value_change_7d_pct": 4.960254,
-        "set_value_change_30d_pct": 12.036891,
-        "set_value_change_90d_pct": 37.894199
+        "set_value_usd": 3813.91,
+        "set_value_change_7d_pct": 0.738912,
+        "set_value_change_30d_pct": 15.969412,
+        "set_value_change_90d_pct": 43.995615
     },
     {
         "id": "heartgold-soulsilver-pokemon",
@@ -2469,10 +2469,10 @@
         "variants_count": 1175,
         "sealed_count": 2,
         "release_date": "2010-02-10T00:00:00.000Z",
-        "set_value_usd": 5272.47,
-        "set_value_change_7d_pct": 2.787207,
-        "set_value_change_30d_pct": 8.554755,
-        "set_value_change_90d_pct": 37.951196
+        "set_value_usd": 5328.23,
+        "set_value_change_7d_pct": 0.993501,
+        "set_value_change_30d_pct": 14.952879,
+        "set_value_change_90d_pct": 34.827345
     },
     {
         "id": "hgss-promos-pokemon",
@@ -2484,10 +2484,10 @@
         "variants_count": 190,
         "sealed_count": 0,
         "release_date": "2010-02-01T00:00:00.000Z",
-        "set_value_usd": 4658.42,
-        "set_value_change_7d_pct": -0.621918,
-        "set_value_change_30d_pct": 17.605358,
-        "set_value_change_90d_pct": 148.537032
+        "set_value_usd": 4755.88,
+        "set_value_change_7d_pct": 0.125495,
+        "set_value_change_30d_pct": 8.954188,
+        "set_value_change_90d_pct": 164.506741
     },
     {
         "id": "rumble-pokemon",
@@ -2499,10 +2499,10 @@
         "variants_count": 80,
         "sealed_count": 0,
         "release_date": "2009-11-16T00:00:00.000Z",
-        "set_value_usd": 7343.43,
-        "set_value_change_7d_pct": 0.067849,
-        "set_value_change_30d_pct": 396.212481,
-        "set_value_change_90d_pct": 399.983336
+        "set_value_usd": 7375.33,
+        "set_value_change_7d_pct": 0.399763,
+        "set_value_change_30d_pct": 771.910626,
+        "set_value_change_90d_pct": 352.731481
     },
     {
         "id": "arceus-pokemon",
@@ -2514,10 +2514,10 @@
         "variants_count": 1020,
         "sealed_count": 11,
         "release_date": "2009-11-04T00:00:00.000Z",
-        "set_value_usd": 4501.78,
-        "set_value_change_7d_pct": 28.285299,
-        "set_value_change_30d_pct": 37.759201,
-        "set_value_change_90d_pct": 105.644667
+        "set_value_usd": 4510.44,
+        "set_value_change_7d_pct": 3.570442,
+        "set_value_change_30d_pct": 39.884448,
+        "set_value_change_90d_pct": 101.815543
     },
     {
         "id": "supreme-victors-pokemon",
@@ -2529,10 +2529,10 @@
         "variants_count": 1465,
         "sealed_count": 3,
         "release_date": "2009-08-19T00:00:00.000Z",
-        "set_value_usd": 5779.93,
-        "set_value_change_7d_pct": 1.421078,
-        "set_value_change_30d_pct": 7.072939,
-        "set_value_change_90d_pct": 68.373356
+        "set_value_usd": 5977.94,
+        "set_value_change_7d_pct": 15.44569,
+        "set_value_change_30d_pct": 21.679361,
+        "set_value_change_90d_pct": 84.300946
     },
     {
         "id": "rising-rivals-pokemon",
@@ -2544,10 +2544,10 @@
         "variants_count": 1110,
         "sealed_count": 2,
         "release_date": "2009-05-16T00:00:00.000Z",
-        "set_value_usd": 5687.18,
-        "set_value_change_7d_pct": 2.191947,
-        "set_value_change_30d_pct": 9.080575,
-        "set_value_change_90d_pct": 51.029172
+        "set_value_usd": 5689.4,
+        "set_value_change_7d_pct": -0.032585,
+        "set_value_change_30d_pct": 7.421726,
+        "set_value_change_90d_pct": 46.674848
     },
     {
         "id": "platinum-pokemon",
@@ -2559,10 +2559,10 @@
         "variants_count": 1270,
         "sealed_count": 8,
         "release_date": "2009-02-11T00:00:00.000Z",
-        "set_value_usd": 3676.29,
-        "set_value_change_7d_pct": 1.468713,
-        "set_value_change_30d_pct": 11.290945,
-        "set_value_change_90d_pct": 63.266143
+        "set_value_usd": 3704.63,
+        "set_value_change_7d_pct": 1.8444,
+        "set_value_change_30d_pct": 11.377259,
+        "set_value_change_90d_pct": 65.598209
     },
     {
         "id": "stormfront-pokemon",
@@ -2574,10 +2574,10 @@
         "variants_count": 1005,
         "sealed_count": 2,
         "release_date": "2008-11-05T00:00:00.000Z",
-        "set_value_usd": 3310.71,
-        "set_value_change_7d_pct": 0.262039,
-        "set_value_change_30d_pct": 13.219962,
-        "set_value_change_90d_pct": 49.943549
+        "set_value_usd": 3479.67,
+        "set_value_change_7d_pct": 1.254817,
+        "set_value_change_30d_pct": 7.642518,
+        "set_value_change_90d_pct": 38.044861
     },
     {
         "id": "countdown-calendar-promos-pokemon",
@@ -2589,10 +2589,10 @@
         "variants_count": 120,
         "sealed_count": 0,
         "release_date": "2008-10-01T00:00:00.000Z",
-        "set_value_usd": 1818.78,
-        "set_value_change_7d_pct": 1.049116,
-        "set_value_change_30d_pct": 11.239921,
-        "set_value_change_90d_pct": 971.713412
+        "set_value_usd": 1929.35,
+        "set_value_change_7d_pct": 29.531968,
+        "set_value_change_30d_pct": 32.77582,
+        "set_value_change_90d_pct": 980.197222
     },
     {
         "id": "legends-awakened-pokemon",
@@ -2604,10 +2604,10 @@
         "variants_count": 1425,
         "sealed_count": 3,
         "release_date": "2008-08-20T00:00:00.000Z",
-        "set_value_usd": 4151.73,
-        "set_value_change_7d_pct": 1.001253,
-        "set_value_change_30d_pct": 15.387027,
-        "set_value_change_90d_pct": 109.158515
+        "set_value_usd": 4380.82,
+        "set_value_change_7d_pct": 11.653434,
+        "set_value_change_30d_pct": 24.746567,
+        "set_value_change_90d_pct": 110.171852
     },
     {
         "id": "majestic-dawn-pokemon",
@@ -2619,10 +2619,10 @@
         "variants_count": 980,
         "sealed_count": 4,
         "release_date": "2008-05-21T00:00:00.000Z",
-        "set_value_usd": 4078.1,
-        "set_value_change_7d_pct": 2.176827,
-        "set_value_change_30d_pct": 16.012168,
-        "set_value_change_90d_pct": 59.400652
+        "set_value_usd": 4103.83,
+        "set_value_change_7d_pct": 1.790271,
+        "set_value_change_30d_pct": 15.592343,
+        "set_value_change_90d_pct": 58.776161
     },
     {
         "id": "great-encounters-pokemon",
@@ -2634,10 +2634,10 @@
         "variants_count": 1040,
         "sealed_count": 2,
         "release_date": "2008-02-13T00:00:00.000Z",
-        "set_value_usd": 2485.86,
-        "set_value_change_7d_pct": 1.296746,
-        "set_value_change_30d_pct": 12.069968,
-        "set_value_change_90d_pct": 34.850353
+        "set_value_usd": 2610.36,
+        "set_value_change_7d_pct": 7.504782,
+        "set_value_change_30d_pct": 12.834174,
+        "set_value_change_90d_pct": 59.878879
     },
     {
         "id": "secret-wonders-pokemon",
@@ -2649,10 +2649,10 @@
         "variants_count": 1310,
         "sealed_count": 2,
         "release_date": "2007-11-07T00:00:00.000Z",
-        "set_value_usd": 3527.84,
-        "set_value_change_7d_pct": 2.082035,
-        "set_value_change_30d_pct": 19.129813,
-        "set_value_change_90d_pct": 93.015785
+        "set_value_usd": 3584.63,
+        "set_value_change_7d_pct": 4.599975,
+        "set_value_change_30d_pct": 11.854818,
+        "set_value_change_90d_pct": 78.717459
     },
     {
         "id": "dp-trainer-kit-manaphy-lucario-pokemon",
@@ -2664,10 +2664,10 @@
         "variants_count": 115,
         "sealed_count": 1,
         "release_date": "2007-09-03T00:00:00.000Z",
-        "set_value_usd": 31.51,
-        "set_value_change_7d_pct": -2.376046,
-        "set_value_change_30d_pct": 2.43391,
-        "set_value_change_90d_pct": 12.706211
+        "set_value_usd": 32.1,
+        "set_value_change_7d_pct": 2.706545,
+        "set_value_change_30d_pct": 1.80385,
+        "set_value_change_90d_pct": 15.169748
     },
     {
         "id": "mysterious-treasures-pokemon",
@@ -2679,10 +2679,10 @@
         "variants_count": 1220,
         "sealed_count": 4,
         "release_date": "2007-08-22T00:00:00.000Z",
-        "set_value_usd": 2075.72,
-        "set_value_change_7d_pct": 0.420812,
-        "set_value_change_30d_pct": 12.210036,
-        "set_value_change_90d_pct": 34.595564
+        "set_value_usd": 2257.08,
+        "set_value_change_7d_pct": 13.542554,
+        "set_value_change_30d_pct": 19.71738,
+        "set_value_change_90d_pct": 49.904721
     },
     {
         "id": "diamond-and-pearl-pokemon",
@@ -2694,10 +2694,10 @@
         "variants_count": 1285,
         "sealed_count": 5,
         "release_date": "2007-05-23T00:00:00.000Z",
-        "set_value_usd": 2294.64,
-        "set_value_change_7d_pct": 0.348237,
-        "set_value_change_30d_pct": 2.424402,
-        "set_value_change_90d_pct": 33.615085
+        "set_value_usd": 2320.87,
+        "set_value_change_7d_pct": 4.202394,
+        "set_value_change_30d_pct": 5.883532,
+        "set_value_change_90d_pct": 37.008009
     },
     {
         "id": "diamond-and-pearl-promos-pokemon",
@@ -2709,10 +2709,10 @@
         "variants_count": 330,
         "sealed_count": 0,
         "release_date": "2007-05-01T00:00:00.000Z",
-        "set_value_usd": 5516.96,
-        "set_value_change_7d_pct": 2.832679,
-        "set_value_change_30d_pct": 5.34338,
-        "set_value_change_90d_pct": 56.725288
+        "set_value_usd": 5737.4,
+        "set_value_change_7d_pct": 6.526267,
+        "set_value_change_30d_pct": 8.362928,
+        "set_value_change_90d_pct": 55.426729
     },
     {
         "id": "ex-power-keepers-pokemon",
@@ -2724,10 +2724,10 @@
         "variants_count": 995,
         "sealed_count": 3,
         "release_date": "2007-02-01T00:00:00.000Z",
-        "set_value_usd": 10152.64,
-        "set_value_change_7d_pct": -0.009311,
-        "set_value_change_30d_pct": 9.126129,
-        "set_value_change_90d_pct": 47.021655
+        "set_value_usd": 10152.19,
+        "set_value_change_7d_pct": 0.151836,
+        "set_value_change_30d_pct": 9.253685,
+        "set_value_change_90d_pct": 34.290887
     },
     {
         "id": "ex-dragon-frontiers-pokemon",
@@ -2739,10 +2739,10 @@
         "variants_count": 950,
         "sealed_count": 3,
         "release_date": "2006-11-08T00:00:00.000Z",
-        "set_value_usd": 11811.6,
-        "set_value_change_7d_pct": 0.181275,
-        "set_value_change_30d_pct": 5.948667,
-        "set_value_change_90d_pct": 41.25076
+        "set_value_usd": 11676.86,
+        "set_value_change_7d_pct": -0.028911,
+        "set_value_change_30d_pct": 3.957777,
+        "set_value_change_90d_pct": 38.676711
     },
     {
         "id": "ex-crystal-guardians-pokemon",
@@ -2754,10 +2754,10 @@
         "variants_count": 945,
         "sealed_count": 2,
         "release_date": "2006-08-30T00:00:00.000Z",
-        "set_value_usd": 10028.7,
-        "set_value_change_7d_pct": 1.558113,
-        "set_value_change_30d_pct": 8.934876,
-        "set_value_change_90d_pct": 35.067644
+        "set_value_usd": 10263.04,
+        "set_value_change_7d_pct": 2.570621,
+        "set_value_change_30d_pct": 6.81176,
+        "set_value_change_90d_pct": 30.866598
     },
     {
         "id": "ex-holon-phantoms-pokemon",
@@ -2769,10 +2769,10 @@
         "variants_count": 1045,
         "sealed_count": 4,
         "release_date": "2006-05-03T00:00:00.000Z",
-        "set_value_usd": 23342.74,
-        "set_value_change_7d_pct": 0.636199,
-        "set_value_change_30d_pct": 6.611079,
-        "set_value_change_90d_pct": 1945.482635
+        "set_value_usd": 23127.41,
+        "set_value_change_7d_pct": 0.856546,
+        "set_value_change_30d_pct": 3.748464,
+        "set_value_change_90d_pct": 1959.67093
     },
     {
         "id": "ex-legend-maker-pokemon",
@@ -2784,10 +2784,10 @@
         "variants_count": 875,
         "sealed_count": 2,
         "release_date": "2006-02-13T00:00:00.000Z",
-        "set_value_usd": 9131.52,
-        "set_value_change_7d_pct": 1.588327,
-        "set_value_change_30d_pct": 5.654647,
-        "set_value_change_90d_pct": 49.764774
+        "set_value_usd": 9151.55,
+        "set_value_change_7d_pct": 0.41829,
+        "set_value_change_30d_pct": 5.082111,
+        "set_value_change_90d_pct": 33.223125
     },
     {
         "id": "ex-delta-species-pokemon",
@@ -2799,10 +2799,10 @@
         "variants_count": 1105,
         "sealed_count": 4,
         "release_date": "2005-10-31T00:00:00.000Z",
-        "set_value_usd": 17608.23,
-        "set_value_change_7d_pct": 10.46655,
-        "set_value_change_30d_pct": 42.334857,
-        "set_value_change_90d_pct": 291.970227
+        "set_value_usd": 15656.96,
+        "set_value_change_7d_pct": 0.916365,
+        "set_value_change_30d_pct": 36.438128,
+        "set_value_change_90d_pct": 57.916325
     },
     {
         "id": "ex-unseen-forces-pokemon",
@@ -2814,10 +2814,10 @@
         "variants_count": 1225,
         "sealed_count": 4,
         "release_date": "2005-08-22T00:00:00.000Z",
-        "set_value_usd": 20347.05,
-        "set_value_change_7d_pct": 0.40996,
-        "set_value_change_30d_pct": 10.413799,
-        "set_value_change_90d_pct": 67.548097
+        "set_value_usd": 20381.3,
+        "set_value_change_7d_pct": 0.811169,
+        "set_value_change_30d_pct": 4.244692,
+        "set_value_change_90d_pct": 54.613705
     },
     {
         "id": "ex-emerald-pokemon",
@@ -2829,10 +2829,10 @@
         "variants_count": 1110,
         "sealed_count": 4,
         "release_date": "2005-05-09T00:00:00.000Z",
-        "set_value_usd": 10785.35,
-        "set_value_change_7d_pct": 0.455425,
-        "set_value_change_30d_pct": 1.903472,
-        "set_value_change_90d_pct": 21.128202
+        "set_value_usd": 11173.05,
+        "set_value_change_7d_pct": 1.659645,
+        "set_value_change_30d_pct": 4.321086,
+        "set_value_change_90d_pct": 25.33914
     },
     {
         "id": "ex-deoxys-pokemon",
@@ -2844,10 +2844,10 @@
         "variants_count": 1140,
         "sealed_count": 4,
         "release_date": "2005-02-14T00:00:00.000Z",
-        "set_value_usd": 12153.4,
-        "set_value_change_7d_pct": 5.263335,
-        "set_value_change_30d_pct": 9.817303,
-        "set_value_change_90d_pct": 44.053859
+        "set_value_usd": 12280.82,
+        "set_value_change_7d_pct": 2.739102,
+        "set_value_change_30d_pct": 8.270111,
+        "set_value_change_90d_pct": 42.707853
     },
     {
         "id": "ex-team-rocket-returns-pokemon",
@@ -2859,10 +2859,10 @@
         "variants_count": 1165,
         "sealed_count": 2,
         "release_date": "2004-11-01T00:00:00.000Z",
-        "set_value_usd": 33327.64,
-        "set_value_change_7d_pct": 0.032957,
-        "set_value_change_30d_pct": 2.076366,
-        "set_value_change_90d_pct": 41.620484
+        "set_value_usd": 33378.9,
+        "set_value_change_7d_pct": 0.672178,
+        "set_value_change_30d_pct": 1.880527,
+        "set_value_change_90d_pct": 39.624898
     },
     {
         "id": "ex-battle-stadium-pokemon",
@@ -2874,10 +2874,10 @@
         "variants_count": 245,
         "sealed_count": 3,
         "release_date": "2004-10-18T00:00:00.000Z",
-        "set_value_usd": 240.29,
-        "set_value_change_7d_pct": 0.325475,
-        "set_value_change_30d_pct": 105.399707,
-        "set_value_change_90d_pct": 119.206589
+        "set_value_usd": 245.22,
+        "set_value_change_7d_pct": 1.654268,
+        "set_value_change_30d_pct": 12.816189,
+        "set_value_change_90d_pct": 120.725866
     },
     {
         "id": "ex-firered-leafgreen-pokemon",
@@ -2889,10 +2889,10 @@
         "variants_count": 1235,
         "sealed_count": 4,
         "release_date": "2004-08-30T00:00:00.000Z",
-        "set_value_usd": 11549.4,
-        "set_value_change_7d_pct": 1.702905,
-        "set_value_change_30d_pct": 5.051314,
-        "set_value_change_90d_pct": 37.150514
+        "set_value_usd": 13929.64,
+        "set_value_change_7d_pct": 36.644657,
+        "set_value_change_30d_pct": 43.266557,
+        "set_value_change_90d_pct": 63.394742
     },
     {
         "id": "kids-wb-promos-pokemon",
@@ -2919,10 +2919,10 @@
         "variants_count": 970,
         "sealed_count": 5,
         "release_date": "2004-06-14T00:00:00.000Z",
-        "set_value_usd": 6333.54,
-        "set_value_change_7d_pct": 0.918866,
-        "set_value_change_30d_pct": 6.438377,
-        "set_value_change_90d_pct": 26.818502
+        "set_value_usd": 6378.76,
+        "set_value_change_7d_pct": 1.329509,
+        "set_value_change_30d_pct": 6.674845,
+        "set_value_change_90d_pct": 28.860142
     },
     {
         "id": "ex-team-magma-vs-team-aqua-pokemon",
@@ -2934,10 +2934,10 @@
         "variants_count": 925,
         "sealed_count": 5,
         "release_date": "2004-03-15T00:00:00.000Z",
-        "set_value_usd": 7580.27,
-        "set_value_change_7d_pct": 0.753685,
-        "set_value_change_30d_pct": 3.143401,
-        "set_value_change_90d_pct": 53.629931
+        "set_value_usd": 8704.85,
+        "set_value_change_7d_pct": 1.753416,
+        "set_value_change_30d_pct": 4.003307,
+        "set_value_change_90d_pct": 46.57007
     },
     {
         "id": "ex-dragon-pokemon",
@@ -2949,10 +2949,10 @@
         "variants_count": 940,
         "sealed_count": 3,
         "release_date": "2003-11-24T00:00:00.000Z",
-        "set_value_usd": 7724.29,
-        "set_value_change_7d_pct": 0.992081,
-        "set_value_change_30d_pct": 6.878812,
-        "set_value_change_90d_pct": 42.587916
+        "set_value_usd": 8153.05,
+        "set_value_change_7d_pct": 5.210162,
+        "set_value_change_30d_pct": 10.952646,
+        "set_value_change_90d_pct": 52.178319
     },
     {
         "id": "ex-sandstorm-pokemon",
@@ -2964,10 +2964,10 @@
         "variants_count": 965,
         "sealed_count": 3,
         "release_date": "2003-09-18T00:00:00.000Z",
-        "set_value_usd": 5903.3,
-        "set_value_change_7d_pct": 3.440449,
-        "set_value_change_30d_pct": 15.344187,
-        "set_value_change_90d_pct": 49.609291
+        "set_value_usd": 5987.03,
+        "set_value_change_7d_pct": 2.133935,
+        "set_value_change_30d_pct": 11.559601,
+        "set_value_change_90d_pct": 51.048793
     },
     {
         "id": "ex-ruby-and-sapphire-pokemon",
@@ -2979,10 +2979,10 @@
         "variants_count": 1050,
         "sealed_count": 3,
         "release_date": "2003-06-18T00:00:00.000Z",
-        "set_value_usd": 4435.13,
-        "set_value_change_7d_pct": 1.208102,
-        "set_value_change_30d_pct": 7.885788,
-        "set_value_change_90d_pct": 58.945341
+        "set_value_usd": 4667.73,
+        "set_value_change_7d_pct": 5.781341,
+        "set_value_change_30d_pct": 12.173009,
+        "set_value_change_90d_pct": 63.221355
     },
     {
         "id": "skyridge-pokemon",
@@ -2994,10 +2994,10 @@
         "variants_count": 1660,
         "sealed_count": 3,
         "release_date": "2003-05-12T00:00:00.000Z",
-        "set_value_usd": 36539.68,
-        "set_value_change_7d_pct": 0.73631,
-        "set_value_change_30d_pct": 2.994433,
-        "set_value_change_90d_pct": 12.21253
+        "set_value_usd": 37409.19,
+        "set_value_change_7d_pct": 83.807259,
+        "set_value_change_30d_pct": 86.554105,
+        "set_value_change_90d_pct": 95.688857
     },
     {
         "id": "aquapolis-pokemon",
@@ -3009,10 +3009,10 @@
         "variants_count": 1700,
         "sealed_count": 1,
         "release_date": "2003-01-15T00:00:00.000Z",
-        "set_value_usd": 30416.03,
-        "set_value_change_7d_pct": -2.267589,
-        "set_value_change_30d_pct": 1.184499,
-        "set_value_change_90d_pct": 2194.137229
+        "set_value_usd": 32342.39,
+        "set_value_change_7d_pct": 10.517862,
+        "set_value_change_30d_pct": 2.414721,
+        "set_value_change_90d_pct": 18.2564
     },
     {
         "id": "best-of-promos-pokemon",
@@ -3024,10 +3024,10 @@
         "variants_count": 75,
         "sealed_count": 0,
         "release_date": "2002-12-01T00:00:00.000Z",
-        "set_value_usd": 3949.17,
-        "set_value_change_7d_pct": 1.097992,
-        "set_value_change_30d_pct": 1.259836,
-        "set_value_change_90d_pct": 10.460369
+        "set_value_usd": 3947.33,
+        "set_value_change_7d_pct": 0.038939,
+        "set_value_change_30d_pct": 1.073439,
+        "set_value_change_90d_pct": 9.880316
     },
     {
         "id": "expedition-pokemon",
@@ -3039,10 +3039,10 @@
         "variants_count": 1620,
         "sealed_count": 3,
         "release_date": "2002-09-15T00:00:00.000Z",
-        "set_value_usd": 21664.51,
-        "set_value_change_7d_pct": 2.284373,
-        "set_value_change_30d_pct": 9.758225,
-        "set_value_change_90d_pct": 114.594725
+        "set_value_usd": 21375.15,
+        "set_value_change_7d_pct": 1.251836,
+        "set_value_change_30d_pct": 6.767281,
+        "set_value_change_90d_pct": 98.392481
     },
     {
         "id": "e-reader-sample-cards-pokemon",
@@ -3069,10 +3069,10 @@
         "variants_count": 1100,
         "sealed_count": 4,
         "release_date": "2002-05-24T00:00:00.000Z",
-        "set_value_usd": 37806.06,
-        "set_value_change_7d_pct": 0.227455,
-        "set_value_change_30d_pct": 5.817049,
-        "set_value_change_90d_pct": 87.356632
+        "set_value_usd": 38109.1,
+        "set_value_change_7d_pct": 2.497947,
+        "set_value_change_30d_pct": 3.585748,
+        "set_value_change_90d_pct": 64.463773
     },
     {
         "id": "neo-destiny-pokemon",
@@ -3084,10 +3084,10 @@
         "variants_count": 1130,
         "sealed_count": 6,
         "release_date": "2002-02-28T00:00:00.000Z",
-        "set_value_usd": 22180.83,
-        "set_value_change_7d_pct": 0.285109,
-        "set_value_change_30d_pct": 9.873936,
-        "set_value_change_90d_pct": 14.992397
+        "set_value_usd": 19109.35,
+        "set_value_change_7d_pct": 16.928509,
+        "set_value_change_30d_pct": 11.684177,
+        "set_value_change_90d_pct": 18.466853
     },
     {
         "id": "neo-revelation-pokemon",
@@ -3099,10 +3099,10 @@
         "variants_count": 660,
         "sealed_count": 3,
         "release_date": "2001-09-21T00:00:00.000Z",
-        "set_value_usd": 6442.81,
-        "set_value_change_7d_pct": -0.293849,
-        "set_value_change_30d_pct": 1.608569,
-        "set_value_change_90d_pct": 9.179158
+        "set_value_usd": 6467.72,
+        "set_value_change_7d_pct": 0.727973,
+        "set_value_change_30d_pct": -0.272785,
+        "set_value_change_90d_pct": 8.870414
     },
     {
         "id": "southern-islands-pokemon",
@@ -3114,10 +3114,10 @@
         "variants_count": 90,
         "sealed_count": 1,
         "release_date": "2001-07-31T00:00:00.000Z",
-        "set_value_usd": 2698.37,
-        "set_value_change_7d_pct": 1.851889,
-        "set_value_change_30d_pct": 13.474501,
-        "set_value_change_90d_pct": 50.319981
+        "set_value_usd": 2756.28,
+        "set_value_change_7d_pct": 0.910778,
+        "set_value_change_30d_pct": 10.309132,
+        "set_value_change_90d_pct": 46.002559
     },
     {
         "id": "neo-discovery-pokemon",
@@ -3129,10 +3129,10 @@
         "variants_count": 750,
         "sealed_count": 5,
         "release_date": "2001-06-01T00:00:00.000Z",
-        "set_value_usd": 5692.77,
-        "set_value_change_7d_pct": 2.38239,
-        "set_value_change_30d_pct": 14.241913,
-        "set_value_change_90d_pct": 48.039186
+        "set_value_usd": 5861.8,
+        "set_value_change_7d_pct": 2.067101,
+        "set_value_change_30d_pct": 13.249406,
+        "set_value_change_90d_pct": 36.158367
     },
     {
         "id": "neo-genesis-pokemon",
@@ -3144,10 +3144,10 @@
         "variants_count": 1110,
         "sealed_count": 6,
         "release_date": "2000-12-16T00:00:00.000Z",
-        "set_value_usd": 6219.85,
-        "set_value_change_7d_pct": 0.251319,
-        "set_value_change_30d_pct": 11.073848,
-        "set_value_change_90d_pct": 46.027654
+        "set_value_usd": 6253.08,
+        "set_value_change_7d_pct": 0.419596,
+        "set_value_change_30d_pct": 7.845876,
+        "set_value_change_90d_pct": 47.123504
     },
     {
         "id": "gym-challenge-pokemon",
@@ -3159,10 +3159,10 @@
         "variants_count": 1325,
         "sealed_count": 8,
         "release_date": "2000-10-16T00:00:00.000Z",
-        "set_value_usd": 8000.06,
-        "set_value_change_7d_pct": 0.892965,
-        "set_value_change_30d_pct": 3.224668,
-        "set_value_change_90d_pct": 26.93053
+        "set_value_usd": 7918.69,
+        "set_value_change_7d_pct": 0.66812,
+        "set_value_change_30d_pct": 4.984036,
+        "set_value_change_90d_pct": 29.510411
     },
     {
         "id": "gym-heroes-pokemon",
@@ -3174,10 +3174,10 @@
         "variants_count": 1320,
         "sealed_count": 8,
         "release_date": "2000-10-14T00:00:00.000Z",
-        "set_value_usd": 5486.72,
-        "set_value_change_7d_pct": 0.329522,
-        "set_value_change_30d_pct": 35.746904,
-        "set_value_change_90d_pct": 33.063923
+        "set_value_usd": 5526.57,
+        "set_value_change_7d_pct": 0.653658,
+        "set_value_change_30d_pct": 3.89369,
+        "set_value_change_90d_pct": 34.537356
     },
     {
         "id": "team-rocket-pokemon",
@@ -3189,10 +3189,10 @@
         "variants_count": 830,
         "sealed_count": 6,
         "release_date": "2000-04-24T00:00:00.000Z",
-        "set_value_usd": 4269.37,
-        "set_value_change_7d_pct": 0.677348,
-        "set_value_change_30d_pct": 1.698412,
-        "set_value_change_90d_pct": 8.154378
+        "set_value_usd": 4263.03,
+        "set_value_change_7d_pct": -0.038479,
+        "set_value_change_30d_pct": 2.330772,
+        "set_value_change_90d_pct": 6.449859
     },
     {
         "id": "base-set-2-pokemon",
@@ -3204,10 +3204,10 @@
         "variants_count": 650,
         "sealed_count": 7,
         "release_date": "2000-02-24T00:00:00.000Z",
-        "set_value_usd": 1808.07,
-        "set_value_change_7d_pct": 2.049062,
-        "set_value_change_30d_pct": 8.055837,
-        "set_value_change_90d_pct": 19.500801
+        "set_value_usd": 1816.74,
+        "set_value_change_7d_pct": 0.45797,
+        "set_value_change_30d_pct": 7.506954,
+        "set_value_change_90d_pct": 17.930787
     },
     {
         "id": "fossil-pokemon",
@@ -3219,10 +3219,10 @@
         "variants_count": 620,
         "sealed_count": 7,
         "release_date": "1999-10-10T00:00:00.000Z",
-        "set_value_usd": 4118.69,
-        "set_value_change_7d_pct": 1.536351,
-        "set_value_change_30d_pct": 22.196354,
-        "set_value_change_90d_pct": 33.432898
+        "set_value_usd": 4206.62,
+        "set_value_change_7d_pct": 0.081395,
+        "set_value_change_30d_pct": 9.04895,
+        "set_value_change_90d_pct": 30.811987
     },
     {
         "id": "wotc-promo-pokemon",
@@ -3234,10 +3234,10 @@
         "variants_count": 350,
         "sealed_count": 1,
         "release_date": "1999-07-01T00:00:00.000Z",
-        "set_value_usd": 9748.11,
-        "set_value_change_7d_pct": 3.477472,
-        "set_value_change_30d_pct": 4.114035,
-        "set_value_change_90d_pct": 18.27443
+        "set_value_usd": 9814.78,
+        "set_value_change_7d_pct": 0.320746,
+        "set_value_change_30d_pct": 1.210348,
+        "set_value_change_90d_pct": 11.429855
     },
     {
         "id": "jungle-pokemon",
@@ -3249,25 +3249,10 @@
         "variants_count": 640,
         "sealed_count": 6,
         "release_date": "1999-06-16T00:00:00.000Z",
-        "set_value_usd": 3591.77,
-        "set_value_change_7d_pct": -0.130972,
-        "set_value_change_30d_pct": 12.832622,
-        "set_value_change_90d_pct": 31.967534
-    },
-    {
-        "id": "base-set-shadowless-pokemon",
-        "name": "Base Set (Shadowless)",
-        "game_id": "pokemon",
-        "game": "Pokemon",
-        "count": 102,
-        "cards_count": 102,
-        "variants_count": 1020,
-        "sealed_count": 9,
-        "release_date": "1999-01-09T00:00:00.000Z",
-        "set_value_usd": 15313.28,
-        "set_value_change_7d_pct": 0.090506,
-        "set_value_change_30d_pct": 0.663152,
-        "set_value_change_90d_pct": 7.219782
+        "set_value_usd": 3643.9,
+        "set_value_change_7d_pct": -1.933615,
+        "set_value_change_30d_pct": 6.455189,
+        "set_value_change_90d_pct": 31.934687
     },
     {
         "id": "base-set-pokemon",
@@ -3279,9 +3264,24 @@
         "variants_count": 515,
         "sealed_count": 7,
         "release_date": "1999-01-09T00:00:00.000Z",
-        "set_value_usd": 2219.7,
-        "set_value_change_7d_pct": -0.067075,
-        "set_value_change_30d_pct": 1.86219,
-        "set_value_change_90d_pct": 6.976831
+        "set_value_usd": 2142.59,
+        "set_value_change_7d_pct": -3.041866,
+        "set_value_change_30d_pct": -1.769322,
+        "set_value_change_90d_pct": -0.070023
+    },
+    {
+        "id": "base-set-shadowless-pokemon",
+        "name": "Base Set (Shadowless)",
+        "game_id": "pokemon",
+        "game": "Pokemon",
+        "count": 102,
+        "cards_count": 102,
+        "variants_count": 1020,
+        "sealed_count": 9,
+        "release_date": "1999-01-09T00:00:00.000Z",
+        "set_value_usd": 15401.35,
+        "set_value_change_7d_pct": 0.235679,
+        "set_value_change_30d_pct": 0.382399,
+        "set_value_change_90d_pct": 3.234137
     }
 ]

@@ -8,9 +8,11 @@ Card helpers shared by /api/cards and /api/transactions
 
 const CARD_REQUIRED_TEXT_FIELDS = ['name', 'set', 'set_num', 'lang'];
 const CARD_OPTIONAL_TEXT_FIELDS = ['condition', 'printing', 'grade'];
+const CARD_JUSTTCG_FIELDS = ['justtcg_card_id', 'justtcg_variant_id'];
+const CARD_JUSTTCG_ID_MAX_LENGTH = 50;
 const CARD_TEXT_MAX_LENGTH = 45;
 
-const CARD_SELECT_COLUMNS = 'card_id, `name`, `set`, set_num, lang, price, price_date, `condition`, printing, grade';
+const CARD_SELECT_COLUMNS = 'justtcg_card_id, justtcg_variant_id, card_id, `name`, `set`, set_num, lang, price, price_date, `condition`, printing, grade';
 
 // Returns [$fields, $errors]. With $partial = true only the fields sent are checked (used by updates).
 function validateCardFields(array $data, bool $partial): array
@@ -69,6 +71,18 @@ function validateCardFields(array $data, bool $partial): array
         }
     }
 
+    foreach (CARD_JUSTTCG_FIELDS as $field) {
+    if (!array_key_exists($field, $data)) {
+        continue;
+    }
+    $value = $data[$field] === null ? '' : trim((string)$data[$field]);
+    if (strlen($value) > CARD_JUSTTCG_ID_MAX_LENGTH) {
+        $errors[] = "$field must be " . CARD_JUSTTCG_ID_MAX_LENGTH . ' characters or fewer.';
+    } else {
+        $fields[$field] = $value !== '' ? $value : null;
+    }
+}
+
     return [$fields, $errors];
 }
 
@@ -76,11 +90,13 @@ function validateCardFields(array $data, bool $partial): array
 function insertCard(array $fields): int
 {
     $insert_card_sql = 'INSERT INTO cards
-    (`name`, `set`, set_num, lang, price, price_date, `condition`, printing, grade)
+    (justtcg_card_id, justtcg_variant_id, `name`, `set`, set_num, lang, price, price_date, `condition`, printing, grade)
     VALUES
-    (:name, :set, :set_num, :lang, :price, :price_date, :condition, :printing, :grade)';
+    (:justtcg_card_id, :justtcg_variant_id, :name, :set, :set_num, :lang, :price, :price_date, :condition, :printing, :grade)';
 
     $insert_params = [
+        ':justtcg_card_id' => $fields['justtcg_card_id'] ?? null,
+        ':justtcg_variant_id' => $fields['justtcg_variant_id'] ?? null,
         ':name' => $fields['name'],
         ':set' => $fields['set'],
         ':set_num' => $fields['set_num'],
