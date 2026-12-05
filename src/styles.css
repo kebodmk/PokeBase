@@ -488,6 +488,48 @@ header img {
     width: 110px;
 }
 
+/* ---------- Camera Styles ---------- */
+
+ #cameraFrame {
+    position: relative;
+    width: min(90vw, 360px);
+    aspect-ratio: 5 / 7;          /* Pokemon card: 63mm x 88mm */
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #000;
+    display: none;
+}
+#cameraFrame video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;            /* fills the frame, cropping the sides */
+}
+#photo {
+    width: min(90vw, 360px);
+    aspect-ratio: 5 / 7;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+#cardImage {
+  display: block;
+  margin-top: 50px; /* Adjust to px, rem, or vh (e.g., 10vh) */
+}
+
+.pictureButtons {
+  display: inline-flex;
+  align-items: center;      /* Vertically centers the icon and text */
+  justify-content: center;  /* Horizontally centers the content inside the button */
+  gap: 8px;                 /* Adds clean spacing between the icon and text */
+  line-height: 1;           /* Prevents extra vertical text height from shifting alignment */
+}
+
+.pictureButtons svg {
+  flex-shrink: 0;           /* Prevents the icon from squishing on small screens */
+}
+
+
 /* ---------- Tables (users, transactions) ---------- */
 #users-form {
     text-align: center;

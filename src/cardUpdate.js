@@ -4,11 +4,13 @@
   const editBtn = document.getElementById("editBtn");
   const submitBtn = document.getElementById("submitBtn");
   const priceInput = form.elements["price"];
+  const editImgBtn = document.getElementById("editImage");
 
   function lockForm() {
     editableInputs.forEach(input => input.readOnly = true);
     submitBtn.classList.add("invisible");
     editBtn.classList.remove("invisible");
+    editImgBtn.classList.add("invisible");
   }
 
   function formatPrice() {
@@ -25,6 +27,7 @@
     editableInputs[0].focus();
     editBtn.classList.add("invisible");
     submitBtn.classList.remove("invisible");
+    editImgBtn.classList.remove("invisible");
   });
 
   form.addEventListener("submit", async (e) => {

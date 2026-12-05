@@ -158,23 +158,110 @@ if ($routePart === 'update') {
     }
 
     [$update_sql, $update_params] = buildUpdateQuery('cards', 'card_id', $cardId, $fields);
-
     PokeDatabase::executeSQL($update_sql, $update_params);
+
+    // Re-read so we use the card's current name and set number
+    $updatedCard = getCardById($cardId);
+
+    // Activates only when an image URL was part of this update
+    $imageSynced = false;
+    if (!empty($fields['image_url'])) {
+        syncImageToMatchingCards($updatedCard, $fields['image_url']);
+        $imageSynced = true;
+    }
 
     $audit_sql = "INSERT INTO audits (user_id, `date`, notes) VALUES (:user_id, :date, :notes)";
     $userInserting = getSessionUser();
+    $note = "{$updatedCard['name']} card information modified.";
+    if ($imageSynced) {
+        $note .= " Image applied to all cards named {$updatedCard['name']} in set {$updatedCard['set_num']}.";
+    }
     PokeDatabase::executeSQL($audit_sql, [
         ':user_id' => $userInserting['user_id'] ?? "System",
-        ':date' => date('Y-m-d'),
-        ':notes' => "{$fields['name']} card information modified.",
+        ':date'    => date('Y-m-d'),
+        ':notes'   => $note,
     ]);
 
     sendJson(200, [
-        'success' => true,
-        'message' => 'Card updated.',
-        'card' => getCardById($cardId),
+        'success'      => true,
+        'message'      => $imageSynced ? 'Card updated. Image applied to matching cards.' : 'Card updated.',
+        'image_synced' => $imageSynced,
+        'card'         => $updatedCard,
     ]);
 }
+
+/*
+------------------------------------------------------------
+POST /api/cards/update-image
+multipart/form-data: image, name, set_num
+------------------------------------------------------------
+*/
+if ($routePart === 'update-image') {
+    if ($method !== 'POST') {
+        sendJson(405, ['success' => false, 'message' => 'Method not allowed.']);
+    }
+
+    requireRole([ROLE_MANAGER, ROLE_EMPLOYEE]);
+
+    $name      = trim($_POST['name'] ?? '');
+    $setNumber = trim($_POST['set_num'] ?? '');
+
+    $errors = [];
+    if ($name === '')      $errors['name'] = 'Name is required.';
+    if ($setNumber === '') $errors['set_num'] = 'Set number is required.';
+    if (count($errors) > 0) {
+        sendValidationErrors($errors);
+    }
+
+    // Stop here if every matching card already has an image: nothing is saved
+    if (countCardsWithoutImage($name, $setNumber) === 0) {
+        sendJson(200, [
+            'success' => true,
+            'updated' => false,
+            'message' => 'Matching cards already have an image, or no cards matched. Nothing was changed.',
+        ]);
+    }
+
+    $imageUrl = saveUploadedCardImage();
+
+    // The IS NULL / '' guard means existing images are never overwritten
+    $stmt = PokeDatabase::executeSQL(
+        "UPDATE cards SET image_url = :image_url
+         WHERE name = :name AND set_num = :set_num
+           AND (image_url IS NULL OR image_url = '')",
+        [':image_url' => $imageUrl, ':name' => $name, ':set_num' => $setNumber]
+    );
+    $count = is_object($stmt) ? $stmt->rowCount() : (int)$stmt;
+
+    // Safety net: if another request filled them in first, don't keep an orphan file
+    if ($count === 0) {
+        @unlink(CARD_UPLOAD_DIR . basename($imageUrl));
+        sendJson(200, [
+            'success' => true,
+            'updated' => false,
+            'message' => 'Matching cards already have an image. Nothing was changed.',
+        ]);
+    }
+
+    $userInserting = getSessionUser();
+    PokeDatabase::executeSQL(
+        "INSERT INTO audits (user_id, `date`, notes) VALUES (:user_id, :date, :notes)",
+        [
+            ':user_id' => $userInserting['user_id'] ?? "System",
+            ':date'    => date('Y-m-d'),
+            ':notes'   => "Image added to {$count} card(s) named {$name} in set {$setNumber}.",
+        ]
+    );
+
+    sendJson(200, [
+        'success'       => true,
+        'updated'       => true,
+        'message'       => 'Image saved and applied to cards without one.',
+        'image_url'     => $imageUrl,
+        'cards_updated' => $count,
+    ]);
+}
+
 
 /*
 ------------------------------------------------------------

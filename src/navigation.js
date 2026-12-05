@@ -51,7 +51,8 @@ function init(){
 
 function showButtons(){
     document.getElementById("navButtons").classList.toggle("invisible");
-    document.getElementById("main").classList.toggle("invisible");
+    //TODO: WORK ON MAKING BUTTONS HOVER
+    //document.getElementById("main").classList.toggle("invisible");
 }
 
 // Returns the file name of a path, treating "" / index.* as "home"

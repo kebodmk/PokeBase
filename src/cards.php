@@ -82,13 +82,19 @@ if ($card === null) {
     $condition = $card["condition"];
     $print = $card["printing"];
     $grade = $card["grade"] ?? "";
+    $imageUrl = $card["image_url"] ?? "";
 
 ?>
 <div id="main">
   <form id="cardForm" autocomplete="off" action="api/cards/update/<?= htmlspecialchars((string)$cardId) ?>">
     <!-- Hidden so PHP script knows which database row to update -->
     <input type="hidden" name="card_id" value="<?= htmlspecialchars((string)$cardId) ?>">
-
+    <div class = "field-row">
+      <?php if ($imageUrl): ?>
+        <img src="<?= htmlspecialchars(str_replace('\\', '/', (string)($mainURL . $imageUrl))) ?>" alt="Card image" id = "cardImage">
+      <?php endif; ?>
+      <button type="button" id="editImage" class = "invisible">Edit Image</button>
+    </div>
     <div class="field-row heading-h1">
       <input type="text" name="name" value="<?= htmlspecialchars((string)$cardName) ?>" readonly>
     </div>
