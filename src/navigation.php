@@ -40,6 +40,9 @@
         <?php if ($isManager || $isEmployee): ?>
             <button id = "addCards">Add Cards</button>
         <?php endif; ?>
+        <?php if ($isManager || $isEmployee): ?>
+            <button id = "scan">Scan Cards</button>
+        <?php endif; ?>
         <?php if ($isLoggedIn): ?>
         <!-- SET THIS TO SHOW UP IF PYTHON SERVER IS AVAILABLE -->
         <button id = "scan">Scan Cards</button>

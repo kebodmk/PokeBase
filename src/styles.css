@@ -384,6 +384,47 @@ header img {
     display: none;
 }
 
+#scanner{
+    text-align: center;
+}
+#scanner-camera{
+    position: relative;
+    max-width: calc(70vh * 63 / 88);
+    margin: 0 auto 1rem;
+}
+#scanner-video{
+    display: block;
+    width: 100%;
+    aspect-ratio: 63 / 88; 
+    object-fit: cover;
+    background: #111;
+}
+#scanner-camera::after{
+    content: "";
+    position: absolute;
+    inset: 3%;
+    border: 3px solid #3ecf5a;
+    border-radius: 12px;
+}
+
+#trades{
+    text-align:center;
+}
+#trades-top{
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+.column-total{
+    font-weight: bold;
+    margin: 0 0 0.75rem;
+}
+.offer-values{
+    margin: -0.5rem 0 0.75rem;
+}
+.offer-values p{
+    margin: 0;
+}
 /* Search results / card picker inside a trade card */
 .card-choices {
     margin-bottom: 0.5rem;

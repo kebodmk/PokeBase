@@ -1,0 +1,6 @@
+numpy==2.5.5
+onnxruntime==1.32.0
+opencv-python-headless==5.1.0.95
+rapidocr==3.10.0
+starlette==1.10.0
+uvicorn==0.55.0
