@@ -40,6 +40,9 @@
         <?php if ($isManager || $isEmployee): ?>
             <button id = "addCards">Add Cards</button>
         <?php endif; ?>
+        <?php if ($isManager || $isEmployee): ?>
+            <button id = "scan">Scan Cards</button>
+        <?php endif; ?>
         <?php if ($isLoggedIn): ?>
             <form id = "logoutForm" method = "post" action = "./processes/logout.php">
                 <button id = "logout" type = "submit">Logout</button>
@@ -47,7 +50,4 @@
         <?php else: ?>
             <button id = "login">Login</button>
         <?php endif; ?>
-        <!-- SET THIS TO SHOW UP IF PYTHON SERVER IS AVAILABLE -->
-         <!-- REMOVE CLASS ONCE WORKS YET -->
-        <button id = "scan" class="invisible">Scan Cards</button>
     </div>
