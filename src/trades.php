@@ -34,6 +34,14 @@
                     </div>
                     <div class = "card-list"></div>
                     <button type = "button" class = "add-card" aria-label = "Add incoming card">+</button>
+                    <button type = "button" class = "scan-card pictureButtons">
+                        <svg xmlns = "http://www.w3.org/2000/svg" width = "20" height = "20" viewBox = "0 0 24 24" fill = "none" stroke = "currentColor" stroke-width = "2" stroke-linecap = "round" stroke-linejoin = "round" aria-hidden = "true">
+                        <path d = "M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path>
+                        <circle cx = "12" cy = "13" r = "3"></circle>
+                    </svg>
+                        <span>Scan Card</span>
+                    </button>
+                    <div class = "scan-slot" data-side = "incoming"></div>
                 </section>
                 <div id = "trade-divider"></div>
                 <section class = "trade-column" data-recieved = "0">
@@ -41,6 +49,14 @@
                     <p class = "column-total">Total Value: <output>$0.00</output></p>
                     <div class = "card-list"></div>
                     <button type = "button" class = "add-card" aria-label = "Add outgoing card">+</button>
+                    <button type = "button" class = "scan-card pictureButtons">
+                        <svg xmlns = "http://www.w3.org/2000/svg" width = "20" height = "20" viewBox = "0 0 24 24" fill = "none" stroke = "currentColor" stroke-width = "2" stroke-linecap = "round" stroke-linejoin = "round" aria-hidden = "true">
+                        <path d = "M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path>
+                        <circle cx = "12" cy = "13" r = "3"></circle>
+                    </svg>
+                        <span>Scan Card</span>
+                    </button>
+                    <div class = "scan-slot" data-side = "outgoing"></div>
                 </section>
                 <label class = "money">Incoming Money
                     <input type = "text" name = "incoming_money" inputmode = "decimal" pattern = "\d+(\.\d{1,2})?" title = "A dollar amount, e.g. 12.50">
@@ -90,6 +106,10 @@
         <button type = "button" class = "cancel-card">Cancel</button>
     </div>
 </template>
+<!-- One camera for both sides. trades.js moves it under the Scan Card button that was pressed. -->
+<div id = "scanner-holder" hidden>
+    <?php include __DIR__ . "/scanner.php"; ?>
+</div>
 <script src = "trades.js" defer></script>
 <?php
     include "includes/footer.php";

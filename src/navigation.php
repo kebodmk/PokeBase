@@ -1,15 +1,20 @@
 <?PHP
-  //Adjust the Login link depending on login status
-  // Read from the database on every page load, so role changes show without logging in again
-  $sessionUser = getSessionUser();
-  $isLoggedIn = $sessionUser !== null;
+    //Adjust the Login link depending on login status
+    // Read from the database on every page load, so role changes show without logging in again
+    // Opening navigation.php directly in the browser does nothing
+    if (strcasecmp(basename($_SERVER['SCRIPT_FILENAME'] ?? ''), basename(__FILE__)) === 0) {
+        http_response_code(404);
+        exit;
+    }   
+    $sessionUser = getSessionUser();
+    $isLoggedIn = $sessionUser !== null;
 
-  $isManager = $isLoggedIn && strtolower(trim($sessionUser["role"])) === ROLE_MANAGER;
-  $isEmployee = $isLoggedIn && strtolower(trim($sessionUser["role"])) === ROLE_EMPLOYEE;
+    $isManager = $isLoggedIn && strtolower(trim($sessionUser["role"])) === ROLE_MANAGER;
+    $isEmployee = $isLoggedIn && strtolower(trim($sessionUser["role"])) === ROLE_EMPLOYEE;
 
-  $profileName = $isLoggedIn
-    ? trim($sessionUser["first_name"] . " " . $sessionUser["last_name"])
-    : "";
+    $profileName = $isLoggedIn
+        ? trim($sessionUser["first_name"] . " " . $sessionUser["last_name"])
+        : "";
 ?>
     <header>
         <div id = "headerLeft">

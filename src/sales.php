@@ -112,7 +112,7 @@
 
 <div id="main">
     <?php include "manager.php"; ?>
-    <h2 style="text-align:center">Recent Sales</h2>
+    <h2 style="text-align:center">Total Value Over Time</h2>
 
     <form method="get" style="text-align:center; margin-bottom:1rem;">
         <label for="date">Sales since date:</label>

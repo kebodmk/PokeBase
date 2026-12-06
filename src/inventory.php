@@ -8,8 +8,21 @@
 <div id = "main">
     <div class="topnav" style = "text-align:center">
         <h2>Search Cards in Inventory</h2>
+
+        <details id="scan-details">
+            <summary>Scan a card</summary>
+            <p>
+                Take a picture of the card to fill in its name and set number.
+                If only one card matches, it opens automatically. If the cards
+                that match have no picture yet, the photo you took is saved to
+                all of them first.
+            </p>
+            <?php include __DIR__ . "/scanner.php"; ?>
+        </details>
+
         <div class="topnav">
             <input type="text" id="search-bar" placeholder="Search..">
+            <input type = "text" id = "set-num-search" placeholder="Set Number..">
         </div>
 
         <!-- FILTERS -->
@@ -48,6 +61,129 @@
         <div id="results"></div>
     </div>
 </div>
+<script>
+    // Saves the scanned photo onto every card with this name and set number that has no picture yet
+    // (not just the ones in inventory). Resolves to { error, saved }: error is "" when all is well
+    // (or when this user can't save photos), saved is how many cards now use the new photo.
+    async function addPhotoToMatchingCards(name, setNum, photo) {
+        const readJson = async res => {
+            const text = await res.text();
+            try {
+                return JSON.parse(text);
+            } catch {
+                throw new Error("the server sent an unexpected response (status " + res.status + ").");
+            }
+        };
+
+        try {
+            // Look at every card in the table with this name and set number. The upload matches on
+            // them exactly, so the values come from the database, not from the scan.
+            const lookup = await fetch(
+                "api/cards/search?name=" + encodeURIComponent(name)
+                    + "&set_num=" + encodeURIComponent(setNum),
+                { credentials: "same-origin" }
+            );
+            const found = await readJson(lookup);
+            const same = (found.cards ?? []).filter(
+                card => card.name === name && card.set_num === setNum
+            );
+
+            if (same.length === 0) {
+                return { error: "the card's details couldn't be loaded.", saved: 0 };
+            }
+
+            if (same.every(card => card.image_url)) {
+                return { error: "", saved: 0 };   // they all have a picture already
+            }
+
+            const form = new FormData();
+            form.append("image", photo, "scan.jpg");
+            form.append("name", name);
+            form.append("set_num", setNum);
+
+            const res = await fetch("api/cards/update-image", {
+                method: "POST",
+                body: form,
+                credentials: "same-origin"
+            });
+
+            if (res.status === 401 || res.status === 403) {
+                return { error: "", saved: 0 };   // only staff can save photos; everyone else just gets the card
+            }
+
+            const data = await readJson(res);
+            if (!res.ok || !data.success) {
+                return { error: data.message || "the upload failed.", saved: 0 };
+            }
+
+            return { error: "", saved: data.updated === false ? 0 : data.cards_updated };
+        } catch (error) {
+            console.error(error);
+            return { error: error.message, saved: 0 };
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const scanDetails = document.getElementById("scan-details");
+
+        const scanner = initScanner({
+            nameField: "#search-bar",
+            setNumField: "#set-num-search",
+
+            // Runs after the scan has filled the name and set number
+            onCard: async ({ blob }) => {
+                // A scan means "find this card", so don't let an old filter hide it
+                document.getElementById("sets-select").value = "";
+                document.getElementById("prints-select").value = "";
+
+                const showing = await searchNow();
+                if (!showing) {
+                    return;   // a newer search replaced this one
+                }
+
+                const items = [...document.querySelectorAll("#results .search-item")];
+
+                if (items.length === 0) {
+                    return "No card in inventory matches that. Retake the picture, or edit the fields.";
+                }
+
+                // Are all the results the same card (same name and set number, maybe different
+                // conditions or printings)? Then the photo belongs on all of them.
+                const identities = new Set(
+                    items.map(item => JSON.stringify([item.dataset.name, item.dataset.setNum]))
+                );
+                const sameCard = identities.size === 1;
+
+                let saved = 0;
+                if (sameCard) {
+                    scanner.setStatus?.("Checking the card's picture…");   // needs the current scanner.js
+                    const result = await addPhotoToMatchingCards(
+                        items[0].dataset.name,
+                        items[0].dataset.setNum,
+                        blob
+                    );
+
+                    if (result.error) {
+                        // Stay on this page so the message can be read; the cards are still listed
+                        return "Found the card, but its picture wasn't saved: " + result.error;
+                    }
+                    saved = result.saved;
+                }
+
+                if (items.length === 1) {
+                    window.location.href = items[0].querySelector("a").href;
+                    return "One match found. Opening it…";
+                }
+
+                scanDetails.open = false;   // make room for the results
+
+                return items.length + (sameCard ? " matches (the same card). " : " matches. ")
+                    + (saved > 0 ? "Photo saved to " + saved + " card(s). " : "")
+                    + "Pick one below.";
+            }
+        });
+    });
+</script>
 <?php
     include "includes/footer.php";
 ?>

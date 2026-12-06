@@ -347,6 +347,19 @@ header img {
     box-shadow: 0 0 0 var(--volt-dark);
 }
 
+/* Trades page: Scan Card button and the camera that opens under it */
+.trade-column .scan-card {
+    vertical-align: middle;
+    margin-left: 0.5rem;
+}
+.scan-slot {
+    margin-top: 0.75rem;
+}
+.scan-slot #scanner-frame,
+.scan-slot #scanner-photo {
+    width: min(100%, 360px);   /* the columns can be narrower than the default camera size */
+}
+
 .trade-card {
     background: var(--surface);
     border: 1px solid var(--line);
@@ -528,6 +541,136 @@ header img {
 .inline-input {
     width: 110px;
 }
+
+/* Card page: grid of labeled fields (cards.php) */
+#cardForm .card-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px 24px;
+    margin: 18px 0;
+    text-align: left;
+}
+#cardForm .card-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+#cardForm .card-field label {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+#cardForm .card-field input,
+#cardForm .card-field select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    font: inherit;
+}
+
+/* Locked: fields look like plain text. Editing: clear boxes with the native dropdown arrow. */
+#cardForm .card-field input[readonly],
+#cardForm .card-field select:disabled {
+    background: transparent;
+    border-color: transparent;
+    color: inherit;
+    opacity: 1;
+    cursor: default;
+    appearance: none;
+    -webkit-appearance: none;
+}
+#cardForm .card-field input:not([readonly]),
+#cardForm .card-field select:enabled {
+    border: 1px solid #888;
+    border-radius: 6px;
+    background: Field;
+    color: FieldText;
+    appearance: auto;
+    -webkit-appearance: menulist;
+    cursor: pointer;
+}
+#cardForm .card-field input:not([readonly]) {
+    -webkit-appearance: textfield;
+    cursor: text;
+}
+
+/* Card picture, and the camera that takes its place while editing the image */
+#cardForm .image-row {
+    text-align: center;
+}
+#cardImage {
+    display: block;
+    max-width: min(90vw, 360px);
+    height: auto;
+    margin: 0 auto 8px;       /* was margin-top: 50px; put it back here for a gap above the picture */
+    border-radius: 12px;
+}
+#noImage {
+    text-align: center;
+    opacity: 0.7;
+}
+#imagePanel {
+    text-align: center;
+}
+#formStatus {
+    min-height: 1.4em;
+}
+#cardForm [hidden] {
+    display: none !important;
+}
+
+/* Space around every button on the card page (first number = vertical gap) */
+#cardForm button {
+    margin: 10px 8px;
+}
+
+/* ---------- Camera Styles (the scanner widget in scanner.php) ---------- */
+
+/* Card-shaped camera window (Pokemon card: 63mm x 88mm) */
+#scanner-frame {
+    position: relative;
+    width: min(90vw, 360px);
+    aspect-ratio: 63 / 88;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #000;
+    display: none;            /* scanner.js shows it while the camera runs */
+}
+#scanner-frame video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;        /* fills the frame, cropping the sides */
+}
+/* Dashed outline that shows where to line the card up */
+.scanner-guide {
+    position: absolute;
+    inset: 8%;
+    border: 2px dashed rgba(255, 255, 255, .8);
+    border-radius: 8px;
+    pointer-events: none;
+}
+/* The picture that was just taken */
+#scanner-photo {
+    width: min(90vw, 360px);
+    max-width: 100%;
+    aspect-ratio: 63 / 88;
+    object-fit: cover;
+    border-radius: 12px;
+    margin: 0 auto;           /* centers the block-level image */
+}
+
+.pictureButtons {
+  display: inline-flex;
+  align-items: center;      /* Vertically centers the icon and text */
+  justify-content: center;  /* Horizontally centers the content inside the button */
+  gap: 8px;                 /* Adds clean spacing between the icon and text */
+  line-height: 1;           /* Prevents extra vertical text height from shifting alignment */
+}
+
+.pictureButtons svg {
+  flex-shrink: 0;           /* Prevents the icon from squishing on small screens */
+}
+
 
 /* ---------- Tables (users, transactions) ---------- */
 #users-form {
