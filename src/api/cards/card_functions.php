@@ -158,8 +158,10 @@ function syncImageToMatchingCards(array $card, string $imageUrl): void
         ':card_id'    => $card['card_id'],
     ]);
 }
-const CARD_UPLOAD_DIR = __DIR__ . "\..\..\uploads\cards\\";
-const CARD_UPLOAD_URL = "uploads\cards\\"; // what gets stored as image_url
+// Forward slashes work on both Windows and Linux. Backslashes only work on Windows: on a Linux host
+// (like Hostinger) they become part of the file name and the photo never reaches the uploads folder.
+const CARD_UPLOAD_DIR = __DIR__ . "/../../uploads/cards/";
+const CARD_UPLOAD_URL = "uploads/cards/"; // what gets stored as image_url
 const CARD_MAX_BYTES  = 5 * 1024 * 1024;
 
 /**
