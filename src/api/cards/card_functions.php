@@ -187,15 +187,74 @@ function saveUploadedCardImage(): string
     return CARD_UPLOAD_URL . $name;
 }
 
-function countCardsWithoutImage(string $name, string $setNumber): int
+/**
+ * First row of a SELECT result, whatever executeSQL hands back
+ * (a PDOStatement, a list of rows, or a single row).
+ */
+function firstRow($result): array
 {
-    $result = PokeDatabase::getDataFromSQL(
-        "SELECT COUNT(*) AS total FROM cards
+    if (is_array($result)) {
+        return (isset($result[0]) && is_array($result[0])) ? $result[0] : $result;
+    }
+    return [];
+}
+ 
+/**
+ * Returns the bare file name if $url looks like a file saveUploadedCardImage() created
+ * (32 hex characters + .jpg/.png), or '' otherwise. Used before trusting a client-supplied
+ * URL for anything, including matching or deleting a file. Works with / or \ separators.
+ */
+function cardImageFileFromUrl(string $url): string
+{
+    $file = basename(str_replace('\\', '/', trim($url)));
+    return preg_match('/^[a-f0-9]{32}\.(jpg|png)$/', $file) ? $file : '';
+}
+
+/**
+ * How many cards match this name and set number, and how many of those still have no image.
+ */
+function getImageCounts(string $name, string $setNumber): array
+{
+    $row = firstRow(PokeDatabase::getDataFromSQL(
+        "SELECT COUNT(*) AS total,
+                COALESCE(SUM(image_url IS NULL OR image_url = ''), 0) AS missing
+         FROM cards
+         WHERE name = :name AND set_num = :set_num",
+        [':name' => $name, ':set_num' => $setNumber]
+    ));
+
+    return [
+        'total'   => (int)($row['total'] ?? 0),
+        'missing' => (int)($row['missing'] ?? 0),
+    ];
+}
+
+/**
+ * The distinct image URLs currently stored on the cards with this name and set number.
+ */
+function getCardImageUrls(string $name, string $setNumber): array
+{
+    $rows = PokeDatabase::getDataFromSQL(
+        "SELECT DISTINCT image_url FROM cards
          WHERE name = :name AND set_num = :set_num
-           AND (image_url IS NULL OR image_url = '')",
+           AND image_url IS NOT NULL AND image_url <> ''",
         [':name' => $name, ':set_num' => $setNumber]
     );
 
-    // Adjust to whatever your executeSQL returns for SELECTs
-    return (int)($result[0]['total'] ?? 0);
+    return is_array($rows) ? array_column($rows, 'image_url') : [];
+}
+
+/** How many cards currently use the image with this bare file name. */
+function countCardsUsingImageFile(string $file): int
+{
+    if ($file === '') {
+        return 0;   // never run an empty pattern: '%' would match every card
+    }
+
+    $row = firstRow(PokeDatabase::getDataFromSQL(
+        "SELECT COUNT(*) AS total FROM cards WHERE image_url LIKE :file_like",
+        [':file_like' => '%' . $file]
+    ));
+
+    return (int)($row['total'] ?? 0);
 }

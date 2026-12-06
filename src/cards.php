@@ -2,6 +2,7 @@
 
 require_once __DIR__ . "/includes/config.php";
 require_once __DIR__ . "/includes/PokeDatabase.php";
+require_once __DIR__ . "/includes/trade_options.php";
 
 include "includes/header.php";
 include "navigation.php";
@@ -84,55 +85,154 @@ if ($card === null) {
     $grade = $card["grade"] ?? "";
     $imageUrl = $card["image_url"] ?? "";
 
+// ------------------------------------------------------------
+// Dropdown options. The saved value is always kept in its list, so opening
+// the editor and saving never silently changes a field.
+// ------------------------------------------------------------
+
+// Merges lists case-insensitively. Returns [options (value => label), the saved value as spelled in the list].
+function cp_build_options(array $base, array $extra, string $current): array
+{
+    $options = [];
+    $seen = [];
+
+    foreach (array_merge($base, $extra, [$current]) as $value) {
+        $value = trim((string)$value);
+        if ($value === '') {
+            continue;
+        }
+
+        $key = strtolower($value);
+        if (!isset($seen[$key])) {
+            $seen[$key] = $value;
+            $options[$value] = $value;
+        }
+    }
+
+    return [$options, $seen[strtolower(trim($current))] ?? ''];
+}
+
+function cp_options_html(array $options, string $selected): string
+{
+    $html = '';
+
+    foreach ($options as $value => $label) {
+        $value = (string)$value;
+        $html .= '<option value="' . htmlspecialchars($value, ENT_QUOTES) . '"'
+            . ($value === $selected ? ' selected' : '') . '>'
+            . htmlspecialchars((string)$label, ENT_QUOTES) . '</option>';
+    }
+
+    return $html;
+}
+
+// The lists come from includes/trade_options.php, so this page offers the same choices as the Trades page.
+[$setOptions, $setSelected] = cp_build_options([], getSetNames(), (string)$cardSet);
+
+[$printOptions, $printSelected] = cp_build_options(TRADE_PRINTINGS, [], (string)$print);
+$printOptions = ['' => 'None'] + $printOptions;
+
+[$conditionOptions, $conditionSelected] = cp_build_options(TRADE_CONDITIONS, [], (string)$condition);
+$conditionOptions = ['' => 'None (graded card)'] + $conditionOptions;
+
+[$languageOptions, $languageSelected] = cp_build_options(TRADE_LANGUAGES, [], (string)$language);
+
+// PSA 1 to 10, or no grade. A card saved as "PSA 9" keeps that style; otherwise the plain number is
+// stored, like the Trades page does. Anything else already saved is kept as an extra choice.
+$gradeText = trim((string)$grade);
+$gradeNumber = null;
+$gradePrefix = '';
+
+if ($gradeText !== ''
+    && preg_match('/^(PSA\s*)?(\d{1,2})$/i', $gradeText, $gradeMatch)
+    && (int)$gradeMatch[2] >= 1 && (int)$gradeMatch[2] <= 10) {
+    $gradeNumber = (int)$gradeMatch[2];
+    $gradePrefix = ($gradeMatch[1] ?? '') !== '' ? 'PSA ' : '';
+}
+
+$gradeOptions = ['' => 'Not graded'];
+for ($i = 1; $i <= 10; $i++) {
+    $gradeOptions[$gradePrefix . $i] = "PSA $i";
+}
+
+$gradeSelected = '';
+if ($gradeNumber !== null) {
+    $gradeSelected = $gradePrefix . $gradeNumber;
+} elseif ($gradeText !== '') {
+    $gradeOptions[$gradeText] = $gradeText;
+    $gradeSelected = $gradeText;
+}
+
+$h = function ($value): string {
+    return htmlspecialchars((string)$value, ENT_QUOTES);
+};
+
 ?>
+
 <div id="main">
-  <form id="cardForm" autocomplete="off" action="api/cards/update/<?= htmlspecialchars((string)$cardId) ?>">
+  <form id="cardForm" autocomplete="off" action="api/cards/update/<?= $h($cardId) ?>"
+        data-saved-name="<?= $h($cardName) ?>"
+        data-saved-set-num="<?= $h($cardSetNum) ?>"
+        data-main-url="<?= $h($mainURL) ?>">
     <!-- Hidden so PHP script knows which database row to update -->
-    <input type="hidden" name="card_id" value="<?= htmlspecialchars((string)$cardId) ?>">
-    <div class = "field-row">
-      <?php if ($imageUrl): ?>
-        <img src="<?= htmlspecialchars(str_replace('\\', '/', (string)($mainURL . $imageUrl))) ?>" alt="Card image" id = "cardImage">
+    <input type="hidden" name="card_id" value="<?= $h($cardId) ?>">
+
+    <div class="field-row image-row">
+      <img id="cardImage" alt="Card image"
+           <?php if ($imageUrl): ?>src="<?= $h(str_replace('\\', '/', (string)($mainURL . $imageUrl))) ?>"<?php else: ?>hidden<?php endif; ?>>
+      <p id="noImage" <?= $imageUrl ? 'hidden' : '' ?>>No image yet</p>
+      <?php if ($isManager): ?>
+        <!-- Camera for Edit Image. While it is open it takes the picture's place. Photo only:
+             the card is already known, so nothing is read from it. -->
+        <div id="imagePanel" hidden>
+          <?php include __DIR__ . "/scanner.php"; ?>
+        </div>
       <?php endif; ?>
-      <button type="button" id="editImage" class = "invisible">Edit Image</button>
+      <button type="button" id="editImage" class="invisible">Edit Image</button>
     </div>
+
     <div class="field-row heading-h1">
-      <input type="text" name="name" value="<?= htmlspecialchars((string)$cardName) ?>" readonly>
+      <input type="text" name="name" value="<?= $h($cardName) ?>" aria-label="Card name" readonly>
     </div>
 
     <div class="field-row heading-h2">
-      <span>Price (Updated on <?= htmlspecialchars((string)$priceDate) ?>): $</span>
-      <input type="text" inputmode="decimal" step="0.01" name="price" class="heading-h2 inline-input" value="<?= htmlspecialchars((string)$price) ?>" readonly>
+      <span>Price (Updated on <?= $h($priceDate) ?>): $</span>
+      <input type="number" inputmode="decimal" step="0.01" min="0" name="price" class="heading-h2 inline-input" value="<?= $h($price) ?>" readonly>
     </div>
 
-    <div class="field-row heading-h3">
-      <label for="cardSet">Card Set:</label>
-      <input type="text" id="cardSet" name="set" value="<?= htmlspecialchars((string)$cardSet) ?>" readonly>
+    <div class="card-fields">
+      <div class="card-field">
+        <label for="cardSet">Card Set</label>
+        <select id="cardSet" name="set" disabled><?= cp_options_html($setOptions, $setSelected) ?></select>
+      </div>
+
+      <div class="card-field">
+        <label for="cardSetNum">Card Set Number</label>
+        <input type="text" id="cardSetNum" name="set_num" value="<?= $h($cardSetNum) ?>" readonly>
+      </div>
+
+      <div class="card-field">
+        <label for="print">Print Edition</label>
+        <select id="print" name="printing" disabled><?= cp_options_html($printOptions, $printSelected) ?></select>
+      </div>
+
+      <div class="card-field">
+        <label for="condition">Card Condition</label>
+        <select id="condition" name="condition" disabled><?= cp_options_html($conditionOptions, $conditionSelected) ?></select>
+      </div>
+
+      <div class="card-field">
+        <label for="grade">PSA Grade</label>
+        <select id="grade" name="grade" disabled><?= cp_options_html($gradeOptions, $gradeSelected) ?></select>
+      </div>
+
+      <div class="card-field">
+        <label for="language">Card Language</label>
+        <select id="language" name="language" disabled><?= cp_options_html($languageOptions, $languageSelected) ?></select>
+      </div>
     </div>
 
-    <div class="field-row heading-h3">
-      <label for="cardSetNum">Card Set Number:</label>
-      <input type="text" id="cardSetNum" name="set_num" value="<?= htmlspecialchars((string)$cardSetNum) ?>" readonly>
-    </div>
-
-    <div class="field-row heading-h3">
-      <label for="print">Print Edition:</label>
-      <input type="text" id="print" name="printing" value="<?= htmlspecialchars((string)$print) ?>" readonly>
-    </div>
-
-    <div class="field-row heading-h3">
-      <label for="condition">Card Condition:</label>
-      <input type="text" id="condition" name="condition" value="<?= htmlspecialchars((string)$condition) ?>" readonly>
-    </div>
-
-    <div class="field-row heading-h3">
-      <label for="grade">PSA:</label>
-      <input type="text" id="grade" name="grade" value="<?= htmlspecialchars((string)$grade) ?>" readonly>
-    </div>
-
-    <div class="field-row heading-h3">
-      <label for="language">Card Language:</label>
-      <input type="text" id="language" name="language" value="<?= htmlspecialchars((string)$language) ?>" readonly>
-    </div>
+    <p id="formStatus" role="status"></p>
 
     <?php if ($isManager): ?>
       <button type="button" id="editBtn">Edit</button>
@@ -140,4 +240,4 @@ if ($card === null) {
     <button type="submit" id="submitBtn" class="invisible">Submit</button>
   </form>
 </div>
-<script src="cardUpdate.js"></script>
+<script src="cardUpdate.js?v=<?= (int)@filemtime(__DIR__ . "/cardUpdate.js") ?>"></script>

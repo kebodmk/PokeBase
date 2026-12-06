@@ -21,6 +21,14 @@ if (strcasecmp(basename($_SERVER['SCRIPT_FILENAME'] ?? ''), basename(__FILE__)) 
 ?>
 
 <div id="scanner">
+    <p id="scanner-status"></p>
+
+    <div id="scanner-frame">
+        <video id="scanner-video" autoplay playsinline muted></video>
+        <div class="scanner-guide"></div>
+    </div>
+    <canvas id="scanner-canvas" style="display:none;"></canvas>
+    <img id="scanner-photo" alt="" style="display:none;">
     <button id="scanner-start" type="button" class="pictureButtons">
         <!-- Camera icon -->
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -43,15 +51,6 @@ if (strcasecmp(basename($_SERVER['SCRIPT_FILENAME'] ?? ''), basename(__FILE__)) 
         </svg>
         <span>Retake</span>
     </button>
-
-    <p id="scanner-status"></p>
-
-    <div id="scanner-frame">
-        <video id="scanner-video" autoplay playsinline muted></video>
-        <div class="scanner-guide"></div>
-    </div>
-    <canvas id="scanner-canvas" style="display:none;"></canvas>
-    <img id="scanner-photo" alt="" style="display:none;">
 </div>
 
 <script src="scanner.js" defer></script>

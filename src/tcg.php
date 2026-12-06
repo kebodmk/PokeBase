@@ -279,14 +279,28 @@ if (!is_file($setsFile) || !is_readable($setsFile)) {
         <p id="sets-file-error" class="error" <?= $setsError === '' ? 'hidden' : '' ?>><?= escape($setsError) ?></p>
     </section>
 
+    <section id="scan-section">
+        <h2>Scan a Card</h2>
+
+        <p class="help-text">
+            Take a picture of the card and its name and set number are
+            filled in below. If it didn't read it right, press Retake, or
+            correct the fields by hand. Choosing a set is optional and
+            only narrows the search. The photo is saved with the card when
+            you press Add to Database.
+        </p>
+
+        <?php include __DIR__ . "/scanner.php"; ?>
+    </section>
+
     <form id="card-form" method="post">
         <h2>Add a Card</h2>
 
         <div class="field">
-            <label for="text1">Set</label>
+            <label for="text1">Set (optional)</label>
 
-            <select id="text1" name="text1" required>
-                <option value="">-- Select a set --</option>
+            <select id="text1" name="text1">
+                <option value="">-- Any set --</option>
 
                 <?php foreach ($sets as $set): ?>
                     <option value="<?= escape($set['id']) ?>" <?= $set_input === $set['id']
@@ -299,16 +313,16 @@ if (!is_file($setsFile) || !is_readable($setsFile)) {
         </div>
 
         <div class="field">
-            <label for="text2">Set Number</label>
+            <label for="text2">Set Number (required)</label>
 
-            <input type="text" id="text2" name="text2" value="<?= escape($set_number_input) ?>"
+            <input type="text" id="text2" name="text2" required value="<?= escape($set_number_input) ?>"
                 placeholder="For example: 4 or 004/102">
         </div>
 
         <div class="field">
-            <label for="text3">Name</label>
+            <label for="text3">Name (required)</label>
 
-            <input type="text" id="text3" name="text3" value="<?= escape($name_input) ?>"
+            <input type="text" id="text3" name="text3" required value="<?= escape($name_input) ?>"
                 placeholder="For example: Charizard">
         </div>
 
@@ -477,6 +491,7 @@ if (!is_file($setsFile) || !is_readable($setsFile)) {
         const apiUrl = "api/just_tcg/index.php";
         const cardsAddUrl = "api/cards/add";
         const transactionsAddURL = "api/transactions/add";
+        const imageUpdateUrl = "api/cards/update-image";
         const MAX_CARDS = 20;
 
         const cardForm = document.getElementById("card-form");
@@ -520,6 +535,9 @@ if (!is_file($setsFile) || !is_readable($setsFile)) {
 
         // Local queue. No network request is made when adding entries.
         const cardQueue = [];
+
+        // Photo from the latest scan, waiting to be attached to queue entries for that card
+        let pendingScan = null;
 
         let nextEntryId = 1;
         let queryInProgress = false;
@@ -576,7 +594,7 @@ if (!is_file($setsFile) || !is_readable($setsFile)) {
 
                 throw new Error(
                     "HTTP " + response.status + ": " +
-                    (data?.error || "Request failed.") +
+                    (data?.error || data?.message || "Request failed.") +
                     upstreamStatus +
                     upstreamDetails
                 );
@@ -768,7 +786,11 @@ if (!is_file($setsFile) || !is_readable($setsFile)) {
                 const row = document.createElement("tr");
 
                 addCell(row, index + 1);
-                addCell(row, entry.fields.text3 || "Number lookup");
+                addCell(
+                    row,
+                    (entry.fields.text3 || "Number lookup") +
+                    (entry.photo ? " (photo attached)" : "")
+                );
                 addCell(row, entry.setName);
                 addCell(row, entry.fields.text2);
                 addCell(
@@ -876,7 +898,7 @@ if (!is_file($setsFile) || !is_readable($setsFile)) {
             return content;
         }
 
-        function renderCardResults(container, result) {
+        function renderCardResults(container, result, entry) {
             container.replaceChildren();
 
             const cards = Array.isArray(result.data)
@@ -972,7 +994,7 @@ if (!is_file($setsFile) || !is_readable($setsFile)) {
                             formatUpdated(market?.updated_at)
                         );
 
-                        addDatabaseButton(row, card, variant, market);
+                        addDatabaseButton(row, card, variant, market, entry);
 
                         tbody.appendChild(row);
                         rowCount++;
@@ -1010,12 +1032,12 @@ if (!is_file($setsFile) || !is_readable($setsFile)) {
             }
 
             if (
-                numberInput.value.trim() === "" &&
+                numberInput.value.trim() === "" ||
                 nameInput.value.trim() === ""
             ) {
                 addStatus.className = "error";
                 addStatus.textContent =
-                    "Enter a card name or set number.";
+                    "Enter both a card name and a set number.";
                 return;
             }
 
@@ -1034,10 +1056,31 @@ if (!is_file($setsFile) || !is_readable($setsFile)) {
                 printing: String(data.get("printing") ?? "")
             };
 
+            // Attach the photo from the latest scan if this entry is still the card that was scanned
+            const sameText = (a, b) =>
+                a.trim().toLowerCase() === b.trim().toLowerCase();
+
+            if (pendingScan && !pendingScan.read) {
+                // The scan couldn't read the card, so the first entry added afterwards defines it
+                pendingScan.name = fields.text3;
+                pendingScan.set_num = fields.text2;
+                pendingScan.read = true;
+            }
+
+            const photo =
+                pendingScan &&
+                (
+                    (fields.text3 !== "" && sameText(fields.text3, pendingScan.name)) ||
+                    (fields.text2 !== "" && sameText(fields.text2, pendingScan.set_num))
+                )
+                    ? pendingScan.blob
+                    : null;
+
             cardQueue.push({
                 id: nextEntryId++,
                 fields,
-                setName: selectedText(setSelect),
+                photo,
+                setName: setSelect.value ? selectedText(setSelect) : "Any set",
                 languageLabel: selectedText(languageSelect),
                 conditionLabel: fields.card_type === "graded"
                     ? (
@@ -1050,8 +1093,11 @@ if (!is_file($setsFile) || !is_readable($setsFile)) {
             });
 
             addStatus.className = "success";
-            addStatus.textContent =
-                "Added to list. No API request has been made.";
+            addStatus.textContent = photo
+                ? "Added to list with its scanned photo. No API request has been made."
+                : pendingScan
+                    ? "Added to list. The scanned photo was not attached because the name and set number no longer match the scan. No API request has been made."
+                    : "Added to list. No API request has been made.";
 
             renderQueue();
         });
@@ -1144,7 +1190,7 @@ if (!is_file($setsFile) || !is_readable($setsFile)) {
                             ? result.data
                             : [];
 
-                        totalRows += renderCardResults(output, result);
+                        totalRows += renderCardResults(output, result, entry);
                         successfulRequests++;
 
                         if (cards.length === 0) {
@@ -1334,7 +1380,61 @@ if (!is_file($setsFile) || !is_readable($setsFile)) {
         updateConditionFields();
         renderQueue();
 
-        function addDatabaseButton(row, card, variant, market) {
+        // Scanner: fills the name and set number, and keeps the photo for the queue entry
+        document.addEventListener("DOMContentLoaded", () => {
+            initScanner({
+                nameField: "#text3",
+                setNumField: "#text2",
+
+                // Every new picture replaces the previous one; what it read arrives in onCard
+                onPhoto: ({ blob }) => {
+                    pendingScan = { blob, name: "", set_num: "", read: false };
+                },
+
+                onCard: ({ name, set_num }) => {
+                    if (pendingScan) {
+                        pendingScan.name = name;
+                        pendingScan.set_num = set_num;
+                        pendingScan.read = true;
+                    }
+                }
+            });
+        });
+
+        // Saves a scanned photo onto the card(s) that were just added. It never throws, so a
+        // photo problem can't make a successful card save look like it failed.
+        async function attachScannedPhoto(photo, name, setNum) {
+            try {
+                const form = new FormData();
+                form.append("image", photo, "scan.jpg");
+                form.append("name", name);
+                form.append("set_num", setNum);
+
+                const result = await requestJson(
+                    imageUpdateUrl,
+                    {
+                        method: "POST",
+                        credentials: "same-origin",
+                        body: form
+                    }
+                );
+
+                if (result.success !== true) {
+                    throw new Error(
+                        result.message || "The photo could not be saved."
+                    );
+                }
+
+                return result.updated === false
+                    ? " Photo not changed: " + result.message
+                    : " Photo saved.";
+            } catch (error) {
+                console.error(error);
+                return " Photo not saved: " + error.message;
+            }
+        }
+
+        function addDatabaseButton(row, card, variant, market, entry) {
             const cell = document.createElement("td");
             const button = document.createElement("button");
             const message = document.createElement("small");
@@ -1421,6 +1521,15 @@ if (!is_file($setsFile) || !is_readable($setsFile)) {
                     message.className = "help-text success";
                     message.textContent =
                         "Database card ID: " + result.card.card_id;
+
+                    // Save the scanned photo onto the new card (matched on the saved name and set number)
+                    if (entry?.photo) {
+                        message.textContent += await attachScannedPhoto(
+                            entry.photo,
+                            payload.name,
+                            payload.set_num
+                        );
+                    }
 
                     const transactionsPayload = {
                         date: new Date().toISOString().slice(0, 10),

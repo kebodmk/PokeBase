@@ -193,7 +193,11 @@ if ($routePart === 'update') {
 /*
 ------------------------------------------------------------
 POST /api/cards/update-image
-multipart/form-data: image, name, set_num
+multipart/form-data: image, name, set_num, [replace]
+
+Normal upload: fills only cards that have no image.
+Retake (replace=1): the new photo overwrites the image on every card with this name and
+set number, and the old image files are deleted once no card uses them.
 ------------------------------------------------------------
 */
 if ($routePart === 'update-image') {
@@ -205,6 +209,7 @@ if ($routePart === 'update-image') {
 
     $name      = trim($_POST['name'] ?? '');
     $setNumber = trim($_POST['set_num'] ?? '');
+    $replace   = ($_POST['replace'] ?? '') === '1';   // sent by the scanner on a retake
 
     $errors = [];
     if ($name === '')      $errors['name'] = 'Name is required.';
@@ -213,28 +218,52 @@ if ($routePart === 'update-image') {
         sendValidationErrors($errors);
     }
 
-    // Stop here if every matching card already has an image: nothing is saved
-    if (countCardsWithoutImage($name, $setNumber) === 0) {
-        sendJson(200, [
-            'success' => true,
-            'updated' => false,
-            'message' => 'Matching cards already have an image, or no cards matched. Nothing was changed.',
+    // 1. Look before saving anything: nothing is written to disk or the database unless a card can take the image
+    $counts = getImageCounts($name, $setNumber);
+
+    if ($counts['total'] === 0) {
+        sendJson(404, [
+            'success' => false,
+            'message' => "No card named \"{$name}\" with set number \"{$setNumber}\" was found.",
         ]);
     }
 
+    if (!$replace && $counts['missing'] === 0) {
+        sendJson(200, [
+            'success'       => true,
+            'updated'       => false,
+            'cards_matched' => $counts['total'],
+            'message'       => 'Every matching card already has an image. Nothing was changed.',
+        ]);
+    }
+
+    // Retake: remember the photos about to be replaced so their files can be removed afterwards
+    $oldUrls = $replace ? getCardImageUrls($name, $setNumber) : [];
+
+    // 2. Save the new file
     $imageUrl = saveUploadedCardImage();
 
-    // The IS NULL / '' guard means existing images are never overwritten
-    $stmt = PokeDatabase::executeSQL(
-        "UPDATE cards SET image_url = :image_url
-         WHERE name = :name AND set_num = :set_num
-           AND (image_url IS NULL OR image_url = '')",
-        [':image_url' => $imageUrl, ':name' => $name, ':set_num' => $setNumber]
-    );
-    $count = is_object($stmt) ? $stmt->rowCount() : (int)$stmt;
+    // 3. Retake overwrites every matching card; a normal upload only fills the empty ones
+    if ($replace) {
+        PokeDatabase::executeSQL(
+            "UPDATE cards SET image_url = :image_url
+             WHERE name = :name AND set_num = :set_num",
+            [':image_url' => $imageUrl, ':name' => $name, ':set_num' => $setNumber]
+        );
+    } else {
+        PokeDatabase::executeSQL(
+            "UPDATE cards SET image_url = :image_url
+             WHERE name = :name AND set_num = :set_num
+               AND (image_url IS NULL OR image_url = '')",
+            [':image_url' => $imageUrl, ':name' => $name, ':set_num' => $setNumber]
+        );
+    }
 
-    // Safety net: if another request filled them in first, don't keep an orphan file
-    if ($count === 0) {
+    // 4. Confirm from the database how many cards now use the new file (no reliance on a return value)
+    $updated = countCardsUsingImageFile(cardImageFileFromUrl($imageUrl));
+
+    // Nothing changed (for example another request got there first): don't leave an unused file behind
+    if ($updated === 0) {
         @unlink(CARD_UPLOAD_DIR . basename($imageUrl));
         sendJson(200, [
             'success' => true,
@@ -243,22 +272,41 @@ if ($routePart === 'update-image') {
         ]);
     }
 
+    // 5. Retake: delete each old photo file that no card uses any more.
+    //    Only files this system created (32 hex characters + .jpg/.png) are ever deleted.
+    $oldDeleted = 0;
+    foreach ($oldUrls as $oldUrl) {
+        $oldFile = cardImageFileFromUrl($oldUrl);
+        if ($oldFile !== '' && countCardsUsingImageFile($oldFile) === 0) {
+            $oldPath = CARD_UPLOAD_DIR . $oldFile;
+            if (is_file($oldPath) && @unlink($oldPath)) {
+                $oldDeleted++;
+            }
+        }
+    }
+    $replaced = count($oldUrls) > 0;
+
     $userInserting = getSessionUser();
     PokeDatabase::executeSQL(
         "INSERT INTO audits (user_id, `date`, notes) VALUES (:user_id, :date, :notes)",
         [
             ':user_id' => $userInserting['user_id'] ?? "System",
             ':date'    => date('Y-m-d'),
-            ':notes'   => "Image added to {$count} card(s) named {$name} in set {$setNumber}.",
+            ':notes'   => ($replaced ? "Image replaced" : "Image added")
+                          . " on {$updated} card(s) named {$name} in set {$setNumber}.",
         ]
     );
 
     sendJson(200, [
-        'success'       => true,
-        'updated'       => true,
-        'message'       => 'Image saved and applied to cards without one.',
-        'image_url'     => $imageUrl,
-        'cards_updated' => $count,
+        'success'           => true,
+        'updated'           => true,
+        'replaced'          => $replaced,
+        'old_files_deleted' => $oldDeleted,
+        'cards_updated'     => $updated,
+        'image_url'         => $imageUrl,
+        'message'           => $replaced
+            ? "Photo replaced on {$updated} card(s)."
+            : "Image applied to {$updated} card(s).",
     ]);
 }
 

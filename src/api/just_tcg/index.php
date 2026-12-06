@@ -211,9 +211,13 @@ function filterCardVariants(array $cards, array $criteria)
             ? ($returnedSet['id'] ?? '')
             : $returnedSet;
 
+        // An empty set_id means "any set"
         if (
-            !is_string($returnedSetId)
-            || $returnedSetId !== $criteria['set_id']
+            $criteria['set_id'] !== ''
+            && (
+                !is_string($returnedSetId)
+                || $returnedSetId !== $criteria['set_id']
+            )
         ) {
             continue;
         }
@@ -626,10 +630,11 @@ if ($routePart === 'search_cards') {
     $languageAliases = JUSTTCG_LANGUAGE_ALIASES;
     $allowedGradingCompanies = JUSTTCG_GRADING_COMPANIES;
 
-    if ($setId === '') {
+    // Only the name and set number are required. The set is an optional filter.
+    if ($name === '' || $setNumber === '') {
         sendJson([
             'success' => false,
-            'error' => 'Please select a set.',
+            'error' => 'Please enter both a card name and a set number.',
         ], 422);
     }
 
@@ -695,7 +700,17 @@ if ($routePart === 'search_cards') {
         $params['variant_id'] = $gradedVariantId;
         $params['graded'] = 'include';
     } else {
-        $params['set'] = $setId;
+        if ($setId !== '') {
+            $params['set'] = $setId;
+        } else {
+            // No set to narrow the search, so also send the card number (as trade_lookup does).
+            // Otherwise a common name could fill JustTCG's default 20-card page with the wrong cards.
+            $upstreamNumber = normalizeSetNumber($setNumber);
+
+            if ($upstreamNumber !== '') {
+                $params['number'] = $upstreamNumber;
+            }
+        }
 
         if ($name !== '') {
             $params['q'] = $name;
