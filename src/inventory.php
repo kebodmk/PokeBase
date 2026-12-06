@@ -8,17 +8,18 @@
 <div id = "main">
     <div class="topnav" style = "text-align:center">
         <h2>Search Cards in Inventory</h2>
-
-        <details id="scan-details">
-            <summary>Scan a card</summary>
-            <p>
-                Take a picture of the card to fill in its name and set number.
-                If only one card matches, it opens automatically. If the cards
-                that match have no picture yet, the photo you took is saved to
-                all of them first.
-            </p>
-            <?php include __DIR__ . "/scanner.php"; ?>
-        </details>
+        <?php if ($isManager or $isEmployee): ?>
+            <details id="scan-details">
+                <summary>Scan a card</summary>
+                <p>
+                    Take a picture of the card to fill in its name and set number.
+                    If only one card matches, it opens automatically. If the cards
+                    that match have no picture yet, the photo you took is saved to
+                    all of them first.
+                </p>
+                <?php include __DIR__ . "/scanner.php"; ?>
+            </details>
+        <?php endif ?>
 
         <div class="topnav">
             <input type="text" id="search-bar" placeholder="Search..">

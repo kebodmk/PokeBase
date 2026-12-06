@@ -590,6 +590,7 @@ header img {
 }
 #cardForm .card-field input:not([readonly]) {
     -webkit-appearance: textfield;
+    appearance: textfield;
     cursor: text;
 }
 
