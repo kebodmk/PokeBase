@@ -1,7 +1,6 @@
 let navBtn;
 let homeBtn;
 let inventoryBtn;
-let scannerBtn;
 let tradesBtn;
 let loginBtn;
 let logoutBtn;
@@ -42,10 +41,6 @@ function init(){
     logoutBtn = document.getElementById("logout");
     url = "./logout.php";
     if (logoutBtn) enableButtons(logoutBtn, url);
-
-    scannerBtn = document.getElementById("scan");
-    url = "./scanner.php";
-    enableButtons(scannerBtn, url);
     
 }
 

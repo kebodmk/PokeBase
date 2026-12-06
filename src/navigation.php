@@ -45,9 +45,6 @@
         <?php if ($isManager || $isEmployee): ?>
             <button id = "addCards">Add Cards</button>
         <?php endif; ?>
-        <?php if ($isManager || $isEmployee): ?>
-            <button id = "scan">Scan Cards</button>
-        <?php endif; ?>
         <?php if ($isLoggedIn): ?>
             <form id = "logoutForm" method = "post" action = "./processes/logout.php">
                 <button id = "logout" type = "submit">Logout</button>
