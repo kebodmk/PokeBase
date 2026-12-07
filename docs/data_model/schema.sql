@@ -28,6 +28,9 @@ CREATE TABLE IF NOT EXISTS `pokebase_db`.`cards` (
   `condition` VARCHAR(45) NULL,
   `printing` VARCHAR(45) NULL,
   `grade` VARCHAR(45) NULL,
+  `image_url` VARCHAR(255) NULL,
+  `justtcg_card_id` VARCHAR(100) NULL,
+  `justtcg_variant_id` VARCHAR(100) NULL,
   PRIMARY KEY (`card_id`),
   UNIQUE INDEX `card_id_UNIQUE` (`card_id` ASC))
 ENGINE = InnoDB;
