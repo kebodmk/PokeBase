@@ -818,6 +818,14 @@ tbody tr:last-child td {
     top: 0;
 }
 
+/* Card names column */
+#transactionTable td.card-names {
+    text-align: center;
+    white-space: normal;
+    min-width: 120px;
+    width: auto;
+}
+
 /* ---------- Small screens ---------- */
 @media (max-width: 700px) {
     #trade-grid {

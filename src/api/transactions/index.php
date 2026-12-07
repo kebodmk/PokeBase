@@ -314,6 +314,7 @@ function getAllTransactions(): array
 {
     $sql = 'SELECT t.trans_id, t.`date`, t.user_id, t.sold_for,
         COUNT(e.exchange_id) AS card_count,
+        COALESCE(GROUP_CONCAT(c.`name` ORDER BY e.exchange_id SEPARATOR ", "), "") AS card_names,
         COALESCE(SUM(c.price), 0) AS total_card_value,
         COALESCE(SUM(e.recieved), 0) AS received_count
     FROM transactions t

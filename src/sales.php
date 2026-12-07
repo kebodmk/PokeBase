@@ -187,8 +187,8 @@
                         <td>
                             <?= htmlspecialchars($row['user_id']) ?>
                         </td>
-                        <td>
-                            <?= htmlspecialchars($row['card_count']) ?>
+                        <td class="card-names">
+                            <?= htmlspecialchars($row['card_names']) ?>
                         </td>
                         <td>
                             <?= htmlspecialchars($row['total_card_value']) ?>
