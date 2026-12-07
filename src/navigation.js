@@ -5,6 +5,7 @@ let tradesBtn;
 let loginBtn;
 let logoutBtn;
 let managerBtn;
+let addCardsBtn;
 
 const currentUrl = window.location.pathname;
 window.addEventListener("load", init)
@@ -37,18 +38,32 @@ function init(){
     loginBtn = document.getElementById("login");
     url = "./login.php";
     if (loginBtn) enableButtons(loginBtn, url);
-
-    logoutBtn = document.getElementById("logout");
-    url = "./logout.php";
-    if (logoutBtn) enableButtons(logoutBtn, url);
     
 }
 
 function showButtons(){
-    document.getElementById("navButtons").classList.toggle("invisible");
-    //TODO: WORK ON MAKING BUTTONS HOVER
-    //document.getElementById("main").classList.toggle("invisible");
+    const menu = document.getElementById("navButtons");
+    menu.classList.toggle("invisible");
+    navBtn.setAttribute("aria-expanded", !menu.classList.contains("invisible"));
 }
+
+// Close the menu when clicking outside it or pressing Escape
+document.addEventListener("click", function (e) {
+    const menu = document.getElementById("navButtons");
+    if (!menu.classList.contains("invisible") &&
+        !menu.contains(e.target) &&
+        !navBtn.contains(e.target)) {
+        menu.classList.add("invisible");
+        navBtn.setAttribute("aria-expanded", "false");
+    }
+});
+
+document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+        document.getElementById("navButtons").classList.add("invisible");
+        navBtn.setAttribute("aria-expanded", "false");
+    }
+});
 
 // Returns the file name of a path, treating "" / index.* as "home"
 function getPage(path) {

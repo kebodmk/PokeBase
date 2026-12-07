@@ -32,27 +32,24 @@
             <?php endif; ?>
         </div>
         <a href = "./index.php"><img src = "./images/logo.jpg" alt = "Pokébase logo"></a>
-    </header>
-    <div id = "navButtons" class = "invisible">
-        <button id = "home">Home</button>
-        <button id = "inventory">Inventory</button>
-        <?php if ($isManager || $isEmployee): ?>
-            <button id = "trades">Trades</button>
-        <?php endif; ?>
-        <?php if ($isManager): ?>
-            <button id = "manager">Manager View</button>
-        <?php endif; ?>
-        <?php if ($isManager || $isEmployee): ?>
-            <button id = "addCards">Add Cards</button>
-        <?php endif; ?>
-        <?php if ($isManager || $isEmployee): ?>
-            <button id = "scan">Scan Cards</button>
-        <?php endif; ?>
-        <?php if ($isLoggedIn): ?>
-            <form id = "logoutForm" method = "post" action = "./processes/logout.php">
-                <button id = "logout" type = "submit">Logout</button>
-            </form>
-        <?php else: ?>
-            <button id = "login">Login</button>
-        <?php endif; ?>
+        <div id = "navButtons" class = "invisible">
+            <button id = "home">Home</button>
+            <button id = "inventory">Inventory</button>
+            <?php if ($isManager || $isEmployee): ?>
+                <button id = "trades">Trades</button>
+            <?php endif; ?>
+            <?php if ($isManager): ?>
+                <button id = "manager">Manager View</button>
+            <?php endif; ?>
+            <?php if ($isManager || $isEmployee): ?>
+                <button id = "addCards">Add Cards</button>
+            <?php endif; ?>
+            <?php if ($isLoggedIn): ?>
+                <form id = "logoutForm" method = "post" action = "./processes/logout.php">
+                    <button id = "logout" type = "submit">Logout</button>
+                </form>
+            <?php else: ?>
+                <button id = "login">Login</button>
+            <?php endif; ?>
+        </header>
     </div>

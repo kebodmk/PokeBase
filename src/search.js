@@ -56,6 +56,14 @@ setNumSearch.addEventListener('input', () => {
     clearTimeout(debounceTimer);
     debounceTimer = setTimeout(runSearch, 300);
 });
+
+// Clicking anywhere on a result row opens the card
+resultsDiv.addEventListener('click', (e) => {
+    const row = e.target.closest('.search-item');
+    if (!row || e.target.closest('a')) return;
+    window.location.href = row.querySelector('a').href;
+});
+
 setFilter.addEventListener('change', runSearch);
 printFilter.addEventListener('change', runSearch);
 

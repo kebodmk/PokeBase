@@ -20,7 +20,6 @@
     <div id = "trades">
         <div id = "trades-top">
             <button type = "button" id = "update-prices" disabled title = "Add a card to update prices">Update Prices</button>
-            <button type = "button">Past Transactions</button>
         </div>
         <form id = "trade-form" action = "processes/complete_trade.php" method = "POST">
             <div id = "trade-grid">

@@ -9,12 +9,17 @@
   const imageEl = document.getElementById("cardImage");
   const noImageEl = document.getElementById("noImage");
   const statusEl = document.getElementById("formStatus");
+  const updatePriceBtn = document.getElementById("updatePrice"); // only exists for managers
+  const priceDateEl = document.getElementById("priceDate");      // the date text next to the price
   const priceInput = form.elements["price"];
   const gradeSelect = form.elements["grade"];
   const conditionSelect = form.elements["condition"];
+  const JUSTTCG_URL = 'api/just_tcg/index.php';
+  const TRADE_PRICE_URL = `${JUSTTCG_URL}?route=trade_price`;
 
   let editing = false;
   let scanner = null;
+  let pendingPriceDate = null;   // set by Update Price, sent to the server on Submit
 
   function setStatus(message, isError) {
     statusEl.textContent = message || "";
@@ -26,6 +31,19 @@
     if (!isNaN(n)) {
       priceInput.value = n.toFixed(2);
     }
+  }
+
+  // Today's date as YYYY-MM-DD in the browser's local time
+  // (toISOString() uses UTC, which can show tomorrow's date in the evening)
+  function todayISO() {
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  }
+
+  // A card with no grade (or "Not graded") is raw
+  function isRaw(grade) {
+    return grade === "" || grade === "Not graded";
   }
 
   // A graded card has a grade and no raw condition; a raw card has a condition and no grade.
@@ -126,6 +144,7 @@
     submitBtn.classList.add("invisible");
     if (editBtn) editBtn.classList.remove("invisible");
     if (editImgBtn) editImgBtn.classList.add("invisible");
+    if (updatePriceBtn) updatePriceBtn.classList.add("invisible");
     closeImagePanel();
   }
 
@@ -138,6 +157,7 @@
     if (editBtn) editBtn.classList.add("invisible");
     submitBtn.classList.remove("invisible");
     if (editImgBtn) editImgBtn.classList.remove("invisible");
+    if (updatePriceBtn) updatePriceBtn.classList.remove("invisible");
     setStatus("");
   }
 
@@ -166,6 +186,15 @@
       if (scanner) {
         scanner.startCamera();   // starts right away; the browser asks for permission once
       }
+    });
+  }
+
+  // Only managers get this button. preventDefault stops it from submitting the form
+  // if the button in cards.php doesn't have type="button".
+  if (updatePriceBtn) {
+    updatePriceBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      updatePrice();
     });
   }
 
@@ -209,6 +238,12 @@
       return;
     }
 
+    // Update Price picked a new date: send it with the price.
+    // The server also stamps today's date itself whenever the price changes.
+    if (pendingPriceDate) {
+      data.price_date = pendingPriceDate;
+    }
+
     setStatus("Saving...");
 
     try {
@@ -233,6 +268,13 @@
         // Photo uploads match on the values now stored in the database
         form.dataset.savedName = data.name;
         form.dataset.savedSetNum = data.set_num;
+
+        // Show the date the server actually saved
+        if (priceDateEl && result.card && result.card.price_date) {
+          priceDateEl.textContent = result.card.price_date;
+        }
+        pendingPriceDate = null;
+
         formatPrice();
         lockForm();
         setStatus("Saved.");
@@ -248,4 +290,79 @@
   formatPrice();
   lockForm();
   window.addEventListener("pageshow", lockForm);
-})();
+
+  // ---- Updating the price on a single card (manager only) ----
+  // Fills in the new price and today's date. Nothing is saved until Submit is clicked.
+  async function readJson(response) {
+    return response.json().catch(() => ({}));
+  }
+  async function updatePrice() {
+    const val = (name) => form.elements[name].value.trim();
+    const gradeValue = val("grade");
+    const raw = isRaw(gradeValue);
+
+    const values = {
+      name:      val("name"),
+      set:       val("set"),
+      set_num:   val("set_num"),
+      printing:  val("printing"),
+      lang:      val("language"),
+      card_type: raw ? "raw" : "graded",
+      condition: raw ? val("condition") : "",
+      // "PSA 10" -> "10"; a value with no space (like "10") passes through unchanged
+      grade:     raw ? "" : gradeValue.substring(gradeValue.indexOf(" ") + 1).trim()
+    };
+
+    if (!values.name || !values.set || !values.set_num) {
+      setStatus("Name, set and set number are needed to look up a price.", true);
+      return;
+    }
+
+    updatePriceBtn.disabled = true;   // stops double-clicks while the lookup runs
+    setStatus("Looking up price...");
+
+    try {
+      const result = await fetchTcgPrice(values);
+
+      // Graded cards can come back null when there's no listing for that grade
+      if (result.price === null || isNaN(result.price)) {
+        setStatus("No price found for this card. The current price was left unchanged.", true);
+        return;
+      }
+
+      priceInput.value = result.price;
+      formatPrice();
+
+      pendingPriceDate = todayISO();
+      if (priceDateEl) {
+        priceDateEl.textContent = pendingPriceDate;
+      }
+
+      setStatus(`Price set to $${priceInput.value} (${pendingPriceDate}). Click Submit to save it.`);
+    } catch (err) {
+      setStatus(err.message, true);
+    } finally {
+      updatePriceBtn.disabled = false;
+    }
+  }
+
+  // Graded cards can come back with price null when the default company has no listing for that grade
+  async function fetchTcgPrice(values) {
+      const body = new FormData();
+      Object.entries(values).forEach(([key, value]) => body.append(key, value));
+
+      const result = await readJson(await fetch(TRADE_PRICE_URL, { method: 'POST', body, credentials: 'same-origin' }));
+      if (result.success !== true) {
+          throw new Error(result.error ?? 'Unable to get a price from JustTCG.');
+      }
+
+      return {
+          price: result.price === null ? null : Number(result.price),
+          priceDate: result.price_date,
+          fromApi: true,
+          matched: result.matched,
+          company: result.grading_company,
+      };
+  }
+}
+)();

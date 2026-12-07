@@ -208,11 +208,27 @@ header img {
 }
 
 /* ---------- Navigation ---------- */
+header {
+    position: relative;   /* anchor for the dropdown */
+    z-index: 1000;
+}
+
 #navButtons {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 999;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
+    gap: 0.6rem;
+    width: min(260px, 100vw);
+    padding: 1rem 0.75rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 0;
+    border-radius: 0 0 var(--radius) var(--radius);
+    box-shadow: var(--shadow);
 }
 
 #logoutForm {
@@ -223,6 +239,7 @@ header img {
 #logoutForm > button {
     font-size: clamp(1rem, 3vw, 1.2rem);
     width: min(90%, 300px);
+    min-height: 48px;
     padding: 0.65em 1em;
 }
 
@@ -255,8 +272,6 @@ header img {
     font-weight: 500;
 }
 
-#navButtons.invisible,
-#main.invisible,
 .invisible {
     display: none !important;
 }
@@ -665,6 +680,7 @@ header img {
   align-items: center;      /* Vertically centers the icon and text */
   justify-content: center;  /* Horizontally centers the content inside the button */
   gap: 8px;                 /* Adds clean spacing between the icon and text */
+  margin: 0.75rem 0.5rem;   /* space above/below and beside the camera buttons */
   line-height: 1;           /* Prevents extra vertical text height from shifting alignment */
 }
 
@@ -672,6 +688,53 @@ header img {
   flex-shrink: 0;           /* Prevents the icon from squishing on small screens */
 }
 
+
+/* ---------- Inventory search results ---------- */
+#results .table-container {
+    margin-top: 1rem;
+}
+#results-table {
+    width: 100%;
+    min-width: 600px;      /* scrolls sideways on phones instead of crushing columns */
+    border-collapse: collapse;
+}
+#results-table th,
+#results-table td {
+    text-align: left;
+    vertical-align: middle;
+}
+.search-item {
+    cursor: pointer;
+}
+.result-name a {
+    font-weight: 700;
+}
+
+.result-thumb {
+    display: block;
+    width: 48px;
+    aspect-ratio: 63 / 88;      /* Pokémon card shape */
+    object-fit: cover;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(28, 35, 64, 0.25);
+}
+.result-thumb-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    font-size: 0.6rem;
+    text-align: center;
+    color: var(--ink-soft);
+    background: var(--paper);
+    box-shadow: none;
+    border: 1px dashed var(--line);
+}
+
+.no-results {
+    margin-top: 1rem;
+    color: var(--ink-soft);
+}
 
 /* ---------- Tables (users, transactions) ---------- */
 #users-form {

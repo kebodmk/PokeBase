@@ -6,44 +6,78 @@
     $cardResponse  = getJSONFromURL($cardDataURL);
     $cards = $cardResponse["cards"];
 
-    //Grab whats in search bar
+    // Grab what's in the search bar
     if (isset($_GET['query'])) {
-        $search_string  = trim($_GET['query']);
+        $search_string     = trim($_GET['query']);
         $search_set_string = trim($_GET['set_num'] ?? '');
-        $selected_Set   = trim($_GET['set'] ?? '');
-        $selected_Print = trim($_GET['printing'] ?? '');
+        $selected_Set      = trim($_GET['set'] ?? '');
+        $selected_Print    = trim($_GET['printing'] ?? '');
 
-        {
-            $displayedCards = [];
+        $h = function ($value) {
+            return htmlspecialchars((string)($value ?? ''), ENT_QUOTES);
+        };
 
-            foreach ($cards as $card) {
-                $matchesName   = $search_string === '' || stripos($card["name"], $search_string) !== false;
-                $matchesSetNum = $search_set_string === '' || stripos($card["set_num"], $search_set_string) !== false;
-                $matchesSet    = $selected_Set === ''   || strcasecmp($card["set"], $selected_Set) === 0;
-                $matchesPrint  = $selected_Print === '' || strcasecmp($card["printing"], $selected_Print) === 0;
+        $displayedCards = [];
+        $rows = "";
 
-                // One entry per card/set/printing combination, so the same card
-                // in a different printing isn't hidden by the duplicate check.
-                $key = $card["name"] . '|' . $card["set_num"] . '|' . $card["set"] . '|' . $card["printing"] . $card["condition"];
+        foreach ($cards as $card) {
+            $matchesName   = $search_string === '' || stripos($card["name"], $search_string) !== false;
+            $matchesSetNum = $search_set_string === '' || stripos($card["set_num"], $search_set_string) !== false;
+            $matchesSet    = $selected_Set === ''   || strcasecmp($card["set"], $selected_Set) === 0;
+            $matchesPrint  = $selected_Print === '' || strcasecmp($card["printing"], $selected_Print) === 0;
 
-                if ($matchesName && $matchesSetNum && $matchesSet && $matchesPrint && !isset($displayedCards[$key])) {
-                    echo "<div class='search-item'
-                        data-card-id='" . htmlspecialchars($card["card_id"], ENT_QUOTES) . "'
-                        data-name='" . htmlspecialchars($card["name"], ENT_QUOTES) . "'
-                        data-set-num='" . htmlspecialchars($card["set_num"], ENT_QUOTES) . "'>
-                        <a href='cards.php?card_id=" . urlencode($card["card_id"]) . "'>" .
-                        htmlspecialchars($card['name']) . " || " .
-                        htmlspecialchars($card['set']) . " " .
-                        htmlspecialchars($card['set_num']) . " || ".
-                        htmlspecialchars($card['lang']) . " || " .
-                        htmlspecialchars($card['condition']) . " || " .
-                        htmlspecialchars($card['printing']) . " || $" .
-                        htmlspecialchars($card['price']) .
-                        "</a>
-                    </div>";
-                    $displayedCards[$key] = true;
-                }
+            // One entry per card/set/printing/condition combination
+            $key = $card["name"] . '|' . $card["set_num"] . '|' . $card["set"] . '|' . $card["printing"] . '|' . $card["condition"];
+
+            if (!($matchesName && $matchesSetNum && $matchesSet && $matchesPrint) || isset($displayedCards[$key])) {
+                continue;
             }
+            $displayedCards[$key] = true;
+
+            // Same address the card page builds: site address + stored path
+            $imageHtml = "<span class='result-thumb result-thumb-empty'>No image</span>";
+            if (!empty($card["image_url"])) {
+                $imageSrc = $mainURL . str_replace('\\', '/', $card["image_url"]);
+                $imageHtml = "<img class='result-thumb' loading='lazy' src='" . $h($imageSrc) . "' alt=''>";
+            }
+
+            // Graded cards have a grade instead of a condition
+            $condition = $card["condition"] ?? '';
+            if ($condition === '' && !empty($card["grade"])) {
+                $condition = "Grade " . $card["grade"];
+            }
+
+            $price = is_numeric($card["price"] ?? null) ? "$" . number_format((float)$card["price"], 2) : "";
+
+            $rows .= "<tr class='search-item'
+                    data-card-id='" . $h($card["card_id"]) . "'
+                    data-name='" . $h($card["name"]) . "'
+                    data-set-num='" . $h($card["set_num"]) . "'>
+                    <td>$imageHtml</td>
+                    <td class='result-name'><a href='cards.php?card_id=" . urlencode($card["card_id"]) . "'>" . $h($card["name"]) . "</a></td>
+                    <td>" . $h($card["set"]) . "</td>
+                    <td>" . $h($card["set_num"]) . "</td>
+                    <td>" . $h($card["lang"]) . "</td>
+                    <td>" . $h($condition) . "</td>
+                    <td>" . $h($card["printing"]) . "</td>
+                    <td>" . $h($price) . "</td>
+                </tr>";
+        }
+
+        if ($rows === "") {
+            echo "<p class='no-results'>No cards found.</p>";
+        } else {
+            echo "<div class='table-container'>
+                <table id='results-table'>
+                    <thead>
+                        <tr>
+                            <th></th><th>Name</th><th>Set</th><th>No.</th>
+                            <th>Language</th><th>Condition</th><th>Printing</th><th>Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>$rows</tbody>
+                </table>
+            </div>";
         }
         exit;
     }

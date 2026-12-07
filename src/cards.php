@@ -86,8 +86,7 @@ if ($card === null) {
     $imageUrl = $card["image_url"] ?? "";
 
 // ------------------------------------------------------------
-// Dropdown options. The saved value is always kept in its list, so opening
-// the editor and saving never silently changes a field.
+// Dropdown options
 // ------------------------------------------------------------
 
 // Merges lists case-insensitively. Returns [options (value => label), the saved value as spelled in the list].
@@ -137,8 +136,7 @@ $conditionOptions = ['' => 'None (graded card)'] + $conditionOptions;
 
 [$languageOptions, $languageSelected] = cp_build_options(TRADE_LANGUAGES, [], (string)$language);
 
-// PSA 1 to 10, or no grade. A card saved as "PSA 9" keeps that style; otherwise the plain number is
-// stored, like the Trades page does. Anything else already saved is kept as an extra choice.
+// PSA 1 to 10, or no grade. 
 $gradeText = trim((string)$grade);
 $gradeNumber = null;
 $gradePrefix = '';
@@ -177,67 +175,68 @@ $h = function ($value): string {
     <!-- Hidden so PHP script knows which database row to update -->
     <input type="hidden" name="card_id" value="<?= $h($cardId) ?>">
 
-    <div class="field-row image-row">
-      <img id="cardImage" alt="Card image"
-           <?php if ($imageUrl): ?>src="<?= $h(str_replace('\\', '/', (string)($mainURL . $imageUrl))) ?>"<?php else: ?>hidden<?php endif; ?>>
-      <p id="noImage" <?= $imageUrl ? 'hidden' : '' ?>>No image yet</p>
-      <?php if ($isManager): ?>
-        <!-- Camera for Edit Image. While it is open it takes the picture's place. Photo only:
-             the card is already known, so nothing is read from it. -->
-        <div id="imagePanel" hidden>
-          <?php include __DIR__ . "/scanner.php"; ?>
-        </div>
-      <?php endif; ?>
-      <button type="button" id="editImage" class="invisible">Edit Image</button>
-    </div>
-
     <div class="field-row heading-h1">
-      <input type="text" name="name" value="<?= $h($cardName) ?>" aria-label="Card name" readonly>
+        <input type="text" name="name" value="<?= $h($cardName) ?>" aria-label="Card name" readonly>
     </div>
 
     <div class="field-row heading-h2">
-      <span>Price (Updated on <?= $h($priceDate) ?>): $</span>
-      <input type="number" inputmode="decimal" step="0.01" min="0" name="price" class="heading-h2 inline-input" value="<?= $h($price) ?>" readonly>
+        <span>Price (Updated on <span id="priceDate"><?= $h($priceDate) ?></span>): $</span>
+        <input type="number" inputmode="decimal" step="0.01" min="0" name="price" class="heading-h2 inline-input" value="<?= $h($price) ?>" readonly>
+        <button id = "updatePrice" class = "invisible">Update Price</button>
     </div>
 
     <div class="card-fields">
-      <div class="card-field">
-        <label for="cardSet">Card Set</label>
-        <select id="cardSet" name="set" disabled><?= cp_options_html($setOptions, $setSelected) ?></select>
-      </div>
+        <div class="card-field">
+            <label for="cardSet">Card Set</label>
+            <select id="cardSet" name="set" disabled><?= cp_options_html($setOptions, $setSelected) ?></select>
+        </div>
 
-      <div class="card-field">
-        <label for="cardSetNum">Card Set Number</label>
-        <input type="text" id="cardSetNum" name="set_num" value="<?= $h($cardSetNum) ?>" readonly>
-      </div>
+        <div class="card-field">
+            <label for="cardSetNum">Card Set Number</label>
+            <input type="text" id="cardSetNum" name="set_num" value="<?= $h($cardSetNum) ?>" readonly>
+        </div>
 
-      <div class="card-field">
-        <label for="print">Print Edition</label>
-        <select id="print" name="printing" disabled><?= cp_options_html($printOptions, $printSelected) ?></select>
-      </div>
+        <div class="card-field">
+            <label for="print">Print Edition</label>
+            <select id="print" name="printing" disabled><?= cp_options_html($printOptions, $printSelected) ?></select>
+        </div>
 
-      <div class="card-field">
-        <label for="condition">Card Condition</label>
-        <select id="condition" name="condition" disabled><?= cp_options_html($conditionOptions, $conditionSelected) ?></select>
-      </div>
+        <div class="card-field">
+            <label for="condition">Card Condition</label>
+            <select id="condition" name="condition" disabled><?= cp_options_html($conditionOptions, $conditionSelected) ?></select>
+        </div>
 
-      <div class="card-field">
-        <label for="grade">PSA Grade</label>
-        <select id="grade" name="grade" disabled><?= cp_options_html($gradeOptions, $gradeSelected) ?></select>
-      </div>
+        <div class="card-field">
+            <label for="grade">PSA Grade</label>
+            <select id="grade" name="grade" disabled><?= cp_options_html($gradeOptions, $gradeSelected) ?></select>
+        </div>
 
-      <div class="card-field">
-        <label for="language">Card Language</label>
-        <select id="language" name="language" disabled><?= cp_options_html($languageOptions, $languageSelected) ?></select>
-      </div>
+        <div class="card-field">
+            <label for="language">Card Language</label>
+            <select id="language" name="language" disabled><?= cp_options_html($languageOptions, $languageSelected) ?></select>
+        </div>
     </div>
 
-    <p id="formStatus" role="status"></p>
+    <div class="field-row image-row">
+        <img id="cardImage" alt="Card image" <?php if ($imageUrl): ?>src="<?= $h(str_replace('\\', '/', (string)($mainURL . $imageUrl))) ?>"<?php else: ?>hidden<?php endif; ?>>
+        <p id="noImage" <?= $imageUrl ? 'hidden' : '' ?>>No image yet</p>
 
-    <?php if ($isManager): ?>
-      <button type="button" id="editBtn">Edit</button>
-    <?php endif; ?>
-    <button type="submit" id="submitBtn" class="invisible">Submit</button>
+        <!-- Camera for Edit Image. While it is open it takes the picture's place. -->
+        <div id="imagePanel" hidden>
+            <?php include __DIR__ . "/scanner.php"; ?>
+        </div>
+
+        <div class="button-row">
+            <button type="button" id="editImage" class="invisible">Edit Image</button>
+            <?php if ($isManager): ?>
+                <button type="button" id="editBtn">Edit</button>
+            <?php endif; ?>
+            <button type="submit" id="submitBtn" class="invisible">Submit</button>
+        </div>
+
+        <p id="formStatus" role="status"></p>
+    </div>
   </form>
 </div>
 <script src="cardUpdate.js?v=<?= (int)@filemtime(__DIR__ . "/cardUpdate.js") ?>"></script>
+<?php include "includes/footer.php"; ?>
