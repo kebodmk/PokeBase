@@ -545,7 +545,18 @@ if (!is_file($setsFile) || !is_readable($setsFile)) {
         let queryInProgress = false;
         let setsUpdateInProgress = false;
         let gradingOptionsCache = new Map();
-
+        
+        // "8/108" => "008/108", "19" => "019". Numeric parts are padded to 3 digits; parts with
+        // letters (TG01/TG30, SWSH050) are only uppercased. Same rule as normalizeSetNumber() in includes/trade_options.php
+        function normalizeSetNumber(value) {
+            const setNumber = value.replace(/\s+/g, '').toUpperCase();
+            const parts = setNumber.split('/');
+            if (parts.length > 2) {
+                return setNumber;
+            }
+            return parts.map(part => /^\d+$/.test(part) ? (part.replace(/^0+/, '') || '0').padStart(3, '0') : part).join('/');
+        }
+        
         function selectedText(select) {
             return select.selectedOptions[0]?.textContent.trim() ?? "";
         }
@@ -1478,7 +1489,7 @@ if (!is_file($setsFile) || !is_readable($setsFile)) {
                 const payload = {
                     name: card.name ?? "",
                     set: setName,
-                    set_num: card.number ?? "",
+                    set_num: normalizeSetNumber(card.number) ?? "",
                     lang: variant.language ?? "",
                     price: market.price,
                     price_date: priceDate.toISOString().slice(0, 10),

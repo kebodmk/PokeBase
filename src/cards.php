@@ -86,6 +86,26 @@ if ($card === null) {
     $imageUrl = $card["image_url"] ?? "";
 
 // ------------------------------------------------------------
+// Stock count, from the REST API: GET api/cards/stock/{card_id}
+// (copies on record minus copies sold; the work is done in the API, not here)
+// ------------------------------------------------------------
+$inStock = null;          // null = the count could not be loaded
+$totalCount = 0;
+$soldCount = 0;
+
+$stockUrl = rtrim($mainURL, "/") . "/api/cards/stock/" . urlencode((string)$cardId);
+$stockResponse = @file_get_contents($stockUrl, false, stream_context_create($options));
+$stockResult = json_decode((string)$stockResponse, true);
+
+if (is_array($stockResult) && ($stockResult["success"] ?? false) === true) {
+    $totalCount    = (int)($stockResult["total"] ?? 0);
+    $soldCount     = (int)($stockResult["sold"] ?? 0);
+    $inStock       = (int)($stockResult["in_stock"] ?? 0);
+} else {
+    error_log("Stock count failed: " . ($stockResult["message"] ?? "no response from " . $stockUrl));
+}
+
+// ------------------------------------------------------------
 // Dropdown options
 // ------------------------------------------------------------
 
@@ -182,7 +202,15 @@ $h = function ($value): string {
     <div class="field-row heading-h2">
         <span>Price (Updated on <span id="priceDate"><?= $h($priceDate) ?></span>): $</span>
         <input type="number" inputmode="decimal" step="0.01" min="0" name="price" class="heading-h2 inline-input" value="<?= $h($price) ?>" readonly>
-        <button id = "updatePrice" class = "invisible">Update Price</button>
+        <button type="button" id="updatePrice" class="invisible">Update Price</button>
+    </div>
+
+    <!-- Display only (a span, not an input), so the edit/save code ignores it -->
+    <div class="field-row heading-h2">
+        <span id="stockCount">In stock: <?= $inStock === null ? "unavailable" : (int)$inStock ?></span>
+        <?php if ($inStock !== null): ?>
+            <small class="help-text">(<?= (int)$totalCount ?> on record, <?= (int)$soldCount ?> sold)</small>
+        <?php endif; ?>
     </div>
 
     <div class="card-fields">
@@ -218,7 +246,8 @@ $h = function ($value): string {
     </div>
 
     <div class="field-row image-row">
-        <img id="cardImage" alt="Card image" <?php if ($imageUrl): ?>src="<?= $h(str_replace('\\', '/', (string)($mainURL . $imageUrl))) ?>"<?php else: ?>hidden<?php endif; ?>>
+        <img id="cardImage" alt="Card image"
+        <?php if ($imageUrl): ?>src="<?= $h(str_replace('\\', '/', (string)($mainURL . $imageUrl))) ?>"<?php else: ?>hidden<?php endif; ?>>
         <p id="noImage" <?= $imageUrl ? 'hidden' : '' ?>>No image yet</p>
 
         <!-- Camera for Edit Image. While it is open it takes the picture's place. -->
@@ -239,4 +268,3 @@ $h = function ($value): string {
   </form>
 </div>
 <script src="cardUpdate.js?v=<?= (int)@filemtime(__DIR__ . "/cardUpdate.js") ?>"></script>
-<?php include "includes/footer.php"; ?>

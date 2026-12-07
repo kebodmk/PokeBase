@@ -18,6 +18,9 @@
  *                If it returns a string, that string is shown as the status message.
  *   apiBase      where the API lives, relative to the page. Default "api".
  *
+ * Every scan replaces BOTH fields: a value the scan couldn't read is left blank, so nothing from the
+ * previous card (or from hand edits to it) carries over to the next one.
+ *
  * Run it from DOMContentLoaded: this file is loaded with `defer`, so it is ready by then.
  */
 function initScanner(options = {}) {
@@ -52,9 +55,6 @@ function initScanner(options = {}) {
     // Retake support: which card the last scan was for, and whether the next picture is a retake
     let lastCardKey = "";
     let isRetake = false;
-
-    // Values the scanner last wrote into the fields, so a stale one can be told apart from something the user typed
-    const lastScanned = { name: "", set_num: "" };
 
     // Reads a response as JSON, with a readable error if the server sent HTML or a PHP warning instead
     async function parseJson(res) {
@@ -124,8 +124,8 @@ function initScanner(options = {}) {
         return card;
     }
 
-    // Puts the scan result into the fields. A value left over from the previous scan is
-    // cleared first, so it can't be attached to a different card. Anything the user typed is kept.
+    // Puts the scan result into the fields. Both fields are always replaced: anything the scan
+    // didn't detect is left blank, so it can't be attached to a different card.
     function applyScan(card = {}) {
         const results = { name: card.name, set_num: card.set_number };
         const fields  = { name: nameField, set_num: setNumField };
@@ -134,13 +134,7 @@ function initScanner(options = {}) {
             const field  = fields[key];
             const before = field.value;
 
-            if (field.value === lastScanned[key]) {
-                field.value = "";
-            }
-            lastScanned[key] = results[key] || "";
-            if (results[key]) {
-                field.value = results[key];
-            }
+            field.value = results[key] ? String(results[key]).trim() : "";
 
             // Setting .value doesn't fire "input", so tell the page's own listeners the field changed
             if (field.value !== before) {
@@ -259,7 +253,7 @@ function initScanner(options = {}) {
                 applyScan(await readCard(blob));
             } catch (err) {
                 readError = err.message;
-                applyScan({});               // still clears values left over from the last scan
+                applyScan({});               // blanks both fields, so the last card's values don't linger
             }
 
             // 2. Nothing readable at all

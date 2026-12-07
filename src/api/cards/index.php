@@ -92,6 +92,63 @@ if ($routePart === 'search') {
     ]);
 }
 
+/*
+------------------------------------------------------------
+GET /api/cards/stock/{card_id}
+------------------------------------------------------------
+Copies of a card in stock = copies on record minus copies sold.
+
+- Copies on record: every cards row that is the same card (same name, set, set number,
+  language, printing, condition and grade). Cards added by hand, with no transaction,
+  count too, because they are counted from the cards table and not from exchanged_cards.
+- Copies sold: exchanged_cards rows for those cards with recieved = 0 (the card went out).
+
+LEFT JOIN keeps cards that have no transaction at all. A card with several exchange rows
+shows up several times in the join, so copies are counted with COUNT(DISTINCT card_id).
+<=> is MySQL's NULL-safe equals, so a card with no printing or grade still matches.
+*/
+if ($routePart === 'stock') {
+    if ($method !== 'GET') {
+        sendJson(405, ['success' => false, 'message' => 'Method not allowed.']);
+    }
+
+    requireRole([ROLE_MANAGER, ROLE_EMPLOYEE]);
+
+    // Cast to int so the id is safe to place in the query
+    $cardId = (int) requireRouteId($subResource);
+
+    if (getCardById($cardId) === null) {
+        sendJson(404, ['success' => false, 'message' => 'Card not found.']);
+    }
+
+    $rows = PokeDatabase::getDataFromSQL("
+        SELECT
+            COUNT(DISTINCT c.card_id) AS total_count,
+            COUNT(CASE WHEN ec.recieved = 0 THEN 1 END) AS sold_count
+        FROM cards target
+        JOIN cards c
+            ON  c.name = target.name
+            AND c.`set` = target.`set`
+            AND c.set_num = target.set_num
+            AND c.lang = target.lang
+            AND c.printing <=> target.printing
+            AND c.`condition` <=> target.`condition`
+            AND c.grade <=> target.grade
+        LEFT JOIN exchanged_cards ec ON ec.card_id = c.card_id
+        WHERE target.card_id = {$cardId}
+    ");
+
+    $total = (int)($rows[0]['total_count'] ?? 0);
+    $sold  = (int)($rows[0]['sold_count'] ?? 0);
+
+    sendJson(200, [
+        'success'  => true,
+        'card_id'  => $cardId,
+        'total'    => $total,
+        'sold'     => $sold,
+        'in_stock' => max(0, $total - $sold),
+    ]);
+}
 
 /*
 ------------------------------------------------------------

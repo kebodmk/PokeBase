@@ -86,6 +86,35 @@ function cardNumberMatches($input, $returned)
 }
 
 // ------------------------------------------------------------
+// Card-name cleanup.
+//
+// JustTCG puts the card number at the end of the name for some
+// cards, like "Drifloon (42)". This removes a trailing "(42)" or
+// "(42/102)". Other parentheses, like "Pikachu (Cosmos Holo)",
+// are left alone.
+// ------------------------------------------------------------
+
+function cleanCardName($name, $number)
+{
+    $name = trim((string) $name);
+
+    if (!preg_match('/^(.*\S)\s*\(([^()]+)\)$/', $name, $m)) {
+        return $name;
+    }
+
+    $inside = trim($m[2]);
+
+    if (
+        preg_match('/^\d+(\/\d+)?$/', $inside)
+        || cardNumberMatches($inside, $number)
+    ) {
+        return trim($m[1]);
+    }
+
+    return $name;
+}
+
+// ------------------------------------------------------------
 // JustTCG request helper.
 // ------------------------------------------------------------
 
@@ -493,6 +522,11 @@ if ($routePart === 'search_cards') {
         }
 
         if ($matchingVariants) {
+            // Drop the "(42)" JustTCG adds to some card names
+            $card['name'] = cleanCardName(
+                $card['name'] ?? '',
+                $card['number'] ?? ''
+            );
             $card['variants'] = $matchingVariants;
             $filteredCards[] = $card;
         }
