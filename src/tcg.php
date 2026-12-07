@@ -141,12 +141,12 @@ if (!is_file($setsFile) || !is_readable($setsFile)) {
     <title>Just TCG Card List</title>
 
     <style>
-        body {
-            font-family: Arial, sans-serif;
+        .just-tcg-container {
             max-width: 1300px;
+            width: 100%;
             margin: 40px auto;
             padding: 0 20px;
-            color: #222;
+            box-sizing: border-box;
         }
 
         #card-form,
@@ -158,38 +158,38 @@ if (!is_file($setsFile) || !is_readable($setsFile)) {
             margin-bottom: 16px;
         }
 
-        label {
+        .just-tcg-container label {
             display: block;
             margin-bottom: 6px;
         }
 
-        input,
-        select {
+        .just-tcg-container input,
+        .just-tcg-container select {
             box-sizing: border-box;
             width: 100%;
             padding: 8px;
         }
 
-        button {
+        .just-tcg-container button {
             padding: 8px 14px;
             cursor: pointer;
         }
 
-        button:disabled {
+        .just-tcg-container button:disabled {
             cursor: not-allowed;
             opacity: 0.6;
         }
 
-        details {
+        .just-tcg-container details {
             margin-bottom: 20px;
         }
 
-        summary {
+        .just-tcg-container summary {
             cursor: pointer;
             margin-bottom: 16px;
         }
 
-        section {
+        .just-tcg-container section {
             margin-bottom: 28px;
         }
 
@@ -236,7 +236,7 @@ if (!is_file($setsFile) || !is_readable($setsFile)) {
             font-weight: 600;
         }
 
-        .actions {
+        .just-tcg-container .actions {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
@@ -263,7 +263,8 @@ if (!is_file($setsFile) || !is_readable($setsFile)) {
 </head>
 
 <body>
-    <h1>Just TCG</h1>
+    <div class="just-tcg-container">
+    <h1>Manually Add Cards</h1>
 
     <section class="sets-section">
         <button id="update-sets-button" type="button">
@@ -1391,8 +1392,8 @@ if (!is_file($setsFile) || !is_readable($setsFile)) {
                         ? variant.grading?.canonical ?? null
                         : null,
 
-                    justtcg_card_id: variant.id ?? null,
-                    justtcg_variant_id: variant.set_id ?? null
+                    justtcg_card_id: card.id ?? null,
+                    justtcg_variant_id: variant.id ?? null
                 };
 
                 button.disabled = true;
@@ -1444,5 +1445,5 @@ if (!is_file($setsFile) || !is_readable($setsFile)) {
 </html>
 
 <?php
-    include "includes/footer.php";
+include "includes/footer.php";
 ?>
