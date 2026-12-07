@@ -7,6 +7,7 @@ const cardsOnly = form.elements.cards_only;
 const moneyInputs = [form.elements.incoming_money, form.elements.outgoing_money];
 
 const CARD_SEARCH_URL = 'api/cards/search';
+const IMAGE_UPDATE_URL = 'api/cards/update-image';
 const JUSTTCG_URL = 'api/just_tcg/index.php';
 const TRADE_PRICE_URL = `${JUSTTCG_URL}?route=trade_price`;
 const TRADE_LOOKUP_URL = `${JUSTTCG_URL}?route=trade_lookup`;
@@ -18,7 +19,12 @@ const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' 
 //   values = the card's form fields, used again when its price is synced
 //   source = where the shown price came from: { price (number|null), priceDate, fromApi, matched, company }
 //   cardId = database card_id of an outgoing card, so the same inventory card is not sold twice
+//   photo  = the scanned picture of the card (a Blob) or null, saved to the card after the trade completes
 const cardState = new WeakMap();
+
+// Per Add Card form filled in by a scan: { blob, name, setNum } = the photo and what the scan read.
+// A photo only follows the card when it is added (see photoFor), and is saved after the trade completes.
+const scanPhotos = new WeakMap();
 let cardIndex = 0;
 let pendingPriceRequests = 0;
 
@@ -444,10 +450,10 @@ function hiddenInput(name, value) {
     return input;
 }
 
-function finishCard(card, values, source, cardId) {
+function finishCard(card, values, source, cardId, photo = null) {
     const index = cardIndex++;
     card.dataset.index = index;
-    cardState.set(card, { values, source, cardId });
+    cardState.set(card, { values, source, cardId, photo });
 
     const hiddenValues = {
         ...values,
@@ -460,7 +466,8 @@ function finishCard(card, values, source, cardId) {
 
     const summary = document.createElement('p');
     summary.textContent = `${values.name} (${values.set} ${values.set_num})\n` +
-        `${values.lang} · ${values.condition ?? 'Grade ' + values.grade} · ${values.printing}`;
+        `${values.lang} · ${values.condition ?? 'Grade ' + values.grade} · ${values.printing}` +
+        (photo ? ' · photo attached' : '');
 
     // Price row: editable price, where it came from, override note, sync button
     const priceRow = document.createElement('div');
@@ -597,7 +604,7 @@ function setupCard(card, replaces) {
         try {
             const resolved = await resolveCard(card, values, outgoing, replaces);
             if (resolved !== null) {
-                finishCard(card, values, resolved.source, resolved.cardId);
+                finishCard(card, values, resolved.source, resolved.cardId, photoFor(card, values, replaces));
                 replaces?.remove();
                 refreshPage();
                 if (resolved.warning !== null) {
@@ -614,13 +621,174 @@ function setupCard(card, replaces) {
     });
 }
 
+// Opens a new Add Card form at the bottom of a column and returns it
+function openCardForm(column) {
+    const card = newCardForm(column.dataset.recieved);
+    column.querySelector('.card-list').appendChild(card);
+    setupCard(card);
+    updateCompleteButton();
+    return card;
+}
+
 document.querySelectorAll('.add-card').forEach(button => {
+    button.addEventListener('click', () => openCardForm(button.closest('.trade-column')));
+});
+
+// ---------- Scanner: fills in the name and set number on either side ----------
+// One camera (scanner.php) serves both columns. Scan Card moves it under that column's buttons.
+// A scan only fills the card form; the employee still picks language, condition, etc. and presses Add Card.
+
+const scannerHolder = document.getElementById('scanner-holder');
+let scanner = null;
+let scanColumn = null;   // the column the camera is currently shown in
+
+function updateScanLabels() {
+    document.querySelectorAll('.scan-card').forEach(button => {
+        const open = scanColumn !== null && button.closest('.trade-column') === scanColumn;
+        button.querySelector('span').textContent = open ? 'Close Camera' : 'Scan Card';
+    });
+}
+
+function closeScanner() {
+    scanner?.stopCamera();
+    scannerHolder.hidden = true;
+    scanColumn = null;
+    updateScanLabels();
+}
+
+// Puts a scan's name and set number into the column's open Add Card form, opening one if there isn't one.
+// The set number goes through the same tidying as a typed one ("19" => "019").
+function fillFromScan(column, { name, set_num, blob }) {
+    const openForms = [...column.querySelectorAll('.trade-card.editing:not([inert])')];
+    const card = openForms.length > 0 ? openForms[openForms.length - 1] : openCardForm(column);
+
+    if (name) {
+        card.querySelector('[data-field="name"]').value = name;
+    }
+    const setNumField = card.querySelector('[data-field="set_num"]');
+    if (set_num) {
+        setNumField.value = set_num;
+        setNumField.dispatchEvent(new Event('change'));
+    }
+
+    // Keep the picture with this form. A retake on the same form replaces it.
+    scanPhotos.set(card, {
+        blob,
+        name: card.querySelector('[data-field="name"]').value.trim(),
+        setNum: setNumField.value.trim(),
+    });
+}
+
+// The photo for a card being added, if it is still the card that was scanned. Editing an added
+// card keeps its photo unless the name or set number changed.
+function photoFor(card, values, replaces) {
+    const sameText = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
+    const scan = scanPhotos.get(card);
+
+    if (scan && (sameText(values.name, scan.name) || sameText(values.set_num, scan.setNum))) {
+        return scan.blob;
+    }
+
+    const old = replaces ? cardState.get(replaces) : undefined;
+    if (old?.photo && old.values.name === values.name && old.values.set_num === values.set_num) {
+        return old.photo;
+    }
+    return null;
+}
+
+// Cards from the database that match a search (name is a partial match, set_num an exact one)
+async function searchCards(params) {
+    const result = await readJson(await fetch(`${CARD_SEARCH_URL}?${new URLSearchParams(params)}`, { credentials: 'same-origin' }));
+    if (result.success !== true) {
+        throw new Error('could not look the card up');
+    }
+    return result.cards ?? [];
+}
+
+// After a trade is saved: gives each scanned photo to every card with that name and set number that has
+// no picture yet (existing pictures are never replaced). Never throws, so a photo problem can't make a
+// saved trade look like it failed. Resolves to { saved, problems }.
+async function attachScanPhotos(jobs) {
+    let saved = 0;
+    const problems = [];
+
+    for (const { values, cardId, photo } of jobs) {
+        try {
+            // The upload matches the stored name and set number exactly, so use the database's own values
+            let reference = { name: values.name, set_num: values.set_num };
+            if (cardId !== null) {
+                const [row] = await searchCards({ card_id: String(cardId) });
+                if (row === undefined) {
+                    throw new Error('the saved card was not found');
+                }
+                reference = { name: row.name, set_num: row.set_num };
+            }
+
+            const same = (await searchCards(reference)).filter(row =>
+                row.name.toLowerCase() === reference.name.toLowerCase() && row.set_num === reference.set_num);
+            if (same.length === 0) {
+                throw new Error('the saved card was not found');
+            }
+            if (same.every(row => row.image_url)) {
+                continue;   // they all have a picture already
+            }
+
+            const body = new FormData();
+            body.append('image', photo, 'scan.jpg');
+            body.append('name', reference.name);
+            body.append('set_num', reference.set_num);
+
+            const result = await readJson(await fetch(IMAGE_UPDATE_URL, { method: 'POST', body, credentials: 'same-origin' }));
+            if (result.success !== true) {
+                throw new Error(result.message ?? 'the upload failed');
+            }
+            if (result.updated !== false) {
+                saved++;
+            }
+        } catch (error) {
+            problems.push(`${values.name}: ${error.message}`);
+        }
+    }
+
+    return { saved, problems };
+}
+
+document.querySelectorAll('.scan-card').forEach(button => {
     button.addEventListener('click', () => {
         const column = button.closest('.trade-column');
-        const card = newCardForm(column.dataset.recieved);
-        column.querySelector('.card-list').appendChild(card);
-        setupCard(card);
-        updateCompleteButton();
+
+        if (scanner === null) {
+            return showStatus('gerror', 'The scanner is not available. Reload the page and try again.');
+        }
+
+        // Pressing it again closes the camera
+        if (scanColumn === column) {
+            return closeScanner();
+        }
+
+        closeScanner();   // if it was open on the other side
+        scanColumn = column;
+        column.querySelector('.scan-slot').appendChild(scannerHolder);
+        scannerHolder.hidden = false;
+        updateScanLabels();
+        scanner.startCamera();   // starts right away; the browser asks for permission once
+    });
+});
+
+// scanner.js is loaded with `defer`, so it is ready by DOMContentLoaded
+document.addEventListener('DOMContentLoaded', () => {
+    if (typeof initScanner !== 'function') {
+        return;
+    }
+
+    scanner = initScanner({
+        onCard: ({ name, set_num, blob }) => {
+            if (scanColumn === null) {
+                return;
+            }
+            fillFromScan(scanColumn, { name, set_num, blob });
+            return `Filled in ${[name, set_num].filter(Boolean).join(' · ')}. Check it in the card form, or press Retake to scan again.`;
+        }
     });
 });
 
@@ -680,10 +848,27 @@ form.addEventListener('submit', async event => {
             throw new Error([result.message ?? 'Unable to complete the transaction.', ...(result.errors ?? [])].join('\n'));
         }
 
+        // Keep the scanned photos before the cards are cleared away
+        const photoJobs = completedCards().map(card => cardState.get(card)).filter(state => state?.photo);
+
         form.querySelectorAll('.trade-card').forEach(card => card.remove());
         form.reset();
         updateMoney();
+        closeScanner();
         showStatus('gmessage', result.message);
+
+        if (photoJobs.length > 0) {
+            showStatus('gmessage', `${result.message}\nSaving photos...`);
+            const { saved, problems } = await attachScanPhotos(photoJobs);
+
+            if (problems.length > 0) {
+                showStatus('gerror', [result.message, 'These photos were not saved:', ...problems].join('\n'));
+            } else if (saved > 0) {
+                showStatus('gmessage', `${result.message}\nPhotos saved for ${saved} card(s).`);
+            } else {
+                showStatus('gmessage', result.message);
+            }
+        }
     } catch (error) {
         showStatus('gerror', error.message);
     } finally {

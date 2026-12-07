@@ -19,6 +19,15 @@ require_once __DIR__ . "/includes/PokeDatabase.php";
             <p id="update-status"></p>
         </div>
         <BR><BR>
+        <div class="just-tcg-container" style="text-align:center">
+            <button onclick="window.location.href='tcg.php'">Add a Card</button>
+            <button id="update-inventory" type="button" onclick="updateInventory()">
+                Update Inventory
+            </button>
+
+            <p id="update-status"></p>
+        </div>
+        <BR><BR>
         <div class="topnav">
             <input type="text" id="search-bar" placeholder="Search..">
         </div>

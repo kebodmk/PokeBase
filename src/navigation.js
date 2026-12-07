@@ -1,7 +1,6 @@
 let navBtn;
 let homeBtn;
 let inventoryBtn;
-let scannerBtn;
 let tradesBtn;
 let loginBtn;
 let logoutBtn;
@@ -42,16 +41,13 @@ function init(){
     logoutBtn = document.getElementById("logout");
     url = "./logout.php";
     if (logoutBtn) enableButtons(logoutBtn, url);
-
-    scannerBtn = document.getElementById("scan");
-    url = "./scanner.php";
-    enableButtons(scannerBtn, url);
     
 }
 
 function showButtons(){
     document.getElementById("navButtons").classList.toggle("invisible");
-    document.getElementById("main").classList.toggle("invisible");
+    //TODO: WORK ON MAKING BUTTONS HOVER
+    //document.getElementById("main").classList.toggle("invisible");
 }
 
 // Returns the file name of a path, treating "" / index.* as "home"
