@@ -292,13 +292,6 @@ if ($routePart === 'search_cards') {
         'SGC',
     ];
 
-    if ($setId === '') {
-        sendJson([
-            'success' => false,
-            'error' => 'Please select a set.',
-        ], 422);
-    }
-
     if (!in_array($cardType, ['raw', 'graded'], true)) {
         sendJson([
             'success' => false,
@@ -361,7 +354,9 @@ if ($routePart === 'search_cards') {
         $params['variant_id'] = $gradedVariantId;
         $params['graded'] = 'include';
     } else {
-        $params['set'] = $setId;
+        if ($setId !== '') {
+            $params['set'] = $setId;
+        }
 
         if ($name !== '') {
             $params['q'] = $name;
@@ -399,17 +394,19 @@ if ($routePart === 'search_cards') {
             continue;
         }
 
-        $returnedSet = $card['set'] ?? null;
+        if ($setId !== '') {
+            $returnedSet = $card['set'] ?? null;
 
-        $returnedSetId = is_array($returnedSet)
-            ? ($returnedSet['id'] ?? '')
-            : $returnedSet;
+            $returnedSetId = is_array($returnedSet)
+                ? ($returnedSet['id'] ?? '')
+                : $returnedSet;
 
-        if (
-            !is_string($returnedSetId)
-            || $returnedSetId !== $setId
-        ) {
-            continue;
+            if (
+                !is_string($returnedSetId)
+                || $returnedSetId !== $setId
+            ) {
+                continue;
+            }
         }
 
         if (
