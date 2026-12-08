@@ -7,7 +7,7 @@ Requests that change data must come from a logged-in user: send the `pokebase_se
 
 ## GET /api/inventory_tracker/get
 
-Gets all information from the inventory_tracker table
+Gets all information from the inventory_tracker table. The response also has `today` (the database's current date, YYYY-MM-DD) and `updated_today` (true if a snapshot already exists for `today`).
 
 Get -> HTTP 200
 Fail to Get -> HTTP 405
@@ -22,6 +22,7 @@ JSON body:
     Post -> HTTP 201
     Not Post -> HTTP 405
     Invalid fields -> HTTP 400
+    Snapshot already exists for today (database date) -> HTTP 409
 
 ## PUT /api/inventory_tracker/update/{inv_id}
 

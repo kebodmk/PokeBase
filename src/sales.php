@@ -53,9 +53,11 @@
         exit;
     }
 
-    $inv = null;
+    $inv = [];
+    $updatedToday = false;
     if (is_array($result) && ($result["success"] ?? false) === true) {
-        $inv = $result["inventory"];
+        $inv = $result["inventory"] ?? [];
+        $updatedToday = ($result["updated_today"] ?? false) === true;
     } elseif ($error === "") {
         $error = $result["message"] ?? "Unable to load inventory tracker data.";
     }
@@ -118,7 +120,7 @@
     $lastShown  = $total > 0 ? $firstShown + count($transaction) - 1 : 0;
     
 
-    $date      = trim($_GET['date'] ?? date('Y-m-d'));
+    $date      = trim($_GET['date'] ?? date('Y-m-d', strtotime('-14 days')));
     $total_val = trim($_GET['total_value'] ?? '');
 
     // First and last moment of the month containing the selected date
@@ -156,12 +158,11 @@
     <?php include "manager.php"; ?>
     <h2 style="text-align:center">Total Value Over Time</h2>
 
-    <form method="get" style="text-align:center; margin-bottom:1rem;">
+    <form method="get" id="chartFilterForm" style="text-align:center; margin-bottom:1rem;">
         <label for="date">Sales since date:</label>
-        <input type="date" name="date" value="<?php echo htmlspecialchars($date); ?>">
+        <input type="date" id="date" name="date" value="<?php echo htmlspecialchars($date); ?>">
         <input type="number" step="0.01" name="total_value" placeholder="Min total value"
                value="<?php echo htmlspecialchars($total_val); ?>">
-        <button type="submit">Filter</button>
     </form>
 
     <div class="chart-container">
@@ -171,9 +172,12 @@
         </canvas>
     </div>
     <!-- temporary button to update rows for inventory_tracker -->
-    <button id="updateInventoryBtn">Update Inventory</button>
-    
-    <h2 id = "transactions" style="text-align:center">Recent Transactions</h2>
+    <button id="updateInventoryBtn" <?= $updatedToday ? 'disabled' : '' ?>>Update Inventory</button>
+    <p id="updateInventoryError" class="error" <?= $updatedToday ? '' : 'hidden' ?>>
+        <?= $updatedToday ? 'Inventory has already been updated today. Try again tomorrow.' : '' ?>
+    </p>
+
+    <h2 style="text-align:center">Recent Transactions</h2>
 
     <!-- Card search, just above the table -->
     <form method="get" id="searchForm">

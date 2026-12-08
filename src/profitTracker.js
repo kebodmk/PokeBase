@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     // 3. Initialize the Chart.js line graph
     const ctx = canvas.getContext('2d');
-    new Chart(ctx, {
+    const chart = new Chart(ctx, {
         type: 'line',
         data: {
             labels: chartLabels,
@@ -39,10 +39,81 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
     });
+
+    // Re-filter the chart 0.5s after the user stops typing
+    const filterForm = document.getElementById('chartFilterForm');
+    if (!filterForm) return;
+
+    let debounceTimer;
+    let latestRequest = 0;
+
+    async function refreshChart() {
+        const requestId = ++latestRequest;
+        const url = new URL(window.location.href);
+        for (const [name, value] of new FormData(filterForm)) {
+            if (value === '') url.searchParams.delete(name);
+            else url.searchParams.set(name, value);
+        }
+
+        try {
+            const res = await fetch(url, { credentials: 'include' });
+            if (!res.ok || requestId !== latestRequest) return;
+
+            const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+            const newCanvas = doc.getElementById('myLineChart');
+            if (!newCanvas || requestId !== latestRequest) return;
+
+            chart.data.labels = JSON.parse(newCanvas.getAttribute('data-labels'));
+            chart.data.datasets[0].data = JSON.parse(newCanvas.getAttribute('data-values'));
+            chart.update();
+
+            // Keep the URL and the card search's hidden filter fields in sync
+            history.replaceState(null, '', url);
+            const searchForm = document.getElementById('searchForm');
+            if (searchForm) {
+                for (const name of ['date', 'total_value']) {
+                    let hidden = searchForm.querySelector(`input[type="hidden"][name="${name}"]`);
+                    const value = url.searchParams.get(name) ?? '';
+                    if (!hidden && value !== '') {
+                        hidden = document.createElement('input');
+                        hidden.type = 'hidden';
+                        hidden.name = name;
+                        searchForm.appendChild(hidden);
+                    }
+                    if (hidden) hidden.value = value;
+                }
+            }
+        } catch (err) {
+            console.error('Chart refresh failed:', err);
+        }
+    }
+
+    filterForm.addEventListener('input', () => {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(refreshChart, 150);
+    });
+
+    // Enter applies the filter right away instead of reloading the page
+    filterForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        clearTimeout(debounceTimer);
+        refreshChart();
+    });
 });
 const addBtn = document.getElementById('updateInventoryBtn');
+const addError = document.getElementById('updateInventoryError');
+
+function showAddError(message) {
+    if (!addError) return;
+    addError.textContent = message;
+    addError.hidden = false;
+}
+
 if (addBtn) {
     addBtn.addEventListener('click', async () => {
+        if (addBtn.disabled) return;
+        addBtn.disabled = true;
+
         const url = new URL('./api/inventory_tracker/add', window.location.href).href;
         try {
             const res = await fetch(url, {
@@ -59,6 +130,9 @@ if (addBtn) {
 
             if (!res.ok) {
                 console.error('Add entry failed:', res.status, data);
+                showAddError(data.message || 'Unable to update inventory.');
+                // Already done today: keep the button off. Other errors: allow a retry.
+                addBtn.disabled = res.status === 409;
                 return;
             }
 
@@ -66,6 +140,8 @@ if (addBtn) {
             window.location.reload();
         } catch (err) {
             console.error('Add entry failed:', err);
+            showAddError('Unable to update inventory. Check your connection and try again.');
+            addBtn.disabled = false;
         }
     });
 }

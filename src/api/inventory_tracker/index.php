@@ -34,9 +34,18 @@ if ($routePart === 'add') {
     VALUES
     (:date, :total_value)';
 
+    $date = getDatabaseToday();
+
+    // Only one snapshot per day
+    if (hasInventoryForDate($date)) {
+        sendJson(409, [
+            'success' => false,
+            'message' => 'Inventory has already been updated today. Try again tomorrow.',
+        ]);
+    }
+
     $total_val_sql = 'SELECT SUM(price) AS total_value FROM cards';
     $total_value = PokeDatabase::getDataFromSQL($total_val_sql, [])[0]['total_value'] ?? 0;
-    $date = PokeDatabase::getDataFromSQL('SELECT CURDATE() AS today', [])[0]['today'] ?? date('Y-m-d');
 
     $invId = (int)PokeDatabase::executeSQL($insert_inventory_sql, [
         ':date' => $date,
@@ -121,10 +130,13 @@ if ($routePart === 'get') {
     }
     requireRole([ROLE_MANAGER]);
     $inventory = getAllInventory();
+    $today = getDatabaseToday();
 
     sendJson(200, [
         'success' => true,
         'inventory' => $inventory,
+        'today' => $today,
+        'updated_today' => hasInventoryForDate($today),
     ]);
 }
 
@@ -209,4 +221,16 @@ function getAllInventory(): array
 {
     $sql = 'SELECT inv_id, `date`, total_value FROM inventory_tracker';
     return PokeDatabase::getDataFromSQL($sql, []);
+}
+
+// The database's current date, so the PHP and MySQL time zones can't disagree about "today".
+function getDatabaseToday(): string
+{
+    return PokeDatabase::getDataFromSQL('SELECT CURDATE() AS today', [])[0]['today'] ?? date('Y-m-d');
+}
+
+function hasInventoryForDate(string $date): bool
+{
+    $sql = 'SELECT 1 FROM inventory_tracker WHERE `date` = :date LIMIT 1';
+    return count(PokeDatabase::getDataFromSQL($sql, [':date' => $date])) > 0;
 }
