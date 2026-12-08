@@ -4,6 +4,17 @@ header('Content-Type: application/json; charset=UTF-8');
 
 require_once __DIR__ . '/../../includes/PokeDatabase.php';
 require_once __DIR__ . '/../../includes/config.php';
+require_once __DIR__ . '/../../includes/auth_cookie.php';
+require_once __DIR__ . '/../../includes/trade_options.php';
+
+const JUSTTCG_LANGUAGE_ALIASES = [
+    'en' => ['en', 'eng', 'english'],
+    'jap' => ['ja', 'jp', 'jpn', 'japanese'],
+    'ch' => ['zh', 'zh-cn', 'zh-tw', 'chinese'],
+    'kor' => ['ko', 'kr', 'kor', 'korean'],
+];
+
+const JUSTTCG_GRADING_COMPANIES = ['PSA', 'BGS', 'CGC', 'BCCG', 'BVG', 'SGC'];
 
 // ------------------------------------------------------------
 // Response and input helpers.
@@ -203,6 +214,343 @@ function requestJustTcg(
 }
 
 // ------------------------------------------------------------
+// Keeps only the cards and variants that match the search.
+//
+// keys: set_id, set_number, card_type, condition, printings, languages, grade
+// ------------------------------------------------------------
+
+function filterCardVariants(array $cards, array $criteria)
+{
+    $cardType = $criteria['card_type'];
+    $filteredCards = [];
+
+    foreach ($cards as $card) {
+        if (!is_array($card)) {
+            continue;
+        }
+
+        if ($setId !== '') {
+            $returnedSet = $card['set'] ?? null;
+
+            $returnedSetId = is_array($returnedSet)
+                ? ($returnedSet['id'] ?? '')
+                : $returnedSet;
+
+            if (
+                !is_string($returnedSetId)
+                || $returnedSetId !== $setId
+            ) {
+                continue;
+            }
+        }
+
+        if (
+            $criteria['set_number'] !== ''
+            && !cardNumberMatches(
+                $criteria['set_number'],
+                $card['number'] ?? ''
+            )
+        ) {
+            continue;
+        }
+
+        $variants = $card['variants'] ?? [];
+
+        if (!is_array($variants)) {
+            continue;
+        }
+
+        $matchingVariants = [];
+
+        foreach ($variants as $variant) {
+            if (!is_array($variant)) {
+                continue;
+            }
+
+            if (($variant['type'] ?? '') !== $cardType) {
+                continue;
+            }
+
+            if (
+                $cardType === 'raw'
+                && $criteria['condition'] !== ''
+                && ($variant['condition'] ?? '') !== $criteria['condition']
+            ) {
+                continue;
+            }
+
+            if (
+                $cardType === 'graded'
+                && $criteria['variant_id'] !== ''
+                && (string) ($variant['id'] ?? '') !== $criteria['variant_id']
+            ) {
+                continue;
+            }
+
+            if (
+                $criteria['printings']
+                && !in_array(
+                    $variant['printing'] ?? '',
+                    $criteria['printings'],
+                    true
+                )
+            ) {
+                continue;
+            }
+
+            $grading = $variant['grading'] ?? [];
+
+            if (!is_array($grading)) {
+                $grading = [];
+            }
+
+            if (
+                $cardType === 'graded'
+                && $criteria['grading_company'] !== ''
+            ) {
+                $returnedCompany = $grading['company'] ?? '';
+
+                if (
+                    !is_string($returnedCompany)
+                    || strtoupper(trim($returnedCompany)) !== $criteria['grading_company']
+                ) {
+                    continue;
+                }
+            }
+
+            if (
+                $cardType === 'graded'
+                && $criteria['grade'] !== null
+                && (
+                    !is_numeric($grading['grade'] ?? null)
+                    || (float) $grading['grade'] !== $criteria['grade']
+                )
+            ) {
+                continue;
+            }
+
+            $returnedLanguage = $variant['language'] ?? null;
+
+            if (
+                !is_string($returnedLanguage)
+                || !in_array(
+                    strtolower(trim($returnedLanguage)),
+                    $criteria['languages'],
+                    true
+                )
+            ) {
+                continue;
+            }
+
+            $matchingVariants[] = $variant;
+        }
+
+        if ($matchingVariants) {
+            // Drop the "(42)" JustTCG adds to some card names
+            $card['name'] = cleanCardName(
+                $card['name'] ?? '',
+                $card['number'] ?? ''
+            );
+            $card['variants'] = $matchingVariants;
+            $filteredCards[] = $card;
+        }
+    }
+
+    return $filteredCards;
+}
+
+// Returns the US/USD market price of a variant, or the first usable price, or null.
+function variantMarketPrice(array $variant)
+{
+    $markets = is_array($variant['markets'] ?? null) ? $variant['markets'] : [];
+    $fallback = null;
+
+    foreach ($markets as $market) {
+        $price = is_array($market) ? ($market['price'] ?? null) : null;
+
+        if (!is_int($price) && !is_float($price)) {
+            continue;
+        }
+
+        if ($price < 0 || !is_finite((float) $price)) {
+            continue;
+        }
+
+        if (
+            ($market['region'] ?? '') === 'US'
+            && ($market['currency'] ?? '') === 'USD'
+        ) {
+            return (float) $price;
+        }
+
+        $fallback ??= (float) $price;
+    }
+
+    return $fallback;
+}
+
+// ------------------------------------------------------------
+// Trades page helpers. $tradeCard has passed validateTradeCard().
+// ------------------------------------------------------------
+
+// One JustTCG card search for the trade card's set and name.
+function searchTradeCards(
+    array $tradeCard,
+    $setId,
+    array $extraParams,
+    $tcgApiKey
+) {
+    $upstream = requestJustTcg(
+        'v2',
+        'cards',
+        [
+            'game' => 'pokemon',
+            'set' => $setId,
+            'q' => $tradeCard['name'],
+        ] + $extraParams,
+        $tcgApiKey
+    );
+
+    $cards = $upstream['data'] ?? null;
+
+    if (!is_array($cards)) {
+        sendJson([
+            'success' => false,
+            'error' => 'JustTCG returned an unexpected cards structure.',
+        ], 502);
+    }
+
+    return $cards;
+}
+
+// Keeps the cards and variants that match the trade card.
+// $cardType 'raw' with $anyCondition = true only checks that the
+// card exists. Graded variants must be from the default company.
+function matchTradeCards(
+    array $cards,
+    array $tradeCard,
+    $setId,
+    $cardType,
+    $anyCondition = false
+) {
+    $graded = $cardType === 'graded';
+
+    $cards = filterCardVariants($cards, [
+        'set_id' => $setId,
+        'set_number' => $tradeCard['set_num'],
+        'card_type' => $cardType,
+        'condition' => $anyCondition ? '' : $tradeCard['condition'],
+        'variant_id' => '',
+        'printings' => TRADE_PRINTING_ALIASES[$tradeCard['printing']],
+        'grading_company' => $graded ? TRADE_DEFAULT_GRADING_COMPANY : '',
+        'languages' => JUSTTCG_LANGUAGE_ALIASES[
+            TRADE_LANGUAGE_CODES[$tradeCard['lang']]
+        ],
+        'grade' => $graded ? (float) $tradeCard['grade'] : null,
+    ]);
+
+    return exactNameCards($cards, tradeMatchName($tradeCard));
+}
+
+// The JustTCG card name to match or the typed name.
+function tradeMatchName(array $tradeCard)
+{
+    return ($tradeCard['tcg_name'] ?? '') !== '' ? $tradeCard['tcg_name'] : $tradeCard['name'];
+}
+
+// q= is a partial search
+function exactNameCards(array $cards, $name)
+{
+    return array_values(array_filter(
+        $cards,
+        fn($card) => is_string($card['name'] ?? null)
+            && strcasecmp(trim($card['name']), $name) === 0
+    ));
+}
+
+// Raw printings JustTCG lists for the trade card in any condition,
+// named as on the trades page when possible, e.g. ['Normal', 'Reverse Holofoil'].
+function availableTradePrintings(array $cards, array $tradeCard, $setId)
+{
+    $cards = exactNameCards(filterCardVariants($cards, [
+        'set_id' => $setId,
+        'set_number' => $tradeCard['set_num'],
+        'card_type' => 'raw',
+        'condition' => '',
+        'variant_id' => '',
+        'printings' => [],
+        'grading_company' => '',
+        'languages' => JUSTTCG_LANGUAGE_ALIASES[
+            TRADE_LANGUAGE_CODES[$tradeCard['lang']]
+        ],
+        'grade' => null,
+    ]), tradeMatchName($tradeCard));
+
+    $printings = [];
+
+    foreach ($cards as $card) {
+        foreach ($card['variants'] as $variant) {
+            $printing = (string) ($variant['printing'] ?? '');
+            $printing = tradePrintingFromJustTcg($printing) ?? $printing;
+
+            if ($printing !== '') {
+                $printings[$printing] = true;
+            }
+        }
+    }
+
+    return array_keys($printings);
+}
+
+// Trades page routes are for employees and managers only
+function requireTradeUser()
+{
+    $user = getSessionUser();
+
+    if ($user === null) {
+        sendJson([
+            'success' => false,
+            'error' => 'You must be logged in to do that.',
+        ], 401);
+    }
+
+    if (!in_array(
+        strtolower(trim((string) $user['role'])),
+        [ROLE_MANAGER, ROLE_EMPLOYEE],
+        true
+    )) {
+        sendJson([
+            'success' => false,
+            'error' => 'You do not have permission to perform that action.',
+        ], 403);
+    }
+}
+
+// Returns ['price' => float|null, 'matched' => label|null] from the
+// first priced variant, e.g. "Near Mint Normal" or "PSA 9".
+function firstTradePrice(array $cards)
+{
+    foreach ($cards as $card) {
+        foreach ($card['variants'] as $variant) {
+            $price = variantMarketPrice($variant);
+
+            if ($price === null) {
+                continue;
+            }
+
+            return [
+                'price' => round($price, 2),
+                'matched' => ($variant['type'] ?? '') === 'graded'
+                    ? ($variant['grading']['canonical'] ?? 'Graded')
+                    : trim(($variant['condition'] ?? '') . ' ' . ($variant['printing'] ?? '')),
+            ];
+        }
+    }
+
+    return ['price' => null, 'matched' => null];
+}
+
+// ------------------------------------------------------------
 // Read and validate the route.
 // ------------------------------------------------------------
 
@@ -217,6 +565,8 @@ $allowedRoutes = [
     'sets' => 'GET',
     'update_sets' => 'POST',
     'search_cards' => 'POST',
+    'trade_price' => 'POST',
+    'trade_lookup' => 'POST',
     'update_inventory' => 'POST',
 ];
 
@@ -305,21 +655,8 @@ if ($routePart === 'search_cards') {
         'Sealed',
     ];
 
-    $languageAliases = [
-        'en' => ['en', 'eng', 'english'],
-        'jap' => ['ja', 'jp', 'jpn', 'japanese'],
-        'ch' => ['zh', 'zh-cn', 'zh-tw', 'chinese'],
-        'kor' => ['ko', 'kr', 'kor', 'korean'],
-    ];
-
-    $allowedGradingCompanies = [
-        'PSA',
-        'BGS',
-        'CGC',
-        'BCCG',
-        'BVG',
-        'SGC',
-    ];
+    $languageAliases = JUSTTCG_LANGUAGE_ALIASES;
+    $allowedGradingCompanies = JUSTTCG_GRADING_COMPANIES;
 
     if (!in_array($cardType, ['raw', 'graded'], true)) {
         sendJson([
@@ -416,121 +753,17 @@ if ($routePart === 'search_cards') {
         ], 502);
     }
 
-    $filteredCards = [];
-
-    foreach ($cards as $card) {
-        if (!is_array($card)) {
-            continue;
-        }
-
-        if ($setId !== '') {
-            $returnedSet = $card['set'] ?? null;
-
-            $returnedSetId = is_array($returnedSet)
-                ? ($returnedSet['id'] ?? '')
-                : $returnedSet;
-
-            if (
-                !is_string($returnedSetId)
-                || $returnedSetId !== $setId
-            ) {
-                continue;
-            }
-        }
-
-        if (
-            $setNumber !== ''
-            && !cardNumberMatches(
-                $setNumber,
-                $card['number'] ?? ''
-            )
-        ) {
-            continue;
-        }
-
-        $variants = $card['variants'] ?? [];
-
-        if (!is_array($variants)) {
-            continue;
-        }
-
-        $matchingVariants = [];
-
-        foreach ($variants as $variant) {
-            if (!is_array($variant)) {
-                continue;
-            }
-
-            if (($variant['type'] ?? '') !== $cardType) {
-                continue;
-            }
-
-            if (
-                $cardType === 'raw'
-                && ($variant['condition'] ?? '') !== $condition
-            ) {
-                continue;
-            }
-
-            if (
-                $cardType === 'graded'
-                && $gradedVariantId !== ''
-                && (string) ($variant['id'] ?? '') !== $gradedVariantId
-            ) {
-                continue;
-            }
-
-            if (
-                $printing !== ''
-                && ($variant['printing'] ?? '') !== $printing
-            ) {
-                continue;
-            }
-
-            if (
-                $cardType === 'graded'
-                && $gradingCompany !== ''
-            ) {
-                $grading = $variant['grading'] ?? [];
-
-                $returnedCompany = is_array($grading)
-                    ? ($grading['company'] ?? '')
-                    : '';
-
-                if (
-                    !is_string($returnedCompany)
-                    || strtoupper(trim($returnedCompany)) !== $gradingCompany
-                ) {
-                    continue;
-                }
-            }
-
-            $returnedLanguage = $variant['language'] ?? null;
-
-            if (
-                !is_string($returnedLanguage)
-                || !in_array(
-                    strtolower(trim($returnedLanguage)),
-                    $languageAliases[$language],
-                    true
-                )
-            ) {
-                continue;
-            }
-
-            $matchingVariants[] = $variant;
-        }
-
-        if ($matchingVariants) {
-            // Drop the "(42)" JustTCG adds to some card names
-            $card['name'] = cleanCardName(
-                $card['name'] ?? '',
-                $card['number'] ?? ''
-            );
-            $card['variants'] = $matchingVariants;
-            $filteredCards[] = $card;
-        }
-    }
+    $filteredCards = filterCardVariants($cards, [
+        'set_id' => $setId,
+        'set_number' => $setNumber,
+        'card_type' => $cardType,
+        'condition' => $condition,
+        'variant_id' => $gradedVariantId,
+        'printings' => $printing !== '' ? [$printing] : [],
+        'grading_company' => $gradingCompany,
+        'languages' => $languageAliases[$language],
+        'grade' => null,
+    ]);
 
     // Return only the fields needed by your results UI.
     sendJson([
@@ -623,6 +856,234 @@ if ($routePart === 'update_inventory') {
         'updated' => $updated,
         'skipped' => count($variantIds) - $updated,
         'requests' => $requests
+    ]);
+}
+
+// ------------------------------------------------------------
+// POST index.php?route=trade_price
+//
+// Prices one card using the fields from the trades page
+// (set name, set_num, name, lang, card_type, condition | grade,
+// printing).
+// ------------------------------------------------------------
+
+if ($routePart === 'trade_price') {
+    requireTradeUser();
+
+    $tradeCard = [];
+
+    foreach (
+        ['set', 'set_num', 'name', 'tcg_name', 'lang', 'card_type', 'condition', 'grade', 'printing']
+        as $field
+    ) {
+        $tradeCard[$field] = postString($field);
+    }
+
+    $tradeCard['set_num'] = normalizeSetNumber($tradeCard['set_num']);
+
+    $cardErrors = validateTradeCard($tradeCard);
+
+    if ($cardErrors) {
+        sendJson([
+            'success' => false,
+            'error' => 'Card details are invalid: '
+                . implode(', ', $cardErrors) . '.',
+        ], 422);
+    }
+
+    $graded = $tradeCard['card_type'] === 'graded';
+    $setId = getSetIdsByName()[$tradeCard['set']];
+
+    // JustTCG search returns raw or graded variants, never both, so a
+    // graded card is first confirmed to exist through its raw listing.
+    $searchResults = searchTradeCards($tradeCard, $setId, [], $tcgApiKey);
+    $rawCards = matchTradeCards(
+        $searchResults,
+        $tradeCard,
+        $setId,
+        'raw',
+        $graded
+    );
+
+    if (!$rawCards) {
+        // Say whether the card exists in another printing or condition,
+        // so a wrong dropdown choice does not read as "card does not exist".
+        $printings = availableTradePrintings($searchResults, $tradeCard, $setId);
+
+        if (!$printings) {
+            $error = 'No card matching this set, number, name and language was found on JustTCG.';
+        } elseif (!in_array($tradeCard['printing'], $printings, true)) {
+            $error = 'JustTCG has this card only in printing: '
+                . implode(', ', $printings) . '.';
+        } else {
+            $error = 'JustTCG has no ' . $tradeCard['condition']
+                . ' ' . $tradeCard['printing'] . ' listing for this card.';
+        }
+
+        sendJson([
+            'success' => false,
+            'error' => $error,
+            'available_printings' => $printings,
+        ], 404);
+    }
+
+    if ($graded) {
+        $pick = firstTradePrice(matchTradeCards(
+            searchTradeCards($tradeCard, $setId, [
+                'graded' => 'only',
+                'grading_company' => TRADE_DEFAULT_GRADING_COMPANY,
+            ], $tcgApiKey),
+            $tradeCard,
+            $setId,
+            'graded'
+        ));
+    } else {
+        $pick = firstTradePrice($rawCards);
+
+        if ($pick['price'] === null) {
+            sendJson([
+                'success' => false,
+                'error' => 'JustTCG found this card but has no current price for it.',
+            ], 404);
+        }
+    }
+
+    sendJson([
+        'success' => true,
+        'price' => $pick['price'],
+        'price_date' => date('Y-m-d'),
+        'matched' => $pick['matched'],
+        'grading_company' => $graded ? TRADE_DEFAULT_GRADING_COMPANY : null,
+    ]);
+}
+
+// ------------------------------------------------------------
+// POST index.php?route=trade_lookup
+//
+// Response: { success, price_date, cards: [{ set, name, number, rarity,
+//   variants: [{ printing, condition, price|null }] }] }
+// Set, printing and condition use the trades page's names.
+// ------------------------------------------------------------
+
+if ($routePart === 'trade_lookup') {
+    requireTradeUser();
+
+    $name = postString('name');
+    $setNumber = normalizeSetNumber(postString('set_num'));
+    $setName = postString('set');
+    $language = postString('lang');
+    $setIds = getSetIdsByName();
+    $errors = [];
+
+    foreach (['name' => $name, 'set number' => $setNumber] as $fieldName => $value) {
+        if ($value === '' || strlen($value) > 45) {
+            $errors[] = "$fieldName is required and must be 45 characters or fewer";
+        }
+    }
+
+    if ($setName !== '' && !isset($setIds[$setName])) {
+        $errors[] = 'set is not a known set';
+    }
+
+    if (!isset(TRADE_LANGUAGE_CODES[$language])) {
+        $errors[] = 'language is invalid';
+    }
+
+    if ($errors) {
+        sendJson([
+            'success' => false,
+            'error' => 'Card details are invalid: ' . implode(', ', $errors) . '.',
+        ], 422);
+    }
+
+    $params = [
+        'game' => 'pokemon',
+        'q' => $name,
+        'number' => $setNumber,
+        'limit' => 20,
+    ];
+
+    if ($setName !== '') {
+        $params['set'] = $setIds[$setName];
+    }
+
+    $upstream = requestJustTcg('v2', 'cards', $params, $tcgApiKey);
+    $cards = $upstream['data'] ?? null;
+
+    if (!is_array($cards)) {
+        sendJson([
+            'success' => false,
+            'error' => 'JustTCG returned an unexpected cards structure.',
+        ], 502);
+    }
+
+    $setNamesById = getSetNamesById();
+    $languages = JUSTTCG_LANGUAGE_ALIASES[TRADE_LANGUAGE_CODES[$language]];
+    $results = [];
+
+    foreach ($cards as $card) {
+        if (!is_array($card) || !is_string($card['name'] ?? null)) {
+            continue;
+        }
+
+        $setId = is_array($card['set'] ?? null) ? ($card['set']['id'] ?? '') : '';
+
+        if (!isset($setNamesById[$setId]) || !cardNumberMatches($setNumber, $card['number'] ?? '')) {
+            continue;
+        }
+
+        $variants = [];
+
+        foreach (is_array($card['variants'] ?? null) ? $card['variants'] : [] as $variant) {
+            if (!is_array($variant) || ($variant['type'] ?? '') !== 'raw') {
+                continue;
+            }
+
+            $printing = tradePrintingFromJustTcg((string) ($variant['printing'] ?? ''));
+            $condition = $variant['condition'] ?? '';
+            $variantLanguage = strtolower(trim((string) ($variant['language'] ?? '')));
+
+            if (
+                $printing === null
+                || !in_array($condition, TRADE_CONDITIONS, true)
+                || !in_array($variantLanguage, $languages, true)
+            ) {
+                continue;
+            }
+
+            $price = variantMarketPrice($variant);
+
+            // "Normal" and "Unlimited" both map to Normal; keep the first
+            $variants["$printing|$condition"] ??= [
+                'printing' => $printing,
+                'condition' => $condition,
+                'price' => $price === null ? null : round($price, 2),
+            ];
+        }
+
+        if ($variants) {
+            $results[] = [
+                'set' => $setNamesById[$setId],
+                'name' => trim($card['name']),
+                'number' => (string) ($card['number'] ?? ''),
+                'rarity' => $card['rarity'] ?? null,
+                'variants' => array_values($variants),
+            ];
+        }
+    }
+
+    if (!$results) {
+        sendJson([
+            'success' => false,
+            'error' => 'No ' . $language . ' card with this name and set number was found on JustTCG'
+                . ($setName !== '' ? ' in ' . $setName : '') . '.',
+        ], 404);
+    }
+
+    sendJson([
+        'success' => true,
+        'price_date' => date('Y-m-d'),
+        'cards' => $results,
     ]);
 }
 
