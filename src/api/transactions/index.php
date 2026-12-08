@@ -166,10 +166,11 @@ if ($routePart === 'update') {
     ]);
 }
 
+
 /*
 ------------------------------------------------------------
 GET /api/transactions/get?name=&set=&set_num=&condition=&lang=&page=&per_page=
-Results are paged (20 per page by default, max 100).
+Pagination is always enabled (20 per page by default, max 100).
 ------------------------------------------------------------
 */
 if ($routePart === 'get') {
@@ -188,32 +189,34 @@ if ($routePart === 'get') {
         }
     }
 
-    // Not asking for pages -> everything, like before
-    if (!isset($_GET['page']) && !isset($_GET['per_page'])) {
-        sendJson(200, [
-            'success' => true,
-            'transaction' => getTransactions($filters),
-        ]);
-    }
+    // Pagination is always enabled
+    $perPage = (int)($_GET['per_page'] ?? 20);
+    $perPage = max(1, min(100, $perPage));
 
-    $perPage = max(1, min(100, (int)($_GET['per_page'] ?? 20)));
     $page = max(1, (int)($_GET['page'] ?? 1));
 
+    // Get total matching transactions
     $total = countTransactions($filters);
+
     $totalPages = max(1, (int)ceil($total / $perPage));
-    $page = min($page, $totalPages);   // past the end gives the last page
+    $page = min($page, $totalPages);
+
     $offset = ($page - 1) * $perPage;
+
+    // Retrieve transactions for the current page
+    $rows = getTransactions($filters, $perPage, $offset);
 
     sendJson(200, [
         'success'     => true,
-        'count'       => 0,            // replaced below
+        'count'       => count($rows),
         'total'       => $total,
         'page'        => $page,
         'per_page'    => $perPage,
         'total_pages' => $totalPages,
-        'transaction' => $rows = getTransactions($filters, $perPage, $offset),
-    ] + ['count' => count($rows)]);
+        'transaction' => $rows,
+    ]);
 }
+
 
 /*
 ------------------------------------------------------------
