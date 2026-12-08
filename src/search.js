@@ -4,18 +4,36 @@ const setFilter = document.getElementById('sets-select');
 const printFilter = document.getElementById('prints-select');
 const resultsDiv = document.getElementById('results');
 
+// Auto-fill
+const AUTO_FILL_AT = 3;
+
+// Each field and the data- attribute on a result row that feeds it
+const FIELDS = [
+    { el: searchBar,    key: 'name' },
+    { el: setNumSearch, key: 'setNum' },
+    { el: setFilter,    key: 'set' },
+    { el: printFilter,  key: 'printing' }
+];
+
+const autoFilled = new Set();   // fields filled by the code, not by the user
 let debounceTimer;
 let controller = new AbortController();
 
-// page defaults to 1, so any new search or filter change starts at the first page.
-// Resolves to true once these results are showing, or false if the search was
-// replaced by a newer one or failed.
-function runSearch(page = 1) {
+// 0/39 -> 000/039. Anything that isn't number/number is only trimmed.
+function padSetNum(value) {
+    return value.trim().replace(
+        /^(\d+)\s*\/\s*(\d+)$/,
+        (match, a, b) => a.padStart(3, '0') + '/' + b.padStart(3, '0')
+    );
+}
+
+// autoFill is null for no filling, or { source, completeName }.
+// true if results show, false if the search was replaced or failed.
+function runSearch(page = 1, autoFill = null) {
     const query = searchBar.value.trim();
     const set_num = setNumSearch.value.trim();
 
-    // Cancel any request still in flight so an old, slow response
-    // can't overwrite a newer one.
+    // Cancel slow responses
     controller.abort();
     controller = new AbortController();
 
@@ -27,10 +45,29 @@ function runSearch(page = 1) {
         page: page
     });
 
-    return fetch('search.php?' + params.toString(), { signal: controller.signal })
-        .then(response => response.text())
+    const { signal } = controller;
+    const load = () => fetch('search.php?' + params.toString(), { signal })
+        .then(response => response.text());
+
+    return load()
+        .then(data => {
+            // Nothing found as typed: try again right away with the zeros added
+            const padded = padSetNum(set_num);
+            if (padded !== set_num && data.includes("class='no-results'")) {
+                params.set('set_num', padded);
+                return load();
+            }
+            return data;
+        })
         .then(data => {
             resultsDiv.innerHTML = data;
+
+            // Don't fill if the user kept typing while this request was out
+            const unchanged = searchBar.value.trim() === query
+                && padSetNum(setNumSearch.value) === padSetNum(set_num);
+            if (autoFill && unchanged) {
+                fillFromResults(autoFill);
+            }
             return true;
         })
         .catch(error => {
@@ -41,27 +78,80 @@ function runSearch(page = 1) {
         });
 }
 
+function fillFromResults({ source, completeName }) {
+    const total = Number(resultsDiv.querySelector('[data-total]')?.dataset.total ?? 0);
+    if (total === 0 || total > AUTO_FILL_AT) return;
+
+    const rows = [...resultsDiv.querySelectorAll('.search-item')];
+
+    for (const { el, key } of FIELDS) {
+        const values = new Set(rows.map(row => row.dataset[key]));
+        const [value] = values;
+        if (values.size !== 1 || !value) continue;   // the cards differ, or it's blank
+
+        if (el === searchBar && el === document.activeElement) {
+            // The user is in the name box: finish the word and highlight the added part, so that continuing to type simply replaces it
+            const typed = el.value;
+            if (source === el && !completeName) continue;   // they're deleting
+            if (!value.toLowerCase().startsWith(typed.toLowerCase())) continue;
+            if (value.length === typed.length) continue;
+
+            el.value = value;
+            el.setSelectionRange(typed.length, value.length);
+            autoFilled.add(el);
+        } else if (el !== source && el.value === '') {
+            el.value = value;
+            autoFilled.add(el);
+        }
+    }
+}
+
+// drops auto-filled stuff once user changes a field
+function userChanged(source) {
+    autoFilled.delete(source);
+    autoFilled.forEach(el => { el.value = ''; });
+    autoFilled.clear();
+}
+
 // Search right away instead of waiting out the typing delay (used after a scan).
 async function searchNow() {
     clearTimeout(debounceTimer);
-    return runSearch(1);
+    autoFilled.clear();   // the scanner has just set the fields itself
+    return runSearch(1, { source: null, completeName: false });
 }
 
 // Text boxes are debounced so we don't fire a request on every keystroke.
 // Typing always goes back to page 1.
-searchBar.addEventListener('input', () => {
-    clearTimeout(debounceTimer);
-    debounceTimer = setTimeout(() => runSearch(1), 300);
+[searchBar, setNumSearch].forEach(box => {
+    box.addEventListener('input', e => {
+        userChanged(box);
+        const deleting = e.inputType?.startsWith('delete') ?? false;
+
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+            // Never auto-fill while the user is erasing
+            runSearch(1, deleting ? null : { source: box, completeName: true });
+        }, 300);
+    });
 });
 
-setNumSearch.addEventListener('input', () => {
-    clearTimeout(debounceTimer);
-    debounceTimer = setTimeout(() => runSearch(1), 300);
+// When the user leaves the set number box, show it padded: 0/39 -> 000/039.
+// Only if that is what's showing, so a half-typed 9/3 isn't turned into 009/003.
+setNumSearch.addEventListener('blur', () => {
+    const padded = padSetNum(setNumSearch.value);
+    const rows = [...resultsDiv.querySelectorAll('.search-item')];
+    if (rows.length && rows.every(row => row.dataset.setNum === padded)) {
+        setNumSearch.value = padded;
+    }
 });
 
 // Dropdowns are single clicks, so refresh immediately.
-setFilter.addEventListener('change', () => runSearch(1));
-printFilter.addEventListener('change', () => runSearch(1));
+[setFilter, printFilter].forEach(select => {
+    select.addEventListener('change', () => {
+        userChanged(select);
+        runSearch(1, { source: select, completeName: false });
+    });
+});
 
 resultsDiv.addEventListener('click', (e) => {
     // Page buttons

@@ -249,7 +249,7 @@
 
 <!-- Chart.js first, then your script (defer keeps the order) -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="profitTracker.js" defer></script>
+<script src="<?= asset('profitTracker.js') ?>" defer></script>
 
 <?php
     include "includes/footer.php";

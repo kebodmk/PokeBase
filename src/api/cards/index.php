@@ -10,6 +10,17 @@ require_once __DIR__ . "/../../includes/json_functions.php";
 require_once __DIR__ . '/../api_functions.php';
 require_once __DIR__ . '/card_functions.php';
 
+// Pads both numbers of a set number to 3 digits: 0/39 -> 000/039.
+// Anything that isn't number/number (such as TG05/TG30) is left as it is.
+function formatSetNum(string $value): string
+{
+    $value = trim($value);
+    if (!preg_match('~^(\d+)\s*/\s*(\d+)$~', $value, $m)) {
+        return $value;
+    }
+    return str_pad($m[1], 3, '0', STR_PAD_LEFT) . '/' . str_pad($m[2], 3, '0', STR_PAD_LEFT);
+}
+
 $method = $_SERVER['REQUEST_METHOD'];
 
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
@@ -66,12 +77,31 @@ if ($routePart === 'search') {
     // Partial set number match (the inventory search box); set_num itself stays an exact match
     $setNumContains = trim((string)($_GET['set_num_contains'] ?? ''));
     if ($setNumContains !== '') {
-        $conditions[] = '`set_num` LIKE :set_num_contains';
-        $search_params[':set_num_contains'] = '%' . addcslashes($setNumContains, '%_\\') . '%';
+        $patterns = [$setNumContains];
+
+        // Once there is a slash, the first number is complete, so pad it. The second may
+        // still be half typed, so allow zeros in front of it: 9/3 finds 009/039.
+        if (preg_match('~^(\d+)\s*/\s*(\d*)$~', $setNumContains, $m)) {
+            $left = str_pad($m[1], 3, '0', STR_PAD_LEFT) . '/';
+            $patterns = [$left . $m[2]];
+            for ($width = strlen($m[2]) + 1; $m[2] !== '' && $width <= 3; $width++) {
+                $patterns[] = $left . str_pad($m[2], $width, '0', STR_PAD_LEFT);
+            }
+        }
+
+        $likes = [];
+        foreach ($patterns as $i => $pattern) {
+            $likes[] = "`set_num` LIKE :set_num_like$i";
+            $search_params[":set_num_like$i"] = '%' . addcslashes($pattern, '%_\\') . '%';
+        }
+        $conditions[] = '(' . implode(' OR ', $likes) . ')';
     }
 
     foreach ($exactColumns as $column) {
         $value = trim((string)($_GET[$column] ?? ''));
+        if ($column === 'set_num') {
+            $value = formatSetNum($value);
+        }
         if ($value !== '') {
             $conditions[] = "`$column` = :$column";
             $search_params[':' . $column] = $value;
@@ -226,6 +256,10 @@ if ($routePart === 'add') {
         sendValidationErrors($errors);
     }
 
+    if (isset($fields['set_num'])) {
+        $fields['set_num'] = formatSetNum((string)$fields['set_num']);
+    }
+
     $cardId = insertCard($fields);
     
     $audit_sql = "INSERT INTO audits (user_id, `date`, notes) VALUES (:user_id, :date, :notes)";
@@ -269,6 +303,10 @@ if ($routePart === 'update') {
 
     if (count($fields) === 0) {
         sendJson(400, ['success' => false, 'message' => 'No card fields were provided to update.']);
+    }
+
+    if (isset($fields['set_num'])) {
+        $fields['set_num'] = formatSetNum((string)$fields['set_num']);
     }
 
     [$update_sql, $update_params] = buildUpdateQuery('cards', 'card_id', $cardId, $fields);
@@ -322,7 +360,7 @@ if ($routePart === 'update-image') {
     requireRole([ROLE_MANAGER, ROLE_EMPLOYEE]);
 
     $name      = trim($_POST['name'] ?? '');
-    $setNumber = trim($_POST['set_num'] ?? '');
+    $setNumber = formatSetNum($_POST['set_num'] ?? '');
     $replace   = ($_POST['replace'] ?? '') === '1';   // sent by the scanner on a retake
 
     $errors = [];

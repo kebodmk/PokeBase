@@ -14,7 +14,6 @@
             return htmlspecialchars((string)($value ?? ''), ENT_QUOTES);
         };
 
-        // The API does the filtering and paging now (20 cards per page)
         $apiParams = [
             'in_inventory'      => 1,
             'dedupe'            => 1,
@@ -34,7 +33,6 @@
 
         $rows = "";
         foreach ($cards as $card) {
-            // Same address the card page builds: site address + stored path
             $imageHtml = "<span class='result-thumb result-thumb-empty'>No image</span>";
             if (!empty($card["image_url"])) {
                 $imageSrc = $mainURL . str_replace('\\', '/', $card["image_url"]);
@@ -52,7 +50,9 @@
             $rows .= "<tr class='search-item'
                     data-card-id='" . $h($card["card_id"]) . "'
                     data-name='" . $h($card["name"]) . "'
-                    data-set-num='" . $h($card["set_num"]) . "'>
+                    data-set-num='" . $h($card["set_num"]) . "'
+                    data-set='" . $h($card["set"]) . "'
+                    data-printing='" . $h($card["printing"]) . "'>
                     <td>$imageHtml</td>
                     <td class='result-name'><a href='cards.php?card_id=" . urlencode($card["card_id"]) . "'>" . $h($card["name"]) . "</a></td>
                     <td>" . $h($card["set"]) . "</td>
@@ -69,7 +69,7 @@
             exit;
         }
 
-        // Page buttons: Prev, 1 ... (current-2 .. current+2) ... last, Next
+        // Pages
         $pager = "";
         if ($totalPages > 1) {
             $btn = function ($label, $target, $disabled = false, $current = false) {
