@@ -38,6 +38,7 @@
                     all of them first.
                 </p>
                 <?php include __DIR__ . "/scanner.php"; ?>
+                <BR>
             </details>
         <?php endif; ?>
 
