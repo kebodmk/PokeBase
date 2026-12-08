@@ -5,7 +5,7 @@ Requests that change data must come from a logged-in user: send the `pokebase_se
     No, expired, or logged-out session -> HTTP 401
     Role not allowed -> HTTP 403
 
-## GET /api/inventory_tracker/get
+## GET /api/audits/get
 
 Gets all information from the audits table
 
