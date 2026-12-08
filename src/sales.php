@@ -244,9 +244,7 @@
         </table>
     </div>
 
-<div class="pagination" style="text-align:center; margin:16px 0;"><?= $pager ?></div>
-    </div>
-    
+    <div class="pagination" style="text-align:center; margin:16px 0;"><?= $pager ?></div>
 </div>
 
 <!-- Chart.js first, then your script (defer keeps the order) -->

@@ -16,7 +16,10 @@ if (is_string($sessionToken) && preg_match('/^[0-9a-f]{64}$/', $sessionToken)) {
     $requestHeaders .= "Cookie: " . SESSION_COOKIE . "=" . $sessionToken . "\r\n";
 }
 
-$url = rtrim($mainURL, "/") . "/api/users/list";
+$perPage = 20;
+$page    = max(1, (int)($_GET['page'] ?? 1));
+
+$url = rtrim($mainURL, "/") . "/api/users/list?" . http_build_query(['page' => $page, 'per_page' => $perPage]);
 
 $options = [
     "http" => [
@@ -56,6 +59,13 @@ if (is_array($result) && ($result["success"] ?? false) === true) {
     $error = $result["message"] ?? "Unable to load users.";
 }
 
+$total      = (int)($result['total'] ?? 0);
+$page       = (int)($result['page'] ?? 1);
+$totalPages = (int)($result['total_pages'] ?? 1);
+
+$firstShown = $total > 0 ? ($page - 1) * $perPage + 1 : 0;
+$lastShown  = $total > 0 ? $firstShown + count($users ?? []) - 1 : 0;
+
 $roles = ["user", "employee", "manager"];
 
 include "includes/header.php";
@@ -68,6 +78,9 @@ include "navigation.php";
     <div class='gmessage'><?php echo htmlspecialchars($message); ?></div>
 
     <?php if ($users !== null): ?>
+    <p class="result-count" style="text-align:center">
+        <?= $total > 0 ? "Showing $firstShown&ndash;$lastShown of $total" : "" ?>
+    </p>
     <form id = "users-form" action = "processes/update_roles.php" method = "POST">
         <table id = "users-table">
             <tr>
@@ -99,6 +112,7 @@ include "navigation.php";
         </table>
         <input type = "submit" id = "save-roles" value = "Save" disabled>
     </form>
+    <div class="pagination" style="text-align:center; margin:16px 0;"><?= pagination($page, $totalPages) ?></div>
     <script src="<?= asset('users.js') ?>" defer></script>
     <?php endif; ?>
 </div>

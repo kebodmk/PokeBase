@@ -19,7 +19,7 @@ $subResource = $auditsIndex !== false ? ($parts[$auditsIndex + 2] ?? null) : nul
 
 /*
 ------------------------------------------------------------
-GET /api/inventory_tracker/get
+GET /api/audits/get?page=&per_page=
 ------------------------------------------------------------
 */
 if ($routePart === 'get') {
@@ -27,11 +27,26 @@ if ($routePart === 'get') {
         sendJson(405, ['success' => false, 'message' => 'Method not allowed.']);
     }
     requireRole([ROLE_MANAGER]);
-    $audits = get50Audits();
+
+    $perPage = max(1, min(100, (int)($_GET['per_page'] ?? 20)));
+    $page = max(1, (int)($_GET['page'] ?? 1));
+
+    $countRows = PokeDatabase::getDataFromSQL('SELECT COUNT(*) AS total FROM audits a JOIN users u ON u.user_id = a.user_id');
+    $total = (int)($countRows[0]['total'] ?? 0);
+
+    $totalPages = max(1, (int)ceil($total / $perPage));
+    $page = min($page, $totalPages);   // past the end gives the last page
+
+    $audits = getAudits($perPage, ($page - 1) * $perPage);
 
     sendJson(200, [
-        'success' => true,
-        'audits' => $audits,
+        'success'     => true,
+        'count'       => count($audits),
+        'total'       => $total,
+        'page'        => $page,
+        'per_page'    => $perPage,
+        'total_pages' => $totalPages,
+        'audits'      => $audits,
     ]);
 }
 
@@ -195,8 +210,9 @@ function getAuditById(int $auditId): ?array
     return $rows[0] ?? null;
 }
 
-function get50Audits(): array
+function getAudits(int $limit, int $offset): array
 {
-    $sql = 'SELECT a.audit_id, concat(u.first_name, " ", u.last_name) AS "User", a.date, a.notes FROM audits a JOIN users u ON u.user_id = a.user_id ORDER BY a.audit_id DESC LIMIT 50;';
+    $sql = 'SELECT a.audit_id, concat(u.first_name, " ", u.last_name) AS "User", a.date, a.notes FROM audits a JOIN users u ON u.user_id = a.user_id ORDER BY a.audit_id DESC'
+        . ' LIMIT ' . $limit . ' OFFSET ' . $offset;
     return PokeDatabase::getDataFromSQL($sql, []);
 }

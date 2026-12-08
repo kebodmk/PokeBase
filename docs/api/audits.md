@@ -5,9 +5,11 @@ Requests that change data must come from a logged-in user: send the `pokebase_se
     No, expired, or logged-out session -> HTTP 401
     Role not allowed -> HTTP 403
 
-## GET /api/audits/get
+## GET /api/audits/get?page=&per_page=
 
-Gets all information from the audits table
+Requires a Manager. Gets one page of audits, newest first. *page* defaults to 1 (past the end gives the last page), *per_page* defaults to 20 (max 100).
+
+Response: `audits` plus `count`, `total`, `page`, `per_page`, `total_pages`.
 
 Get -> HTTP 200
 Fail to Get -> HTTP 405

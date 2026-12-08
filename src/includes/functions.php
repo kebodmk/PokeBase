@@ -39,4 +39,38 @@ function asset(string $path): string
     return $path . "?v=" . $version;
 }
 
+// Prev / page numbers / Next links, same markup as the sales and search pagers.
+// Links keep the current query string and only change ?page=. Empty when there is one page.
+function pagination(int $page, int $totalPages, string $anchor = ""): string
+{
+    if ($totalPages <= 1) {
+        return "";
+    }
+
+    $link = function ($label, int $target, bool $disabled = false, bool $current = false) use ($anchor) {
+        if ($disabled) {
+            return "<span class='page-btn disabled'>$label</span>";
+        }
+        $href = htmlspecialchars("?" . http_build_query(array_merge($_GET, ["page" => $target])) . $anchor, ENT_QUOTES);
+        return "<a class='page-btn" . ($current ? " current" : "") . "' href='$href'"
+            . ($current ? " aria-current='page'" : "") . ">$label</a>";
+    };
+
+    $pager = $link("&laquo; Prev", $page - 1, $page <= 1);
+
+    // First, last, and two either side of the current page, with … for the gaps
+    $last = 0;
+    for ($i = 1; $i <= $totalPages; $i++) {
+        if ($i === 1 || $i === $totalPages || abs($i - $page) <= 2) {
+            if ($last && $i - $last > 1) {
+                $pager .= "<span class='page-gap'>&hellip;</span>";
+            }
+            $pager .= $link($i, $i, false, $i === $page);
+            $last = $i;
+        }
+    }
+
+    return $pager . $link("Next &raquo;", $page + 1, $page >= $totalPages);
+}
+
 ?>

@@ -19,7 +19,10 @@
         $requestHeaders .= "Cookie: " . SESSION_COOKIE . "=" . $sessionToken . "\r\n";
     }
 
-    $url = rtrim($mainURL, "/") . "/api/audits/get";
+    $perPage = 20;
+    $page    = max(1, (int)($_GET['page'] ?? 1));
+
+    $url = rtrim($mainURL, "/") . "/api/audits/get?" . http_build_query(['page' => $page, 'per_page' => $perPage]);
 
     $options = [
         "http" => [
@@ -51,17 +54,27 @@
         exit;
     }
 
-    $audit = null;
+    $audit = [];
     if (is_array($result) && ($result["success"] ?? false) === true) {
         $audit = $result["audits"];
     } elseif ($error === "") {
         $error = $result["message"] ?? "Unable to load audit log data.";
     }
 
+    $total      = (int)($result['total'] ?? 0);
+    $page       = (int)($result['page'] ?? 1);
+    $totalPages = (int)($result['total_pages'] ?? 1);
+
+    $firstShown = $total > 0 ? ($page - 1) * $perPage + 1 : 0;
+    $lastShown  = $total > 0 ? $firstShown + count($audit) - 1 : 0;
+
 ?>
 <div id = "main">
     <?php include "manager.php"; ?>
     <h1 style = "text-align:center">Audit Log</h1>
+    <p class="result-count" style="text-align:center">
+        <?= $total > 0 ? "Showing $firstShown&ndash;$lastShown of $total" : "" ?>
+    </p>
     <div class="table-container" style = "display: flex; justify-content: center; align-items: center;">
         <table id="auditTable">
             <thead>
@@ -74,6 +87,10 @@
             </thead>
 
             <tbody>
+                <?php if (empty($audit)): ?>
+                    <tr><td colspan="4" style="text-align:center">No audits found.</td></tr>
+                <?php endif; ?>
+
                 <?php foreach ($audit as $row): ?>
 
                     <tr>
@@ -97,6 +114,7 @@
 
         </table>
     </div>
+    <div class="pagination" style="text-align:center; margin:16px 0;"><?= pagination($page, $totalPages) ?></div>
 </div>
 <?php
     include "includes/footer.php";

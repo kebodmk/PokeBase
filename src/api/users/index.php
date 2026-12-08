@@ -177,7 +177,8 @@ if ($routePart === 'logout') {
 
 /*
 ------------------------------------------------------------
-GET /api/users/list
+GET /api/users/list?page=&per_page=
+Paged like /api/transactions/get (20 per page by default, max 100).
 ------------------------------------------------------------
 */
 if ($routePart === 'list') {
@@ -187,11 +188,28 @@ if ($routePart === 'list') {
 
     requireRole([ROLE_MANAGER]);
 
-    $list_users_sql = 'SELECT user_id, email, first_name, last_name, role FROM users WHERE archived = 0 ORDER BY last_name, first_name';
+    $perPage = max(1, min(100, (int)($_GET['per_page'] ?? 20)));
+    $page = max(1, (int)($_GET['page'] ?? 1));
+
+    $countRows = PokeDatabase::getDataFromSQL('SELECT COUNT(*) AS total FROM users WHERE archived = 0');
+    $total = (int)($countRows[0]['total'] ?? 0);
+
+    $totalPages = max(1, (int)ceil($total / $perPage));
+    $page = min($page, $totalPages);   // past the end gives the last page
+
+    // user_id breaks ties so no one shows on two pages; ints, so safe to put in the SQL directly
+    $list_users_sql = 'SELECT user_id, email, first_name, last_name, role FROM users WHERE archived = 0 ORDER BY last_name, first_name, user_id'
+        . ' LIMIT ' . $perPage . ' OFFSET ' . (($page - 1) * $perPage);
+    $users = PokeDatabase::getDataFromSQL($list_users_sql);
 
     sendJson(200, [
-        'success' => true,
-        'users' => PokeDatabase::getDataFromSQL($list_users_sql),
+        'success'     => true,
+        'count'       => count($users),
+        'total'       => $total,
+        'page'        => $page,
+        'per_page'    => $perPage,
+        'total_pages' => $totalPages,
+        'users'       => $users,
     ]);
 }
 
@@ -230,7 +248,7 @@ if ($routePart === 'role') {
     PokeDatabase::executeSQL($audit_sql, [
         ':user_id' => $userInserting['user_id'] ?? "System",
         ':date' => date('Y-m-d'),
-        ':notes' => "User ID:{$userID}'s role updated to {$role} by manager.",
+        ':notes' => "User ID {$userId} role updated to {$role} by manager",
     ]);
 
     sendJson(200, [

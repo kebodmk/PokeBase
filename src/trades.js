@@ -500,7 +500,11 @@ function finishCard(card, values, source, cardId, photo = null) {
         refreshPage();
     });
 
-    card.replaceChildren(summary, priceRow, ...hidden, edit, remove);
+    const actions = document.createElement('div');
+    actions.className = 'card-actions';
+    actions.append(edit, remove);
+
+    card.replaceChildren(summary, priceRow, ...hidden, actions);
     card.classList.remove('editing');
     applySource(card, source);
 }

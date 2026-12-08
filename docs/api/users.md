@@ -28,9 +28,11 @@ Deletes the session in the `pokebase_session` cookie from `api_sessions` and cle
     Post -> HTTP 200
     Not Post -> HTTP 405
 
-## GET /api/users/list
+## GET /api/users/list?page=&per_page=
 
-Requires a Manager (send the `pokebase_session` cookie). Returns every user's `user_id`, `email`, `first_name`, `last_name` and `role`.
+Requires a Manager (send the `pokebase_session` cookie). Returns one page of users' `user_id`, `email`, `first_name`, `last_name` and `role`, sorted by last name. *page* defaults to 1 (past the end gives the last page), *per_page* defaults to 20 (max 100).
+
+Response: `users` plus `count`, `total`, `page`, `per_page`, `total_pages`.
 
     Get -> HTTP 200
     Not Get -> HTTP 405
