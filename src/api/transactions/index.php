@@ -168,7 +168,8 @@ if ($routePart === 'update') {
 
 /*
 ------------------------------------------------------------
-GET /api/transactions/get
+GET /api/transactions/get?name=&set=&set_num=&condition=&lang=&page=&per_page=
+Results are paged (20 per page by default, max 100).
 ------------------------------------------------------------
 */
 if ($routePart === 'get') {
@@ -187,15 +188,31 @@ if ($routePart === 'get') {
         }
     }
 
-    // Any search field present -> search; otherwise -> everything
-    $transaction = $filters
-        ? searchAllTransactions($filters)
-        : getAllTransactions();
+    // Not asking for pages -> everything, like before
+    if (!isset($_GET['page']) && !isset($_GET['per_page'])) {
+        sendJson(200, [
+            'success' => true,
+            'transaction' => getTransactions($filters),
+        ]);
+    }
+
+    $perPage = max(1, min(100, (int)($_GET['per_page'] ?? 20)));
+    $page = max(1, (int)($_GET['page'] ?? 1));
+
+    $total = countTransactions($filters);
+    $totalPages = max(1, (int)ceil($total / $perPage));
+    $page = min($page, $totalPages);   // past the end gives the last page
+    $offset = ($page - 1) * $perPage;
 
     sendJson(200, [
-        'success' => true,
-        'transaction' => $transaction,
-    ]);
+        'success'     => true,
+        'count'       => 0,            // replaced below
+        'total'       => $total,
+        'page'        => $page,
+        'per_page'    => $perPage,
+        'total_pages' => $totalPages,
+        'transaction' => $rows = getTransactions($filters, $perPage, $offset),
+    ] + ['count' => count($rows)]);
 }
 
 /*
@@ -310,30 +327,15 @@ function getTransactionWithCards(int $transId): ?array
     return $transaction;
 }
 
-function getAllTransactions(): array
-{
-    $sql = 'SELECT t.trans_id, t.`date`, t.user_id, t.sold_for,
-        COUNT(e.exchange_id) AS card_count,
-        COALESCE(GROUP_CONCAT(c.`name` ORDER BY e.exchange_id SEPARATOR ", "), "") AS card_names,
-        COALESCE(SUM(c.price), 0) AS total_card_value,
-        COALESCE(SUM(e.recieved), 0) AS received_count
-    FROM transactions t
-    LEFT JOIN exchanged_cards e ON e.trans_id = t.trans_id
-    LEFT JOIN cards c ON c.card_id = e.card_id
-    GROUP BY t.trans_id, t.`date`, t.user_id, t.sold_for
-    ORDER BY t.trans_id';
-
-    return PokeDatabase::getDataFromSQL($sql, []);
-}
-
-function searchAllTransactions(array $filters): array
+// Builds the card-search conditions (matched against any card in the transaction)
+function buildTransactionFilters(array $filters): array
 {
     $params = [];
     $conditions = [];
 
     if (!empty($filters['name'])) {
         $conditions[] = 'fc.`name` LIKE :name';
-        $params[':name'] = '%' . $filters['name'] . '%';
+        $params[':name'] = '%' . addcslashes($filters['name'], '%_\\') . '%';
     }
     if (!empty($filters['set'])) {
         $conditions[] = 'fc.`set` = :set';
@@ -356,27 +358,50 @@ function searchAllTransactions(array $filters): array
         $params[':lang'] = $filters['lang'];
     }
 
-    // No usable filters: fall back to the full list
-    if (!$conditions) {
-        return getAllTransactions();
+    $where = '';
+    if ($conditions) {
+        $where = ' WHERE EXISTS (
+            SELECT 1
+            FROM exchanged_cards fe
+            JOIN cards fc ON fc.card_id = fe.card_id
+            WHERE fe.trans_id = t.trans_id
+            AND ' . implode(' AND ', $conditions) . '
+        )';
     }
+
+    return [$where, $params];
+}
+
+function countTransactions(array $filters = []): int
+{
+    [$where, $params] = buildTransactionFilters($filters);
+
+    $rows = PokeDatabase::getDataFromSQL('SELECT COUNT(*) AS total FROM transactions t' . $where, $params);
+
+    return (int)($rows[0]['total'] ?? 0);
+}
+
+// All matching transactions, or one page of them when $limit is given. Newest first.
+function getTransactions(array $filters = [], ?int $limit = null, int $offset = 0): array
+{
+    [$where, $params] = buildTransactionFilters($filters);
 
     $sql = 'SELECT t.trans_id, t.`date`, t.user_id, t.sold_for,
         COUNT(e.exchange_id) AS card_count,
+        COALESCE(GROUP_CONCAT(c.`name` ORDER BY e.exchange_id SEPARATOR ", "), "") AS card_names,
         COALESCE(SUM(c.price), 0) AS total_card_value,
         COALESCE(SUM(e.recieved), 0) AS received_count
     FROM transactions t
     LEFT JOIN exchanged_cards e ON e.trans_id = t.trans_id
-    LEFT JOIN cards c ON c.card_id = e.card_id
-    WHERE EXISTS (
-        SELECT 1
-        FROM exchanged_cards fe
-        JOIN cards fc ON fc.card_id = fe.card_id
-        WHERE fe.trans_id = t.trans_id
-        AND ' . implode(' AND ', $conditions) . '
-    )
+    LEFT JOIN cards c ON c.card_id = e.card_id'
+        . $where . '
     GROUP BY t.trans_id, t.`date`, t.user_id, t.sold_for
-    ORDER BY t.trans_id';
+    ORDER BY t.trans_id DESC';
+
+    if ($limit !== null) {
+        // ints, so safe to put in the SQL directly
+        $sql .= ' LIMIT ' . (int)$limit . ' OFFSET ' . (int)$offset;
+    }
 
     return PokeDatabase::getDataFromSQL($sql, $params);
 }

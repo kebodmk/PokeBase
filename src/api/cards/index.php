@@ -21,13 +21,35 @@ $subResource = $cardsIndex !== false ? ($parts[$cardsIndex + 2] ?? null) : null;
 
 /*
 ------------------------------------------------------------
-GET /api/cards/search?card_id=&name=&set=&set_num=&lang=&condition=&printing=&grade=&price_date=&price_min=&price_max=
+GET /api/cards/search?card_id=&name=&set=&set_num=&set_num_contains=&lang=&condition=&printing=&grade=&price_date=&price_min=&price_max=&in_inventory=&dedupe=&page=&per_page=
+GET /api/cards/search?options=1&in_inventory=1   (distinct sets and printings for the filter dropdowns)
 ------------------------------------------------------------
 */
 
 if ($routePart === 'search') {
     if ($method !== 'GET') {
         sendJson(405, ['success' => false, 'message' => 'Method not allowed.']);
+    }
+
+    // In inventory = the card was received (an exchanged_cards row with recieved <> 0)
+    // and has not gone out (no exchanged_cards row with recieved = 0)
+    $inventorySql = function (string $alias): string {
+        return "EXISTS (SELECT 1 FROM exchanged_cards e WHERE e.card_id = $alias.card_id AND e.recieved <> 0)
+                AND NOT EXISTS (SELECT 1 FROM exchanged_cards e WHERE e.card_id = $alias.card_id AND e.recieved = 0)";
+    };
+    $inInventory = ($_GET['in_inventory'] ?? '') === '1';
+
+    // Distinct values for the Set / Print dropdowns (they can't be built from one page of cards)
+    if (($_GET['options'] ?? '') === '1') {
+        $where = $inInventory ? ' WHERE ' . $inventorySql('cards') : '';
+        $sets = PokeDatabase::getDataFromSQL("SELECT DISTINCT `set` FROM cards$where ORDER BY `set`", []);
+        $printings = PokeDatabase::getDataFromSQL("SELECT DISTINCT printing FROM cards$where ORDER BY printing", []);
+
+        sendJson(200, [
+            'success'   => true,
+            'sets'      => array_values(array_filter(array_column($sets, 'set'), 'strlen')),
+            'printings' => array_values(array_filter(array_column($printings, 'printing'), 'strlen')),
+        ]);
     }
 
     // name is a partial match, the other text columns are exact matches
@@ -39,6 +61,13 @@ if ($routePart === 'search') {
     if ($name !== '') {
         $conditions[] = '`name` LIKE :name';
         $search_params[':name'] = '%' . addcslashes($name, '%_\\') . '%';
+    }
+
+    // Partial set number match (the inventory search box); set_num itself stays an exact match
+    $setNumContains = trim((string)($_GET['set_num_contains'] ?? ''));
+    if ($setNumContains !== '') {
+        $conditions[] = '`set_num` LIKE :set_num_contains';
+        $search_params[':set_num_contains'] = '%' . addcslashes($setNumContains, '%_\\') . '%';
     }
 
     foreach ($exactColumns as $column) {
@@ -70,25 +99,53 @@ if ($routePart === 'search') {
         }
     }
 
-    // In inventory = the card was received (an exchanged_cards row with recieved <> 0)
-    // and has not gone out (no exchanged_cards row with recieved = 0)
-    if (($_GET['in_inventory'] ?? '') === '1') {
-        $conditions[] = 'EXISTS (SELECT 1 FROM exchanged_cards e WHERE e.card_id = cards.card_id AND e.recieved <> 0)';
-        $conditions[] = 'NOT EXISTS (SELECT 1 FROM exchanged_cards e WHERE e.card_id = cards.card_id AND e.recieved = 0)';
+    if ($inInventory) {
+        $conditions[] = $inventorySql('cards');
+
+        // One row per name/set number/set/printing/condition, keeping the lowest card_id
+        // that is in inventory (this is done here so page counts are correct)
+        if (($_GET['dedupe'] ?? '') === '1') {
+            $conditions[] = 'NOT EXISTS (
+                SELECT 1 FROM cards d
+                WHERE d.`name` = cards.`name`
+                  AND d.set_num <=> cards.set_num
+                  AND d.`set` <=> cards.`set`
+                  AND d.printing <=> cards.printing
+                  AND d.`condition` <=> cards.`condition`
+                  AND d.card_id < cards.card_id
+                  AND ' . $inventorySql('d') . '
+            )';
+        }
     }
 
-    $search_sql = 'SELECT ' . CARD_SELECT_COLUMNS . ' FROM cards';
-    if (count($conditions) > 0) {
-        $search_sql .= ' WHERE ' . implode(' AND ', $conditions);
-    }
-    $search_sql .= ' ORDER BY `name`, card_id';
+    $whereSql = count($conditions) > 0 ? ' WHERE ' . implode(' AND ', $conditions) : '';
+
+    // Pagination: 20 per page by default, capped at 100
+    $perPage = (int)($_GET['per_page'] ?? 20);
+    $perPage = max(1, min(100, $perPage));
+    $page = max(1, (int)($_GET['page'] ?? 1));
+
+    $countRows = PokeDatabase::getDataFromSQL('SELECT COUNT(*) AS total FROM cards' . $whereSql, $search_params);
+    $total = (int)($countRows[0]['total'] ?? 0);
+    $totalPages = max(1, (int)ceil($total / $perPage));
+    $page = min($page, $totalPages);          // asking for a page past the end gives the last page
+    $offset = ($page - 1) * $perPage;
+
+    // LIMIT/OFFSET are cast to ints above, so they are safe to put in the SQL directly
+    $search_sql = 'SELECT ' . CARD_SELECT_COLUMNS . ' FROM cards' . $whereSql
+                . ' ORDER BY `name`, card_id'
+                . " LIMIT $perPage OFFSET $offset";
 
     $cards = PokeDatabase::getDataFromSQL($search_sql, $search_params);
 
     sendJson(200, [
-        'success' => true,
-        'count' => count($cards),
-        'cards' => $cards,
+        'success'     => true,
+        'count'       => count($cards),   // cards on this page
+        'total'       => $total,          // cards matching across all pages
+        'page'        => $page,
+        'per_page'    => $perPage,
+        'total_pages' => $totalPages,
+        'cards'       => $cards,
     ]);
 }
 

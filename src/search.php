@@ -2,38 +2,38 @@
     require_once __DIR__ . "/includes/config.php";
     require_once __DIR__ . "/includes/functions.php";
 
-    $cardDataURL = $mainURL."/api/cards/search?in_inventory=1";
-    $cardResponse  = getJSONFromURL($cardDataURL);
-    $cards = $cardResponse["cards"];
-
-    // Grab what's in the search bar
+    // Only runs for search requests from search.js; inventory.php just includes this file
     if (isset($_GET['query'])) {
         $search_string     = trim($_GET['query']);
         $search_set_string = trim($_GET['set_num'] ?? '');
         $selected_Set      = trim($_GET['set'] ?? '');
         $selected_Print    = trim($_GET['printing'] ?? '');
+        $page              = max(1, (int)($_GET['page'] ?? 1));
 
         $h = function ($value) {
             return htmlspecialchars((string)($value ?? ''), ENT_QUOTES);
         };
 
-        $displayedCards = [];
+        // The API does the filtering and paging now (20 cards per page)
+        $apiParams = [
+            'in_inventory'      => 1,
+            'dedupe'            => 1,
+            'name'              => $search_string,
+            'set_num_contains'  => $search_set_string,
+            'set'               => $selected_Set,
+            'printing'          => $selected_Print,
+            'page'              => $page,
+            'per_page'          => 20,
+        ];
+        $cardResponse = getJSONFromURL($mainURL . "/api/cards/search?" . http_build_query($apiParams));
+
+        $cards      = $cardResponse["cards"] ?? [];
+        $total      = (int)($cardResponse["total"] ?? 0);
+        $page       = (int)($cardResponse["page"] ?? 1);
+        $totalPages = (int)($cardResponse["total_pages"] ?? 1);
+
         $rows = "";
-
         foreach ($cards as $card) {
-            $matchesName   = $search_string === '' || stripos($card["name"], $search_string) !== false;
-            $matchesSetNum = $search_set_string === '' || stripos($card["set_num"], $search_set_string) !== false;
-            $matchesSet    = $selected_Set === ''   || strcasecmp($card["set"], $selected_Set) === 0;
-            $matchesPrint  = $selected_Print === '' || strcasecmp($card["printing"], $selected_Print) === 0;
-
-            // One entry per card/set/printing/condition combination
-            $key = $card["name"] . '|' . $card["set_num"] . '|' . $card["set"] . '|' . $card["printing"] . '|' . $card["condition"];
-
-            if (!($matchesName && $matchesSetNum && $matchesSet && $matchesPrint) || isset($displayedCards[$key])) {
-                continue;
-            }
-            $displayedCards[$key] = true;
-
             // Same address the card page builds: site address + stored path
             $imageHtml = "<span class='result-thumb result-thumb-empty'>No image</span>";
             if (!empty($card["image_url"])) {
@@ -65,20 +65,53 @@
         }
 
         if ($rows === "") {
-            echo "<p class='no-results'>No cards found.</p>";
-        } else {
-            echo "<div class='table-container'>
-                <table id='results-table'>
-                    <thead>
-                        <tr>
-                            <th></th><th>Name</th><th>Set</th><th>No.</th>
-                            <th>Language</th><th>Condition</th><th>Printing</th><th>Price</th>
-                        </tr>
-                    </thead>
-                    <tbody>$rows</tbody>
-                </table>
-            </div>";
+            echo "<p class='no-results'> There are no entries in stock.</p>";
+            exit;
         }
+
+        // Page buttons: Prev, 1 ... (current-2 .. current+2) ... last, Next
+        $pager = "";
+        if ($totalPages > 1) {
+            $btn = function ($label, $target, $disabled = false, $current = false) {
+                $class = 'page-btn' . ($current ? ' current' : '');
+                return "<button type='button' class='$class' data-page='$target'"
+                     . ($disabled ? " disabled" : "")
+                     . ($current ? " aria-current='page'" : "")
+                     . ">$label</button>";
+            };
+
+            $pager .= $btn("&laquo; Prev", $page - 1, $page <= 1);
+
+            $last = 0;
+            for ($i = 1; $i <= $totalPages; $i++) {
+                if ($i === 1 || $i === $totalPages || abs($i - $page) <= 2) {
+                    if ($last && $i - $last > 1) {
+                        $pager .= "<span class='page-gap'>&hellip;</span>";
+                    }
+                    $pager .= $btn($i, $i, false, $i === $page);
+                    $last = $i;
+                }
+            }
+
+            $pager .= $btn("Next &raquo;", $page + 1, $page >= $totalPages);
+        }
+
+        $first = ($page - 1) * 20 + 1;
+        $lastShown = $first + count($cards) - 1;
+
+        echo "<div class='table-container' data-total='$total'>
+            <p class='result-count'>Showing $first&ndash;$lastShown of $total</p>
+            <table id='results-table'>
+                <thead>
+                    <tr>
+                        <th></th><th>Name</th><th>Set</th><th>No.</th>
+                        <th>Language</th><th>Condition</th><th>Printing</th><th>Price</th>
+                    </tr>
+                </thead>
+                <tbody>$rows</tbody>
+            </table>
+            <div class='pagination' style='text-align:center; margin:16px 0;'>$pager</div>
+        </div>";
         exit;
     }
 ?>

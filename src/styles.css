@@ -480,6 +480,20 @@ header {
     transform: none;
     background: var(--volt-tint);
 }
+.no-results {
+     margin: 24px auto;
+        padding: 20px 24px;
+        max-width: 600px;
+        text-align: center;
+        background: #fff4f4;
+        color: #9b1c1c;
+        border: 2px solid #e53e3e;
+        border-left: 8px solid #e53e3e;
+        border-radius: 8px;
+        font-size: 1.25rem;
+        font-weight: bold;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
 
 /* Price row + errors */
 .card-price {
@@ -735,6 +749,12 @@ header {
     margin-top: 1rem;
     color: var(--ink-soft);
 }
+
+.pagination .page-btn { margin: 0 2px; padding: 6px 12px; cursor: pointer; }
+.pagination .page-btn.current { font-weight: bold; background: #333; color: #fff; }
+.pagination .page-btn:disabled { opacity: 0.4; cursor: default; }
+.page-gap { margin: 0 4px; }
+.result-count { margin: 8px 0; }
 
 /* ---------- Tables (users, transactions) ---------- */
 #users-form {

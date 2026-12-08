@@ -70,10 +70,52 @@
         }
     }
 
-    $transDataUrl = $mainURL . "/api/transactions/get"
-        . ($filters ? '?' . http_build_query($filters) : '');
+    $perPage = 20;
+    $page    = max(1, (int)($_GET['page'] ?? 1));
+
+    $transDataUrl = $mainURL . "/api/transactions/get?"
+        . http_build_query($filters + ['page' => $page, 'per_page' => $perPage]);
     $transResponse = getJSONFromURL($transDataUrl);
+
     $transaction = $transResponse['transaction'] ?? [];
+    $total       = (int)($transResponse['total'] ?? 0);
+    $page        = (int)($transResponse['page'] ?? 1);
+    $totalPages  = (int)($transResponse['total_pages'] ?? 1);
+
+    // Link to another page of the same search (keeps date, total_value and the card filters)
+    $pageUrl = function (int $p) {
+        return htmlspecialchars('?' . http_build_query(array_merge($_GET, ['page' => $p])) . '#transactions', ENT_QUOTES);
+    };
+
+    // Pages
+    $pager = "";
+    if ($totalPages > 1) {
+        $link = function ($label, $target, $disabled = false, $current = false) use ($pageUrl) {
+            if ($disabled) {
+                return "<span class='page-btn disabled'>$label</span>";
+            }
+            return "<a class='page-btn" . ($current ? " current" : "") . "' href='" . $pageUrl($target) . "'"
+                . ($current ? " aria-current='page'" : "") . ">$label</a>";
+        };
+
+        $pager .= $link("&laquo; Prev", $page - 1, $page <= 1);
+
+        $last = 0;
+        for ($i = 1; $i <= $totalPages; $i++) {
+            if ($i === 1 || $i === $totalPages || abs($i - $page) <= 2) {
+                if ($last && $i - $last > 1) {
+                    $pager .= "<span class='page-gap'>&hellip;</span>";
+                }
+                $pager .= $link($i, $i, false, $i === $page);
+                $last = $i;
+            }
+        }
+
+        $pager .= $link("Next &raquo;", $page + 1, $page >= $totalPages);
+    }
+
+    $firstShown = $total > 0 ? ($page - 1) * $perPage + 1 : 0;
+    $lastShown  = $total > 0 ? $firstShown + count($transaction) - 1 : 0;
     
 
     $date      = trim($_GET['date'] ?? date('Y-m-d'));
@@ -131,7 +173,7 @@
     <!-- temporary button to update rows for inventory_tracker -->
     <button id="updateInventoryBtn">Update Inventory</button>
     
-    <h2 style="text-align:center">Recent Transactions</h2>
+    <h2 id = "transactions" style="text-align:center">Recent Transactions</h2>
 
     <!-- Card search, just above the table -->
     <form method="get" id="searchForm">
@@ -160,6 +202,10 @@
         </div>
     </form>
 
+    <p class="result-count" style="text-align:center">
+        <?= $total > 0 ? "Showing $firstShown&ndash;$lastShown of $total" : "" ?>
+    </p>
+
     <div class="table-container">
         <table id="transactionTable">
             <thead>
@@ -175,37 +221,26 @@
             </thead>
 
             <tbody>
+                <?php if (empty($transaction)): ?>
+                    <tr><td colspan="7" style="text-align:center">No transactions found.</td></tr>
+                <?php endif; ?>
+
                 <?php foreach ($transaction as $row): ?>
-
                     <tr>
-                        <td>
-                            <?= htmlspecialchars($row['trans_id']) ?>
-                        </td>
-                        <td>
-                            <?= htmlspecialchars($row['date']) ?>
-                        </td>
-                        <td>
-                            <?= htmlspecialchars($row['user_id']) ?>
-                        </td>
-                        <td class="card-names">
-                            <?= htmlspecialchars($row['card_names']) ?>
-                        </td>
-                        <td>
-                            <?= htmlspecialchars($row['total_card_value']) ?>
-                        </td>
-                        <td>
-                            <?= htmlspecialchars($row['received_count']) ?>
-                        </td>
-                        <td>
-                            <?= htmlspecialchars($row['sold_for']) ?>
-                        </td>
+                        <td><?= htmlspecialchars($row['trans_id']) ?></td>
+                        <td><?= htmlspecialchars($row['date']) ?></td>
+                        <td><?= htmlspecialchars($row['user_id']) ?></td>
+                        <td class="card-names"><?= htmlspecialchars($row['card_names'] ?? '') ?></td>
+                        <td><?= htmlspecialchars($row['total_card_value']) ?></td>
+                        <td><?= htmlspecialchars($row['received_count']) ?></td>
+                        <td><?= htmlspecialchars($row['sold_for'] ?? '') ?></td>
                     </tr>
-
                 <?php endforeach; ?>
-
             </tbody>
-
         </table>
+    </div>
+
+<div class="pagination" style="text-align:center; margin:16px 0;"><?= $pager ?></div>
     </div>
     
 </div>

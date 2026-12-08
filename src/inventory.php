@@ -4,6 +4,12 @@
     include "includes/header.php";
     include "navigation.php";
     include "search.php";
+
+    // Distinct sets and printings for the dropdowns (the page only loads 20 cards at a time,
+    // so these can't be built from the search results)
+    $options   = getJSONFromURL($mainURL . "/api/cards/search?options=1&in_inventory=1");
+    $setList   = $options["sets"] ?? [];
+    $printList = $options["printings"] ?? [];
 ?>
 <script src="<?= asset('search.js') ?>" defer></script>
 <div id="main">
@@ -41,34 +47,16 @@
         <!-- FILTERS -->
         <select id="sets-select" class="Filters" style="flex: 1; min-width: 50px; text-align:center;">
             <option value="">Select a Set</option>
-            <?php
-            if (!empty($cards)) {
-                $displayedSets = [];
-                foreach ($cards as $card) {
-                    if (!isset($displayedSets[$card["set"]])) {
-                        $displayedSets[$card["set"]] = true;
-                        $setValue = htmlspecialchars($card['set']);
-                        echo "<option value=\"{$setValue}\">{$setValue}</option>";
-                    }
-                }
-            }
-            ?>
+            <?php foreach ($setList as $set): $v = htmlspecialchars($set, ENT_QUOTES); ?>
+                <option value="<?= $v ?>"><?= $v ?></option>
+            <?php endforeach; ?>
         </select>
 
         <select id="prints-select" class="Filters" style="flex: 1; min-width: 50px; text-align:center;">
             <option value="">Select a Print</option>
-            <?php
-            if (!empty($cards)) {
-                $displayedPrints = [];
-                foreach ($cards as $card) {
-                    if (!isset($displayedPrints[$card["printing"]])) {
-                        $displayedPrints[$card["printing"]] = true;
-                        $printValue = htmlspecialchars($card['printing']);
-                        echo "<option value=\"{$printValue}\">{$printValue}</option>";
-                    }
-                }
-            }
-            ?>
+            <?php foreach ($printList as $print): $v = htmlspecialchars($print, ENT_QUOTES); ?>
+                <option value="<?= $v ?>"><?= $v ?></option>
+            <?php endforeach; ?>
         </select>
 
         <div id="results"></div>
@@ -91,9 +79,11 @@
         try {
             // Look at every card in the table with this name and set number. The upload matches on
             // them exactly, so the values come from the database, not from the scan.
+            // per_page=100 because the search endpoint now returns 20 cards per page by default.
             const lookup = await fetch(
                 "api/cards/search?name=" + encodeURIComponent(name)
-                    + "&set_num=" + encodeURIComponent(setNum),
+                    + "&set_num=" + encodeURIComponent(setNum)
+                    + "&per_page=100",
                 { credentials: "same-origin" }
             );
             const found = await readJson(lookup);
@@ -208,12 +198,16 @@
                     return "No card in inventory matches that. Retake the picture, or edit the fields.";
                 }
 
-                // Are all the results the same card (same name and set number, maybe different
-                // conditions or printings)? Then the photo belongs on all of them.
+                // Total matches across all pages (the results table reports it)
+                const total = parseInt(
+                    document.querySelector("#results [data-total]")?.dataset.total ?? items.length, 10
+                );
+
+                // Are all the results the same card? Then the photo belongs on all of them.
                 const identities = new Set(
                     items.map(item => JSON.stringify([item.dataset.name, item.dataset.setNum]))
                 );
-                const sameCard = identities.size === 1;
+                const sameCard = total === items.length && identities.size === 1;
 
                 let saved = 0;
                 if (sameCard) {
@@ -231,14 +225,14 @@
                     saved = result.saved;
                 }
 
-                if (items.length === 1) {
+                if (items.length === 1 && total === 1) {
                     window.location.href = items[0].querySelector("a").href;
                     return "One match found. Opening it…";
                 }
 
                 scanDetails.open = false;   // make room for the results
 
-                return items.length + (sameCard ? " matches (the same card). " : " matches. ")
+                return total + (sameCard ? " matches (the same card). " : " matches. ")
                     + (saved > 0 ? "Photo saved to " + saved + " card(s). " : "")
                     + "Pick one below.";
             }
