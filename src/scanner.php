@@ -53,5 +53,5 @@ if (strcasecmp(basename($_SERVER['SCRIPT_FILENAME'] ?? ''), basename(__FILE__)) 
         </button>
     </div>
 
-    <script src="scanner.js" defer></script>
+<script src="<?= asset('scanner.js') ?>" defer></script>
 <?php endif ?>

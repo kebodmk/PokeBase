@@ -18,9 +18,6 @@
 ?>
 <div id = "main">
     <div id = "trades">
-        <div id = "trades-top">
-            <button type = "button" id = "update-prices" disabled title = "Add a card to update prices">Update Prices</button>
-        </div>
         <form id = "trade-form" action = "processes/complete_trade.php" method = "POST">
             <div id = "trade-grid">
                 <section class = "trade-column" data-recieved = "1">
@@ -109,7 +106,7 @@
 <div id = "scanner-holder" hidden>
     <?php include __DIR__ . "/scanner.php"; ?>
 </div>
-<script src = "trades.js" defer></script>
+<script src="<?= asset('trades.js') ?>" defer></script>
 <?php
     include "includes/footer.php";
 ?>

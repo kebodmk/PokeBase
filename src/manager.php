@@ -9,7 +9,7 @@
     // $isManager is set by navigation.php; employees can view audits/sales but not these options
     if (!empty($isManager)):
 ?>
-<script src="managerNavigation.js"></script>
+<script src="<?= asset('managerNavigation.js') ?>" defer></script>
 <div id="managerButtons">
     <button id="audit_log">Audit Log</button>
     <button id="sales_hist">Sales History</button>

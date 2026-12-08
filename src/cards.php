@@ -3,10 +3,10 @@
 require_once __DIR__ . "/includes/config.php";
 require_once __DIR__ . "/includes/PokeDatabase.php";
 require_once __DIR__ . "/includes/trade_options.php";
+require_once __DIR__ . "/includes/functions.php";
 
 include "includes/header.php";
 include "navigation.php";
-include "includes/functions.php";
 
 $isManager = $isLoggedIn && strtolower(trim($sessionUser["role"])) === ROLE_MANAGER;
 
@@ -267,4 +267,4 @@ $h = function ($value): string {
     </div>
   </form>
 </div>
-<script src="cardUpdate.js?v=<?= (int)@filemtime(__DIR__ . "/cardUpdate.js") ?>"></script>
+<script src="<?= asset('cardUpdate.js') ?>" defer></script>

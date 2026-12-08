@@ -5,11 +5,11 @@
     include "navigation.php";
     include "search.php";
 ?>
-<script src="search.js" defer></script>
+<script src="<?= asset('search.js') ?>" defer></script>
 <div id="main">
     <div class="topnav" style="text-align:center">
         <h2>Search Cards in Inventory</h2>
-
+        <?php if ($isManager): ?>
         <div class="just-tcg-container" style="text-align:center">
             <button type="button" onclick="window.location.href='tcg.php'">Add a Card</button>
             <button id="update-inventory" type="button" onclick="updateInventory()">
@@ -17,6 +17,7 @@
             </button>
             <p id="update-status"></p>
         </div>
+        <?php endif; ?>
         <br><br>
 
         <?php if ($isManager or $isEmployee): ?>
@@ -134,7 +135,7 @@
             return { error: error.message, saved: 0 };
         }
     }
-
+    <?php if ($isManager): ?>
     async function updateInventory() {
         const button = document.getElementById("update-inventory");
         const status = document.getElementById("update-status");
@@ -178,6 +179,7 @@
             button.textContent = "Update Inventory";
         }
     }
+    <?php endif; ?>
 
     document.addEventListener("DOMContentLoaded", () => {
         const scanDetails = document.getElementById("scan-details");

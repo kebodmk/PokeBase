@@ -1,6 +1,6 @@
 <?php
     require_once __DIR__ . "/includes/config.php";
-    include "includes/functions.php";
+    require_once __DIR__ . "/includes/functions.php";
 
     $cardDataURL = $mainURL."/api/cards/search?in_inventory=1";
     $cardResponse  = getJSONFromURL($cardDataURL);

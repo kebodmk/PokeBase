@@ -99,7 +99,7 @@ include "navigation.php";
         </table>
         <input type = "submit" id = "save-roles" value = "Save" disabled>
     </form>
-    <script src="users.js" defer></script>
+    <script src="<?= asset('users.js') ?>" defer></script>
     <?php endif; ?>
 </div>
 <?php

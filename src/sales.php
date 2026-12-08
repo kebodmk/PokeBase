@@ -2,10 +2,10 @@
     require_once __DIR__ . "/includes/auth_cookie.php";
     requirePageRole([ROLE_MANAGER, ROLE_EMPLOYEE]);
 
+    require_once __DIR__ . "/includes/config.php";
     include "includes/header.php";
     include "navigation.php";
-    include "includes/functions.php";
-    require_once __DIR__ . "/includes/config.php";
+    require_once __DIR__ . "/includes/functions.php";
 
     // Show each message once
     $flash = takeFlash();

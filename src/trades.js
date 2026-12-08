@@ -1,7 +1,6 @@
 const form = document.getElementById('trade-form');
 const template = document.getElementById('card-template');
 const completeButton = document.getElementById('complete-transaction');
-const updatePricesButton = document.getElementById('update-prices');
 const tradeStatus = document.getElementById('trade-status');
 const cardsOnly = form.elements.cards_only;
 const moneyInputs = [form.elements.incoming_money, form.elements.outgoing_money];
@@ -91,29 +90,9 @@ function isPriceStale(card) {
     return Date.now() - Number(card.dataset.pricedAt) >= DAY_MS;
 }
 
-// Enables sync buttons and Update Prices only for prices at least 24 hours old
-function refreshPriceControls() {
-    const cards = completedCards();
-    const busy = pendingPriceRequests > 0;
-
-    cards.forEach(card => {
-        const button = card.querySelector('.sync-price');
-        const stale = isPriceStale(card);
-        button.disabled = busy || !stale;
-        button.title = stale ? 'Fetch the current price from JustTCG' : 'Price synced within 24 hours';
-    });
-
-    const anyStale = cards.some(isPriceStale);
-    updatePricesButton.disabled = busy || !anyStale;
-    updatePricesButton.title = cards.length === 0 ? 'Add a card to update prices'
-        : anyStale ? 'Fetch current JustTCG prices for cards priced over 24 hours ago'
-        : 'All prices synced within 24 hours';
-}
-
 function refreshPage() {
     updateCompleteButton();
     updateTotals();
-    refreshPriceControls();
 }
 
 async function readJson(response) {
@@ -792,27 +771,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-// Syncs every card priced over 24 hours ago, one request at a time
-updatePricesButton.addEventListener('click', async () => {
-    const staleCards = completedCards().filter(isPriceStale);
-    const errors = [];
-
-    showStatus('', `Updating ${staleCards.length} price(s)...`);
-    for (const card of staleCards) {
-        const error = await syncCardPrice(card);
-        if (error !== null) {
-            errors.push(`${cardState.get(card).values.name}: ${error}`);
-        }
-    }
-
-    const updated = staleCards.length - errors.length;
-    if (errors.length > 0) {
-        showStatus('gerror', [`Updated ${updated} of ${staleCards.length} price(s). Could not update:`, ...errors].join('\n'));
-    } else {
-        showStatus('gmessage', `Updated ${updated} price(s).`);
-    }
-});
-
 moneyInputs.forEach(input => input.addEventListener('input', () => {
     updateMoney();
     updateTotals();
@@ -875,9 +833,6 @@ form.addEventListener('submit', async event => {
         refreshPage();
     }
 });
-
-// A price pulled while the page is open can pass 24 hours old, so recheck every minute
-setInterval(refreshPriceControls, 60 * 1000);
 
 updateMoney();
 refreshPage();

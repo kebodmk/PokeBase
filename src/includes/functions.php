@@ -29,4 +29,14 @@ function getJSONFromURL($url){
     return $response;
 }
 
+//For server since Hostinger wants to annoy me
+// Returns a file's path with its last-modified time appended, so a changed file is never served from cache
+function asset(string $path): string
+{
+    $file = dirname(__DIR__) . "/" . ltrim($path, "/");
+    $version = is_file($file) ? filemtime($file) : 0;
+
+    return $path . "?v=" . $version;
+}
+
 ?>
