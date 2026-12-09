@@ -9,7 +9,7 @@ Card helpers shared by /api/cards and /api/transactions
 const CARD_REQUIRED_TEXT_FIELDS = ['name', 'set', 'set_num', 'lang'];
 const CARD_OPTIONAL_TEXT_FIELDS = ['condition', 'printing', 'grade'];
 const CARD_JUSTTCG_FIELDS = ['justtcg_card_id', 'justtcg_variant_id'];
-const CARD_JUSTTCG_ID_MAX_LENGTH = 50;
+const CARD_JUSTTCG_ID_MAX_LENGTH = 100;
 const CARD_TEXT_MAX_LENGTH = 45;
 
 const CARD_SELECT_COLUMNS = 'justtcg_card_id, justtcg_variant_id, card_id, `name`, `set`, set_num, lang, price, price_date, `condition`, printing, grade, image_url';

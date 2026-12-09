@@ -143,6 +143,7 @@ async function fetchTcgPrice(values) {
 
     return {
         price: result.price === null ? null : Number(result.price),
+        variantId: result.variant_id ?? null,
         priceDate: result.price_date,
         fromApi: true,
         matched: result.matched,
@@ -257,16 +258,20 @@ async function resolveFromTcg(card, values) {
         }
     }
 
-    // tcg_name keeps JustTCG's name when it differs, e.g. "Dustox (8 Delta)", so syncing finds the same card
+    // tcg_name keeps JustTCG's name when it differs, e.g. "Dustox (8 Delta)", so syncing finds the same card.
     applyChoice(card, values, {
         set: pick.card.set,
         printing: pick.printing,
         ...(graded ? {} : { condition: pick.condition }),
         tcg_name: pick.card.name.toLowerCase() === values.name.toLowerCase() ? '' : pick.card.name,
+        justtcg_card_id: pick.card.id ?? '',
+        justtcg_variant_id: graded ? '' : pick.id ?? '',
     });
 
     if (graded) {
-        return fetchTcgPrice(values);
+        const source = await fetchTcgPrice(values);
+        values.justtcg_variant_id = source.variantId ?? '';
+        return source;
     }
     return {
         price: pick.price,

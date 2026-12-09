@@ -142,6 +142,8 @@ foreach ($tradeCards as [$label, $card]) {
         'condition' => $graded ? null : $card['condition'],
         'printing' => $card['printing'],
         'grade' => $grade,
+        'justtcg_card_id' => $card['justtcg_card_id'] ?? null,
+        'justtcg_variant_id' => $card['justtcg_variant_id'] ?? null,
     ];
 
     // JustTCG already confirmed this card exists, so no database lookup is needed.

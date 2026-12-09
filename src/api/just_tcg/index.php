@@ -541,6 +541,7 @@ function firstTradePrice(array $cards)
 
             return [
                 'price' => round($price, 2),
+                'variant_id' => isset($variant['id']) ? (string) $variant['id'] : null,
                 'matched' => ($variant['type'] ?? '') === 'graded'
                     ? ($variant['grading']['canonical'] ?? 'Graded')
                     : trim(($variant['condition'] ?? '') . ' ' . ($variant['printing'] ?? '')),
@@ -548,7 +549,7 @@ function firstTradePrice(array $cards)
         }
     }
 
-    return ['price' => null, 'matched' => null];
+    return ['price' => null, 'variant_id' => null, 'matched' => null];
 }
 
 // ------------------------------------------------------------
@@ -952,6 +953,7 @@ if ($routePart === 'trade_price') {
     sendJson([
         'success' => true,
         'price' => $pick['price'],
+        'variant_id' => $pick['variant_id'],
         'price_date' => date('Y-m-d'),
         'matched' => $pick['matched'],
         'grading_company' => $graded ? TRADE_DEFAULT_GRADING_COMPANY : null,
@@ -961,8 +963,8 @@ if ($routePart === 'trade_price') {
 // ------------------------------------------------------------
 // POST index.php?route=trade_lookup
 //
-// Response: { success, price_date, cards: [{ set, name, number, rarity,
-//   variants: [{ printing, condition, price|null }] }] }
+// Response: { success, price_date, cards: [{ id, set, name, number, rarity,
+//   variants: [{ id, printing, condition, price|null }] }] }
 // Set, printing and condition use the trades page's names.
 // ------------------------------------------------------------
 
@@ -1056,6 +1058,7 @@ if ($routePart === 'trade_lookup') {
 
             // "Normal" and "Unlimited" both map to Normal; keep the first
             $variants["$printing|$condition"] ??= [
+                'id' => isset($variant['id']) ? (string) $variant['id'] : null,
                 'printing' => $printing,
                 'condition' => $condition,
                 'price' => $price === null ? null : round($price, 2),
@@ -1064,6 +1067,7 @@ if ($routePart === 'trade_lookup') {
 
         if ($variants) {
             $results[] = [
+                'id' => isset($card['id']) ? (string) $card['id'] : null,
                 'set' => $setNamesById[$setId],
                 'name' => trim($card['name']),
                 'number' => (string) ($card['number'] ?? ''),
