@@ -493,8 +493,6 @@ if (!is_file($setsFile) || !is_readable($setsFile)) {
             const mainURL = <?= json_encode($mainURL, JSON_HEX_TAG) ?>;
         </script>
 
-        <script src="script.js"></script>
-
         <script src="tcg.js" defer></script>
 
 </body>

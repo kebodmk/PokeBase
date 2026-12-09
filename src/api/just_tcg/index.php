@@ -223,6 +223,7 @@ function filterCardVariants(array $cards, array $criteria)
 {
     $cardType = $criteria['card_type'];
     $filteredCards = [];
+    $setId = $criteria['set_id'] ?? '';
 
     foreach ($cards as $card) {
         if (!is_array($card)) {
