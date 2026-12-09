@@ -33,6 +33,8 @@ Card entry:
 }
 ```
 
+A new card's numeric *set_num* is padded by the database trigger (`10/102` is saved as `010/102`).
+
 The response includes the transaction and its cards.
 
     Post -> HTTP 201
@@ -40,12 +42,54 @@ The response includes the transaction and its cards.
     Invalid transaction or card fields -> HTTP 400 (errors for card entries are prefixed with cards[index])
     Database error while saving -> HTTP 500
 
-## GET /api/transactions/get/{trans_id}
+## GET /api/transactions/get
+
+Lists transactions, newest first (highest `trans_id`), one page at a time. No login is required.
+
+Every parameter is optional. A transaction matches when at least one of its cards meets all the card filters sent.
+
+*?name=* **partial match on the card name** <br>
+*?set=* <br>
+*?set_num=* <br>
+*?condition=* <br>
+*?lang=* **exact match** <br>
+*?page=* **default 1. A page past the end returns the last page** <br>
+*?per_page=* **default 20, from 1 to 100**
+
+A full `set_num` is padded to 3 digits on each side of the slash before matching (`9/39` becomes `009/039`).
+
+Response:
+
+```json
+{
+  "success": true,
+  "count": 1,
+  "total": 1,
+  "page": 1,
+  "per_page": 20,
+  "total_pages": 1,
+  "transaction": [
+    {
+      "trans_id": 7,
+      "date": "2026-10-22",
+      "user_id": 3,
+      "user_name": "Sam Lee",
+      "sold_for": 20.00,
+      "card_count": 2,
+      "card_names": "Pikachu, Mewtwo",
+      "received_names": "Mewtwo",
+      "sold_names": "Pikachu",
+      "total_card_value": 35.00,
+      "received_count": 1
+    }
+  ]
+}
+```
+
+*transaction* is a list, even with one result. *user_name* is the user's first and last name, or null if none is found. *total_card_value* adds up the current price of every card in the transaction, both received and sold.
 
     Get -> HTTP 200
     Not Get -> HTTP 405
-    Invalid id or fields / no fields sent -> HTTP 400
-    Transaction not found -> HTTP 404
 
 ## PUT /api/transactions/update/{trans_id}
 
@@ -62,4 +106,6 @@ Deletes the transaction and its `exchanged_cards` rows. The cards themselves are
 
     Delete -> HTTP 200
     Not Delete -> HTTP 405
+    Invalid id -> HTTP 400
     Transaction not found -> HTTP 404
+    Database error while deleting -> HTTP 500

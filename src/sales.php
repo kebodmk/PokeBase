@@ -172,7 +172,7 @@
         </canvas>
     </div>
     <!-- temporary button to update rows for inventory_tracker -->
-    <button id="updateInventoryBtn" <?= $updatedToday ? 'disabled' : '' ?>>Update Inventory</button>
+    <button id="updateInventoryBtn" <?= $updatedToday ? 'disabled' : '' ?>>Update Value Tracker</button>
     <p id="updateInventoryError" class="error" <?= $updatedToday ? '' : 'hidden' ?>>
         <?= $updatedToday ? 'Inventory has already been updated today. Try again tomorrow.' : '' ?>
     </p>
@@ -217,27 +217,33 @@
                     <th>ID</th>
                     <th>Date</th>
                     <th>Name</th>
-                    <th>Cards</th>
-                    <th>Value</th>
-                    <th>Received</th>
-                    <th>Sold For</th>
+                    <th>Cards Received</th>
+                    <th>Cards Sold</th>
+                    <th>Card Value</th>
+                    <th>Transaction Type</th>
+                    <th>Price sold/bought for</th>
                 </tr>
             </thead>
 
             <tbody>
                 <?php if (empty($transaction)): ?>
-                    <tr><td colspan="7" style="text-align:center">No transactions found.</td></tr>
+                    <tr><td colspan="8" style="text-align:center">No transactions found.</td></tr>
                 <?php endif; ?>
 
-                <?php foreach ($transaction as $row): ?>
+                <?php foreach ($transaction as $row):
+                    $received = (int)($row['received_count'] ?? 0);
+                    $sold     = (int)($row['card_count'] ?? 0) - $received;
+                    $type     = $received > 0 && $sold > 0 ? 'Trade' : ($received > 0 ? 'Received' : ($sold > 0 ? 'Sold' : ''));
+                ?>
                     <tr>
                         <td><?= htmlspecialchars($row['trans_id']) ?></td>
                         <td><?= htmlspecialchars($row['date']) ?></td>
-                        <td><?= htmlspecialchars($row['user_id']) ?></td>
-                        <td class="card-names"><?= htmlspecialchars($row['card_names'] ?? '') ?></td>
-                        <td><?= htmlspecialchars($row['total_card_value']) ?></td>
-                        <td><?= htmlspecialchars($row['received_count']) ?></td>
-                        <td><?= htmlspecialchars($row['sold_for'] ?? '') ?></td>
+                        <td><?= htmlspecialchars($row['user_name'] ?? $row['user_id']) ?></td>
+                        <td class="card-names"><?= htmlspecialchars($row['received_names'] ?? '') ?></td>
+                        <td class="card-names"><?= htmlspecialchars($row['sold_names'] ?? '') ?></td>
+                        <td><?= htmlspecialchars("$" . number_format($row['total_card_value'], 2)) ?></td>
+                        <td><?= $type ?></td>
+                        <td><?= htmlspecialchars(($row['sold_for'] < 0 ? $row['sold_for'] * -1 : $row['sold_for']) ?? '') ?></td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>

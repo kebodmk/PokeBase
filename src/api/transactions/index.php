@@ -184,6 +184,10 @@ if ($routePart === 'get') {
     $filters = [];
     foreach ($searchFields as $field) {
         $value = trim($_GET[$field] ?? '');
+        // Set numbers are stored padded, so 9/39 has to be searched as 009/039
+        if ($field === 'set_num' && preg_match('~^(\d+)\s*/\s*(\d+)$~', $value, $m)) {
+            $value = str_pad($m[1], 3, '0', STR_PAD_LEFT) . '/' . str_pad($m[2], 3, '0', STR_PAD_LEFT);
+        }
         if ($value !== '') {
             $filters[$field] = $value;
         }
@@ -390,6 +394,8 @@ function getTransactions(array $filters = [], ?int $limit = null, int $offset = 
     [$where, $params] = buildTransactionFilters($filters);
 
     $sql = 'SELECT t.trans_id, t.`date`, t.user_id, t.sold_for,
+        COALESCE(GROUP_CONCAT(CASE WHEN e.recieved <> 0 THEN c.`name` END ORDER BY e.exchange_id SEPARATOR ", "), "") AS received_names,
+        COALESCE(GROUP_CONCAT(CASE WHEN e.recieved = 0 THEN c.`name` END ORDER BY e.exchange_id SEPARATOR ", "), "") AS sold_names,
         COUNT(e.exchange_id) AS card_count,
         COALESCE(GROUP_CONCAT(c.`name` ORDER BY e.exchange_id SEPARATOR ", "), "") AS card_names,
         COALESCE(SUM(c.price), 0) AS total_card_value,
@@ -406,5 +412,35 @@ function getTransactions(array $filters = [], ?int $limit = null, int $offset = 
         $sql .= ' LIMIT ' . (int)$limit . ' OFFSET ' . (int)$offset;
     }
 
-    return PokeDatabase::getDataFromSQL($sql, $params);
+    return addUserNames(PokeDatabase::getDataFromSQL($sql, $params));
+}
+
+// First and Last names
+function addUserNames(array $rows): array
+{
+    $names = [];
+
+    foreach ($rows as &$row) {
+        $userId = (int)$row['user_id'];
+
+        if (!array_key_exists($userId, $names)) {
+            $found = PokeDatabase::getDataFromSQL('SELECT * FROM users WHERE user_id = :user_id', [':user_id' => $userId]);
+
+            // first_name, FirstName and firstname all become "firstname"
+            $user = [];
+            foreach ($found[0] ?? [] as $column => $value) {
+                $user[str_replace('_', '', strtolower($column))] = $value;
+            }
+
+            $first = $user['firstname'] ?? $user['fname'] ?? $user['first'] ?? '';
+            $last  = $user['lastname'] ?? $user['lname'] ?? $user['last'] ?? '';
+            $full  = trim("$first $last");
+            $names[$userId] = $full !== '' ? $full : null;
+        }
+
+        $row['user_name'] = $names[$userId];
+    }
+    unset($row);
+
+    return $rows;
 }
