@@ -42,10 +42,63 @@ body {
         radial-gradient(800px 400px at -10% 0%, rgba(59, 111, 212, 0.14), transparent 60%),
         var(--paper);
     background-attachment: fixed;
+    display: flex;
+    flex-direction: column;
+}
+
+footer {
+    margin-top: auto;
+    background-color: var(--ink);
+    color: #fff;
+    padding-left: 0.5em;
 }
 
 #main, #intro, #trades {
     padding-inline: clamp(0.75rem, 4vw, 2rem);
+}
+
+/* ---------- Home page ---------- */
+.home-page {
+    background-image:
+        linear-gradient(180deg, rgba(14, 20, 48, 0.82) 0%, rgba(14, 20, 48, 0.72) 45%, rgba(14, 20, 48, 0.85) 100%),
+        url("images/home-background.jpg");
+    background-color: #1c2340;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    padding-bottom: 2rem;
+}
+
+.home-hero {
+    min-height: 55vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+}
+.home-hero h1 {
+    color: #fff;
+}
+.home-motto {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(2.4rem, 8vw, 3rem);
+    font-weight: 800;
+    color: var(--red);
+    margin: 0em;
+}
+
+#intro {
+    max-width: 50rem;
+    margin: 0 auto;
+    padding: 0.5em;
+    background-color: var(--paper);
+    border-radius: var(--radius);
+}
+#intro > h2 {
+    text-align: center;
 }
 
 h1, h2, h3 {
@@ -259,17 +312,6 @@ header {
 }
 #managerButtons > button {
     margin: 0.25rem;
-}
-
-#intro > h1, #intro > h2 {
-    text-align: center;
-}
-#intro > h1 {
-    margin-top: 1.5rem;
-}
-#intro > h2 {
-    color: var(--ink-soft);
-    font-weight: 500;
 }
 
 .invisible {
